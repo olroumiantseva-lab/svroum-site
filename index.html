@@ -1,0 +1,2993 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0A0C10">
+  <title>Сергей Румянцев - сайты, боты и ведение контента для малого бизнеса</title>
+  <meta name="description" content="Промо-сайт, сайт-визитка, бот и ведение контента с воронкой продаж от 15 000 ₽. За минуту подберите формат и оцените окупаемость.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Сергей Румянцев - сайт, бот и ведение контента для малого бизнеса">
+  <meta property="og:description" content="Цель: продажи, а не охваты. Фиксированные форматы от 15 000 ₽, расчёт окупаемости за минуту и первая консультация бесплатно.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230A0C10'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Arial,sans-serif' font-weight='800' font-size='18' fill='%232FD4C8'%3E%D0%A1%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Manrope:wght@400;500;600;700;800&family=Montserrat:wght@700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0A0C10;
+      --bg-alt: #0E1117;
+      --surface-shell: rgba(255, 255, 255, 0.03);
+      --surface-core: #131720;
+      --surface-core-hover: #171C27;
+      --border-outer: rgba(255, 255, 255, 0.07);
+      --border: rgba(255, 255, 255, 0.11);
+      --border-strong: rgba(255, 255, 255, 0.22);
+      --inner-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.10);
+      --text: #F7F9FC;
+      --text-secondary: rgba(230, 237, 247, 0.84);
+      --text-muted: rgba(176, 188, 205, 0.72);
+      --accent: #2FD4C8;
+      --accent-hover: #4BE3D8;
+      --accent-blue: #227CE8;
+      --accent-glow: rgba(47, 212, 200, 0.26);
+      --btn-text: #081213;
+      --paper: #FFFDF8;
+      --paper-muted: #F3EFE6;
+      --paper-ink: #11161C;
+      --paper-secondary: #4E5865;
+      --font-display: 'Montserrat', 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-heading: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --font-body: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+      --ease-fluid: cubic-bezier(0.22, 1, 0.36, 1);
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+      --shadow-card: 0 20px 48px rgba(0, 0, 0, 0.40), 0 2px 8px rgba(0, 0, 0, 0.24);
+      --shadow-paper: 0 32px 72px rgba(0, 0, 0, 0.56), 0 4px 16px rgba(0, 0, 0, 0.30);
+    }
+
+    /* Subtle 2px top reading progress thread (native-app touch, zero header clutter) */
+    .scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      z-index: 45;
+      pointer-events: none;
+      transform-origin: left center;
+      transform: scaleX(0);
+      background: linear-gradient(90deg, var(--accent-blue) 0%, var(--accent) 100%);
+      opacity: 0.9;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.56;
+      -webkit-font-smoothing: antialiased;
+      -webkit-tap-highlight-color: transparent;
+      scroll-behavior: smooth;
+      overscroll-behavior-y: none;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      overflow-x: hidden;
+      min-height: 100svh;
+      position: relative;
+    }
+
+    /* Fixed ultra-subtle studio film grain (GPU-safe, zero scroll repaint) */
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: 40;
+      pointer-events: none;
+      opacity: 0.028;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 160 160' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* Scroll reveal (only transform & opacity, safe default visible if JS disabled) */
+    [data-reveal] {
+      opacity: 1;
+      transform: translateY(0);
+      transition: opacity 0.65s var(--ease-fluid), transform 0.65s var(--ease-fluid);
+    }
+
+    .js-ready [data-reveal]:not(.is-visible) {
+      opacity: 0;
+      transform: translateY(18px);
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 0 56px;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Shared Double-Bezel architectural shell */
+    .bezel {
+      padding: 6px;
+      border-radius: 24px;
+      background-color: var(--surface-shell);
+      border: 1px solid var(--border-outer);
+      box-shadow: var(--shadow-card);
+    }
+
+    /* ===== SCREEN 1: HERO WITH THEATRICAL STAGE LIGHTING ===== */
+    .hero {
+      position: relative;
+      min-height: 100svh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background-color: var(--bg);
+      overflow: hidden;
+      isolation: isolate;
+    }
+
+    .hero__stage-light {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    /* Wavy dark velvet curtain folds across right/back stage */
+    .hero__curtain {
+      position: absolute;
+      inset: 0;
+      background:
+        repeating-linear-gradient(
+          94deg,
+          rgba(10, 12, 16, 0.88) 0px,
+          rgba(28, 44, 66, 0.44) 48px,
+          rgba(9, 11, 15, 0.94) 96px,
+          rgba(22, 58, 72, 0.38) 152px,
+          rgba(10, 12, 16, 0.92) 210px
+        );
+      -webkit-mask-image: radial-gradient(ellipse 66% 90% at 80% 40%, #000 0%, rgba(0, 0, 0, 0.72) 48%, transparent 82%);
+      mask-image: radial-gradient(ellipse 66% 90% at 80% 40%, #000 0%, rgba(0, 0, 0, 0.72) 48%, transparent 82%);
+    }
+
+    /* Volumetric overhead spotlights hitting the curtain */
+    .hero__beams {
+      position: absolute;
+      inset: -12% -6% 0 -6%;
+      background:
+        conic-gradient(
+          from 198deg at 87% -4%,
+          transparent 0deg,
+          rgba(34, 124, 232, 0.36) 10deg,
+          rgba(47, 212, 200, 0.24) 19deg,
+          rgba(34, 124, 232, 0.08) 29deg,
+          transparent 38deg
+        ),
+        conic-gradient(
+          from 176deg at 66% -6%,
+          transparent 0deg,
+          rgba(47, 212, 200, 0.18) 8deg,
+          rgba(34, 124, 232, 0.22) 16deg,
+          transparent 26deg
+        ),
+        radial-gradient(ellipse 38% 58% at 84% 38%, rgba(47, 212, 200, 0.22) 0%, rgba(34, 124, 232, 0.14) 44%, transparent 76%),
+        radial-gradient(ellipse 28% 42% at 94% 22%, rgba(75, 174, 250, 0.28) 0%, transparent 68%);
+      filter: blur(22px);
+    }
+
+    /* Clean dark stage floor fade so buttons sit cleanly without clashing with jacket */
+    .hero__stage-light::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(90deg, #0A0C10 0%, rgba(10, 12, 16, 0.94) 36%, rgba(10, 12, 16, 0.24) 62%, rgba(10, 12, 16, 0) 80%),
+        linear-gradient(0deg, #0A0C10 0%, rgba(10, 12, 16, 0.96) 24%, rgba(10, 12, 16, 0.55) 38%, rgba(10, 12, 16, 0) 56%);
+    }
+
+    /* Large seamless portrait positioned cleanly right, melting smoothly above action dock */
+    .hero__portrait-stage {
+      position: absolute;
+      right: max(0px, calc(50% - 705px));
+      bottom: 108px;
+      height: min(85vh, 750px);
+      z-index: 1;
+      pointer-events: none;
+      display: flex;
+      align-items: flex-end;
+    }
+
+    .hero__portrait {
+      height: 100%;
+      width: auto;
+      max-width: none;
+      object-fit: contain;
+      /* Deeper bottom fade so action dock buttons never visually cut across the blazer */
+      -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 66%, rgba(0, 0, 0, 0.35) 84%, transparent 100%);
+      mask-image: linear-gradient(180deg, #000 0%, #000 66%, rgba(0, 0, 0, 0.35) 84%, transparent 100%);
+    }
+
+    /* Clean minimal top identity line */
+    .hero__topbar {
+      padding: 28px 0 0;
+      display: flex;
+      align-items: center;
+    }
+
+    .hero__brand {
+      font-family: var(--font-heading);
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      color: var(--text);
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .hero__brand-role {
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    /* Main typography + primary CTA column strictly on the left (clear of blazer) */
+    .hero__main {
+      padding: 64px 0 48px;
+      max-width: 660px;
+    }
+
+    .hero__title {
+      font-family: var(--font-display);
+      font-size: clamp(36px, 3.35vw, 48px);
+      font-weight: 800;
+      line-height: 1.12;
+      letter-spacing: -0.025em;
+      color: var(--text);
+      margin-bottom: 22px;
+    }
+
+    .hero__title-accent {
+      display: block;
+      color: var(--accent);
+      margin-top: 8px;
+    }
+
+    .hero__subtitle {
+      font-size: 18px;
+      line-height: 1.58;
+      color: var(--text-secondary);
+      max-width: 50ch;
+      margin-bottom: 34px;
+    }
+
+    /* Left-aligned single primary CTA + calm direct contacts line below */
+    .hero__cta-block {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 16px;
+    }
+
+    .hero__cta-note {
+      font-size: 14.5px;
+      line-height: 1.5;
+      color: var(--text-muted);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px 10px;
+    }
+
+    .hero__inline-link {
+      color: var(--text);
+      border-bottom: 1px solid rgba(247, 249, 252, 0.34);
+      padding-bottom: 1px;
+      transition: color 0.2s ease, border-color 0.2s ease;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .hero__inline-link:hover {
+        color: var(--accent);
+        border-color: var(--accent);
+      }
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      min-height: 60px;
+      padding: 7px 7px 7px 28px;
+      border-radius: 999px;
+      background-color: var(--accent);
+      color: var(--btn-text);
+      font-family: var(--font-heading);
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: -0.015em;
+      border: 0;
+      cursor: pointer;
+      user-select: none;
+      touch-action: manipulation;
+      white-space: nowrap;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), 0 0 42px var(--accent-glow), 0 12px 30px rgba(0, 0, 0, 0.45);
+      transition: transform 100ms ease-out, box-shadow 0.28s var(--ease-fluid), background-color 0.24s var(--ease-fluid);
+    }
+
+    .btn-primary__circle {
+      width: 46px;
+      height: 46px;
+      border-radius: 999px;
+      background-color: #090E11;
+      color: var(--text);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: transform 0.28s var(--ease-fluid);
+    }
+
+    .btn-primary__circle svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .btn-primary:hover {
+        background-color: var(--accent-hover);
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55), 0 0 52px rgba(47, 212, 200, 0.42), 0 14px 34px rgba(0, 0, 0, 0.52);
+        transform: translateY(-1px);
+      }
+
+      .btn-primary:hover .btn-primary__circle {
+        transform: translateX(2px) scale(1.04);
+      }
+    }
+
+    .btn-primary:active {
+      transform: scale(0.985);
+    }
+
+    .btn-primary:focus-visible {
+      outline: 2px solid var(--text);
+      outline-offset: 4px;
+    }
+
+    .hero__cta-note {
+      font-size: 14.5px;
+      line-height: 1.4;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    /* Bottom-right direct contact buttons (Telegram + MAX) */
+    .hero__contact-btns {
+      grid-column: 3;
+      justify-self: end;
+      align-self: end;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 10px;
+      padding-bottom: 24px;
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 10px 16px;
+      border-radius: 999px;
+      background-color: rgba(15, 19, 27, 0.86);
+      border: 1px solid var(--border-strong);
+      box-shadow: var(--inner-highlight);
+      color: var(--text);
+      font-family: var(--font-heading);
+      font-size: 14px;
+      font-weight: 600;
+      white-space: nowrap;
+      cursor: pointer;
+      user-select: none;
+      touch-action: manipulation;
+      transition: transform 100ms ease-out, border-color 0.22s var(--ease-fluid), background-color 0.22s var(--ease-fluid);
+    }
+
+    .btn-secondary svg {
+      width: 16px;
+      height: 16px;
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .btn-secondary:hover {
+        border-color: var(--accent);
+        background-color: rgba(47, 212, 200, 0.14);
+        transform: translateY(-1px);
+      }
+    }
+
+    .btn-secondary:active {
+      transform: scale(0.97);
+    }
+
+    .btn-secondary:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+    }
+
+    /* Bottom full-width 4-format strip */
+    .hero__bottom {
+      position: relative;
+      z-index: 2;
+      background: linear-gradient(180deg, rgba(10, 12, 16, 0.90) 0%, #0A0C10 100%);
+      border-top: 1px solid var(--border);
+      padding: 26px 0 32px;
+    }
+
+    .hero__formats {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      align-items: start;
+      gap: 24px 24px;
+    }
+
+    .hero__format-item {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .hero__format-head {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      flex-wrap: nowrap;
+    }
+
+    .hero__format-name {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent);
+      white-space: nowrap;
+    }
+
+    .hero__format-price {
+      font-family: var(--font-heading);
+      font-size: 17px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .hero__format-desc {
+      font-size: 14.5px;
+      line-height: 1.45;
+      color: var(--text-secondary);
+    }
+
+    /* ===== SHARED SECTION TYPOGRAPHY (Manrope 800 -0.03em for razor sharpness) ===== */
+    .section-head {
+      max-width: 780px;
+      margin-bottom: 36px;
+    }
+
+    .section-title {
+      font-family: var(--font-heading);
+      font-size: clamp(26px, 2.75vw, 38px);
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -0.032em;
+      color: var(--text);
+      margin-bottom: 14px;
+    }
+
+    .section-subtitle {
+      font-size: 17px;
+      line-height: 1.58;
+      color: var(--text-secondary);
+      max-width: 58ch;
+    }
+
+    /* ===== SCREEN 2: INTERACTIVE CALCULATOR + PRINTED ESTIMATE SHEET ===== */
+    .calc-section {
+      background-color: var(--bg);
+      background-image: radial-gradient(ellipse 46% 52% at 80% 52%, rgba(47, 212, 200, 0.05) 0%, transparent 72%);
+      min-height: 100svh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 68px 0 76px;
+      border-top: 1px solid var(--border);
+    }
+
+    .calc-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+      gap: 48px;
+      align-items: start;
+    }
+
+    .calc-controls {
+      display: flex;
+      flex-direction: column;
+      gap: 34px;
+    }
+
+    .calc-group__label {
+      font-family: var(--font-heading);
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      color: var(--text);
+      margin-bottom: 16px;
+    }
+
+    .calc-options {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .calc-option {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 18px 20px;
+      border-radius: 16px;
+      background-color: var(--surface-core);
+      border: 1px solid var(--border);
+      box-shadow: var(--inner-highlight);
+      color: var(--text);
+      font-family: var(--font-body);
+      font-size: 16px;
+      font-weight: 500;
+      text-align: left;
+      cursor: pointer;
+      user-select: none;
+      touch-action: manipulation;
+      transition: transform 100ms ease-out, border-color 0.22s var(--ease-fluid), background-color 0.22s var(--ease-fluid);
+    }
+
+    .calc-option__dot {
+      width: 18px;
+      height: 18px;
+      border-radius: 999px;
+      border: 2px solid rgba(255, 255, 255, 0.28);
+      flex-shrink: 0;
+      position: relative;
+      transition: border-color 0.2s ease;
+    }
+
+    .calc-option__dot::after {
+      content: "";
+      position: absolute;
+      inset: 3px;
+      border-radius: 999px;
+      background-color: var(--accent);
+      opacity: 0;
+      transform: scale(0.4);
+      transition: opacity 0.2s ease, transform 0.2s var(--ease-fluid);
+    }
+
+    .calc-option[aria-pressed="true"] {
+      border-color: rgba(47, 212, 200, 0.72);
+      background-color: rgba(47, 212, 200, 0.08);
+      box-shadow: inset 0 1px 0 rgba(47, 212, 200, 0.22), 0 8px 24px rgba(0, 0, 0, 0.28);
+    }
+
+    .calc-option[aria-pressed="true"] .calc-option__dot {
+      border-color: var(--accent);
+    }
+
+    .calc-option[aria-pressed="true"] .calc-option__dot::after {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .calc-option:hover {
+        border-color: rgba(47, 212, 200, 0.5);
+        background-color: var(--surface-core-hover);
+      }
+    }
+
+    .calc-option:active {
+      transform: scale(0.985);
+    }
+
+    .calc-option:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+    }
+
+    .calc-check-row {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      margin-bottom: 16px;
+    }
+
+    .calc-input-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background-color: var(--surface-core);
+      border: 1px solid var(--border-strong);
+      box-shadow: var(--inner-highlight);
+      border-radius: 14px;
+      padding: 11px 16px;
+      min-width: 176px;
+      transition: border-color 0.2s ease;
+    }
+
+    .calc-input-wrap:focus-within {
+      border-color: var(--accent);
+    }
+
+    .calc-input {
+      width: 118px;
+      background: transparent;
+      border: 0;
+      color: var(--text);
+      font-family: var(--font-mono);
+      font-size: 19px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      outline: none;
+    }
+
+    .calc-input-currency {
+      font-family: var(--font-mono);
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .calc-range {
+      flex: 1;
+      height: 6px;
+      -webkit-appearance: none;
+      appearance: none;
+      background: rgba(255, 255, 255, 0.14);
+      border-radius: 999px;
+      outline: none;
+      cursor: pointer;
+    }
+
+    .calc-range::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 24px;
+      height: 24px;
+      border-radius: 999px;
+      background-color: var(--accent);
+      border: 3px solid #0A0C10;
+      box-shadow: 0 0 0 1px rgba(47, 212, 200, 0.6), 0 4px 14px rgba(47, 212, 200, 0.35);
+      cursor: pointer;
+      transition: transform 120ms var(--ease-fluid);
+    }
+
+    .calc-range::-webkit-slider-thumb:active {
+      transform: scale(1.12);
+    }
+
+    .calc-range::-moz-range-thumb {
+      width: 24px;
+      height: 24px;
+      border-radius: 999px;
+      background-color: var(--accent);
+      border: 3px solid #0A0C10;
+      box-shadow: 0 0 0 1px rgba(47, 212, 200, 0.6), 0 4px 14px rgba(47, 212, 200, 0.35);
+      cursor: pointer;
+    }
+
+    .calc-presets {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .calc-preset {
+      min-height: 44px;
+      padding: 10px 16px;
+      border-radius: 999px;
+      background-color: var(--surface-core);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      font-family: var(--font-mono);
+      font-size: 13.5px;
+      font-weight: 500;
+      font-variant-numeric: tabular-nums;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      user-select: none;
+      touch-action: manipulation;
+      transition: transform 100ms ease-out, border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .calc-preset[aria-pressed="true"] {
+      border-color: var(--accent);
+      background-color: rgba(47, 212, 200, 0.14);
+      color: var(--text);
+    }
+
+    .calc-preset:active {
+      transform: scale(0.96);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .calc-preset:hover {
+        border-color: rgba(47, 212, 200, 0.6);
+        color: var(--text);
+      }
+    }
+
+    /* Double-Bezel Printed Estimate Sheet (#FFFDF8) */
+    .calc-sheet-shell {
+      padding: 7px;
+      border-radius: 26px;
+      background-color: rgba(255, 253, 248, 0.06);
+      border: 1px solid rgba(255, 253, 248, 0.12);
+      box-shadow: var(--shadow-paper);
+    }
+
+    .calc-sheet {
+      background-color: var(--paper);
+      color: var(--paper-ink);
+      border-radius: 19px;
+      padding: 26px 28px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    }
+
+    .calc-sheet__doc-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding-bottom: 12px;
+      border-bottom: 1px dashed rgba(17, 22, 28, 0.18);
+    }
+
+    .calc-sheet__eyebrow {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--paper-secondary);
+    }
+
+    .calc-sheet__date {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: #6B7280;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .calc-sheet__rows {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid rgba(17, 22, 28, 0.10);
+    }
+
+    .calc-sheet__row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 16px;
+    }
+
+    .calc-sheet__key {
+      font-size: 14px;
+      color: var(--paper-secondary);
+      flex-shrink: 0;
+    }
+
+    .calc-sheet__val {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--paper-ink);
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .calc-sheet__val--price {
+      font-family: var(--font-mono);
+      font-size: 18px;
+      font-weight: 600;
+    }
+
+    .calc-sheet__sub {
+      font-size: 13.5px;
+      color: var(--paper-secondary);
+      margin-top: -6px;
+      text-align: right;
+    }
+
+    .calc-sheet__payback {
+      padding-bottom: 14px;
+      border-bottom: 1px solid rgba(17, 22, 28, 0.10);
+    }
+
+    .calc-sheet__payback-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      margin-bottom: 4px;
+    }
+
+    .calc-sheet__payback-label {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--paper-secondary);
+    }
+
+    .calc-sheet__payback-tag {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      color: #0F766E;
+      letter-spacing: 0.03em;
+    }
+
+    .calc-sheet__payback-num {
+      font-family: var(--font-display);
+      font-size: 28px;
+      font-weight: 700;
+      line-height: 1.15;
+      color: var(--paper-ink);
+      font-variant-numeric: tabular-nums;
+      margin-bottom: 8px;
+      transition: transform 180ms var(--ease-fluid);
+    }
+
+    .calc-sheet__payback-bar {
+      width: 100%;
+      height: 4px;
+      border-radius: 999px;
+      background-color: rgba(17, 22, 28, 0.08);
+      overflow: hidden;
+      margin-bottom: 8px;
+    }
+
+    .calc-sheet__payback-fill {
+      height: 100%;
+      width: 28%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #0D9488 0%, #2FD4C8 100%);
+      transition: width 320ms var(--ease-fluid);
+    }
+
+    .calc-sheet__deliverables {
+      padding-bottom: 14px;
+      border-bottom: 1px solid rgba(17, 22, 28, 0.10);
+    }
+
+    .calc-sheet__deliverables-title {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--paper-secondary);
+      margin-bottom: 8px;
+    }
+
+    .calc-sheet__deliverables-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .calc-sheet__deliverables-list li {
+      font-size: 13.5px;
+      line-height: 1.42;
+      color: #1F2937;
+      padding-left: 14px;
+      position: relative;
+    }
+
+    .calc-sheet__deliverables-list li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 7px;
+      width: 5px;
+      height: 5px;
+      border-radius: 999px;
+      background-color: #0F766E;
+    }
+
+    .calc-sheet__disclaimer {
+      font-size: 12.5px;
+      line-height: 1.45;
+      color: var(--paper-secondary);
+    }
+
+    .calc-sheet__preview-wrap {
+      position: relative;
+      background-color: var(--paper-muted);
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+
+    .calc-sheet__preview-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+
+    .calc-sheet__preview-label {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--paper-secondary);
+    }
+
+    .calc-sheet__copy-mini {
+      min-height: 44px;
+      padding: 8px 12px;
+      margin: -8px -10px -8px 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: transparent;
+      border: 0;
+      border-radius: 8px;
+      font-family: var(--font-heading);
+      font-size: 13px;
+      font-weight: 700;
+      color: #0F766E;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: background-color 150ms ease;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .calc-sheet__copy-mini:hover {
+        background-color: rgba(15, 118, 110, 0.10);
+      }
+    }
+
+    .calc-sheet__preview {
+      font-family: var(--font-body);
+      font-size: 13px;
+      line-height: 1.46;
+      color: #242C36;
+      white-space: pre-line;
+    }
+
+    .calc-sheet__actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 2px;
+    }
+
+    .btn-sheet-primary {
+      width: 100%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      min-height: 54px;
+      padding: 6px 6px 6px 22px;
+      border-radius: 999px;
+      background-color: #0B1113;
+      color: #F7F9FC;
+      font-family: var(--font-heading);
+      font-size: 15.5px;
+      font-weight: 700;
+      cursor: pointer;
+      user-select: none;
+      touch-action: manipulation;
+      transition: transform 100ms ease-out, background-color 0.24s var(--ease-fluid);
+    }
+
+    .btn-sheet-primary__circle {
+      width: 42px;
+      height: 42px;
+      border-radius: 999px;
+      background-color: var(--accent);
+      color: #081213;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: transform 0.24s var(--ease-fluid);
+    }
+
+    .btn-sheet-primary__circle svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .btn-sheet-primary:hover {
+        background-color: #162126;
+        transform: translateY(-1px);
+      }
+
+      .btn-sheet-primary:hover .btn-sheet-primary__circle {
+        transform: translateX(2px);
+      }
+    }
+
+    .btn-sheet-primary:active {
+      transform: scale(0.97);
+    }
+
+    .btn-sheet-secondary {
+      width: 100%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 10px 16px;
+      border-radius: 999px;
+      background-color: transparent;
+      border: 1px solid rgba(17, 22, 28, 0.20);
+      color: var(--paper-ink);
+      font-family: var(--font-heading);
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      user-select: none;
+      touch-action: manipulation;
+      transition: transform 100ms ease-out, border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .btn-sheet-secondary:active {
+      transform: scale(0.98);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .btn-sheet-secondary:hover {
+        border-color: var(--paper-ink);
+        background-color: rgba(17, 22, 28, 0.05);
+      }
+    }
+
+    .calc-copy-status {
+      min-height: 16px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #0F766E;
+      text-align: center;
+      margin-top: -2px;
+    }
+
+    /* ===== SCREEN 3: INTERACTIVE PACKAGES MATRIX & CONDITIONS ===== */
+    .packages-section {
+      background-color: var(--bg-alt);
+      min-height: 100svh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 58px 0 64px;
+      border-top: 1px solid var(--border);
+    }
+
+    .packages-section .section-head {
+      max-width: 960px;
+      margin-bottom: 30px;
+    }
+
+    .packages-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 18px;
+      align-items: stretch;
+    }
+
+    /* Double-Bezel card wrapper with cursor-tracking light edge (desktop only) */
+    .pkg-card-shell {
+      position: relative;
+      padding: 5px;
+      border-radius: 22px;
+      background-color: var(--surface-shell);
+      border: 1px solid var(--border-outer);
+      display: flex;
+      transition: border-color 0.24s var(--ease-fluid), background-color 0.24s var(--ease-fluid);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .pkg-card-shell::before,
+      .case-card-shell::before {
+        content: "";
+        position: absolute;
+        inset: -1px;
+        border-radius: inherit;
+        background: radial-gradient(280px circle at var(--mx, -200px) var(--my, -200px), rgba(47, 212, 200, 0.28), transparent 65%);
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.28s var(--ease-fluid);
+        z-index: 0;
+      }
+
+      .pkg-card-shell:hover::before,
+      .case-card-shell:hover::before {
+        opacity: 1;
+      }
+    }
+
+    .pkg-card,
+    .case-card {
+      position: relative;
+      z-index: 1;
+    }
+
+    .pkg-card-shell.is-active {
+      border-color: rgba(47, 212, 200, 0.45);
+      background-color: rgba(47, 212, 200, 0.06);
+    }
+
+    .pkg-card {
+      flex: 1;
+      background-color: var(--surface-core);
+      border: 1px solid var(--border);
+      box-shadow: var(--inner-highlight);
+      border-radius: 17px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+      cursor: pointer;
+      transition: border-color 0.24s var(--ease-fluid), background-color 0.24s var(--ease-fluid);
+    }
+
+    .pkg-card-shell.is-active .pkg-card {
+      border-color: rgba(47, 212, 200, 0.65);
+      background-image: linear-gradient(180deg, rgba(47, 212, 200, 0.09) 0%, rgba(19, 23, 32, 0) 48%);
+      box-shadow: inset 0 1px 0 rgba(47, 212, 200, 0.30), 0 14px 36px rgba(0, 0, 0, 0.34);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .pkg-card-shell:hover .pkg-card {
+        border-color: rgba(47, 212, 200, 0.45);
+        background-color: var(--surface-core-hover);
+      }
+      .pkg-card-shell.is-active:hover .pkg-card {
+        border-color: var(--accent);
+      }
+    }
+
+    .pkg-card__top {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .pkg-card__name {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    .pkg-card__price {
+      font-family: var(--font-heading);
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.2;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .pkg-card__list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 6px;
+    }
+
+    .pkg-card__list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 16px;
+      line-height: 1.48;
+      color: var(--text-secondary);
+    }
+
+    .pkg-card__list svg {
+      width: 15px;
+      height: 15px;
+      color: var(--accent);
+      flex-shrink: 0;
+      margin-top: 3px;
+    }
+
+    .pkg-card__btn {
+      width: 100%;
+      min-height: 46px;
+      padding: 10px 16px;
+      border-radius: 999px;
+      background-color: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border-strong);
+      color: var(--text);
+      font-family: var(--font-heading);
+      font-size: 14.5px;
+      font-weight: 700;
+      cursor: pointer;
+      user-select: none;
+      touch-action: manipulation;
+      transition: transform 100ms ease-out, border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .pkg-card-shell.is-active .pkg-card__btn {
+      background-color: var(--accent);
+      border-color: var(--accent);
+      color: var(--btn-text);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4), 0 6px 20px rgba(47, 212, 200, 0.22);
+    }
+
+    .pkg-card__btn:active {
+      transform: scale(0.97);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .pkg-card__btn:hover {
+        border-color: var(--accent);
+        background-color: rgba(47, 212, 200, 0.14);
+      }
+      .pkg-card-shell.is-active .pkg-card__btn:hover {
+        background-color: var(--accent-hover);
+        border-color: var(--accent-hover);
+      }
+    }
+
+    .pkg-card__btn:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+    }
+
+    /* Editorial 2-column conditions & filter */
+    .conditions-grid {
+      margin-top: 30px;
+      padding-top: 26px;
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px 56px;
+    }
+
+    .conditions-col__title {
+      font-family: var(--font-heading);
+      font-size: 17px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      margin-bottom: 14px;
+      line-height: 1.3;
+    }
+
+    .conditions-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .conditions-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      font-size: 16px;
+      line-height: 1.54;
+      color: var(--text-secondary);
+    }
+
+    .conditions-list svg {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+      margin-top: 4px;
+    }
+
+    .conditions-list__icon--accent {
+      color: var(--accent);
+    }
+
+    .conditions-list__icon--muted {
+      color: var(--text-muted);
+    }
+
+    .conditions-list strong {
+      color: var(--text);
+      font-weight: 700;
+    }
+
+    /* ===== SCREEN 4: LIVE CASES SHOWCASE (DOUBLE-BEZEL GALLERY) ===== */
+    .cases-section {
+      background-color: var(--bg);
+      min-height: 100svh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 68px 0 76px;
+      border-top: 1px solid var(--border);
+    }
+
+    .cases-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 32px;
+      margin-bottom: 40px;
+    }
+
+    .cases-header .section-head {
+      margin-bottom: 0;
+      max-width: 720px;
+    }
+
+    .cases-facts {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-shrink: 0;
+      padding: 12px 18px 12px 12px;
+      border-radius: 999px;
+      background-color: var(--surface-core);
+      border: 1px solid var(--border);
+      box-shadow: var(--inner-highlight);
+    }
+
+    .cases-facts__avatar {
+      width: 54px;
+      height: 54px;
+      border-radius: 999px;
+      overflow: hidden;
+      flex-shrink: 0;
+      background: radial-gradient(circle at 50% 35%, rgba(47, 212, 200, 0.24) 0%, #131720 78%);
+      border: 1px solid rgba(47, 212, 200, 0.5);
+    }
+
+    .cases-facts__avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 50% 18%;
+      transform: scale(1.22);
+      transform-origin: center 22%;
+    }
+
+    .cases-facts__info {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 3px;
+    }
+
+    .cases-facts__top {
+      display: flex;
+      align-items: baseline;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .cases-facts__author {
+      font-family: var(--font-heading);
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: -0.015em;
+      color: var(--text);
+    }
+
+    .cases-facts__nums {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      font-variant-numeric: tabular-nums;
+      text-align: left;
+    }
+
+    .cases-facts__nums span {
+      color: var(--accent);
+      margin: 0 4px;
+    }
+
+    .cases-facts__link {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--accent);
+      border-bottom: 1px solid rgba(47, 212, 200, 0.35);
+      padding-bottom: 1px;
+      transition: border-color 0.2s ease, color 0.2s ease;
+    }
+
+    .cases-facts__link svg {
+      width: 14px;
+      height: 14px;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .cases-facts__link:hover {
+        border-color: var(--accent);
+        color: var(--accent-hover);
+      }
+    }
+
+    .cases-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 26px;
+      align-items: stretch;
+    }
+
+    /* Double-Bezel gallery card */
+    .case-card-shell {
+      position: relative;
+      padding: 6px;
+      border-radius: 24px;
+      background-color: var(--surface-shell);
+      border: 1px solid var(--border-outer);
+      box-shadow: var(--shadow-card);
+      display: flex;
+      transition: border-color 0.26s var(--ease-fluid), transform 0.26s var(--ease-fluid);
+    }
+
+    .case-card__niche {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      z-index: 2;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background-color: rgba(10, 12, 16, 0.80);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text);
+    }
+
+    .case-card {
+      flex: 1;
+      background-color: var(--surface-core);
+      border: 1px solid var(--border);
+      box-shadow: var(--inner-highlight);
+      border-radius: 18px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      min-height: 540px;
+      transition: border-color 0.26s var(--ease-fluid);
+    }
+
+    .case-card__media {
+      position: relative;
+      height: 280px;
+      overflow: hidden;
+      background-color: #0E1218;
+      border-bottom: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+
+    .case-card__img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      transition: transform 0.45s var(--ease-fluid);
+    }
+
+    .case-card__body {
+      padding: 30px 26px 30px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      flex: 1;
+      gap: 24px;
+    }
+
+    .case-card__title {
+      font-family: var(--font-heading);
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.28;
+      color: var(--text);
+      margin-bottom: 12px;
+    }
+
+    .case-card__desc {
+      font-size: 16px;
+      line-height: 1.6;
+      color: var(--text-secondary);
+    }
+
+    .case-card__cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-heading);
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .case-card__cta svg {
+      width: 16px;
+      height: 16px;
+      transition: transform 0.24s var(--ease-fluid);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .case-card-shell:hover {
+        border-color: rgba(47, 212, 200, 0.35);
+        transform: translateY(-3px);
+      }
+
+      .case-card-shell:hover .case-card {
+        border-color: rgba(47, 212, 200, 0.55);
+      }
+
+      .case-card-shell:hover .case-card__img {
+        transform: scale(1.03);
+      }
+
+      .case-card-shell:hover .case-card__cta svg {
+        transform: translate(2px, -2px);
+      }
+    }
+
+    .case-card:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+    }
+
+    /* ===== SCREEN 5: FINAL STAGE & FOOTER ===== */
+    .final-stage {
+      min-height: 100svh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background-color: var(--bg-alt);
+      background-image:
+        radial-gradient(ellipse 56% 52% at 50% 6%, rgba(47, 212, 200, 0.14) 0%, rgba(34, 124, 232, 0.08) 44%, rgba(14, 17, 23, 0) 76%);
+      border-top: 1px solid var(--border);
+      overflow: hidden;
+    }
+
+    .final-section {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      padding: 96px 0 80px;
+      text-align: center;
+    }
+
+    .final-box {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .final-title {
+      font-family: var(--font-display);
+      font-size: clamp(28px, 3.0vw, 44px);
+      font-weight: 700;
+      line-height: 1.18;
+      letter-spacing: -0.025em;
+      color: var(--text);
+      margin-bottom: 22px;
+    }
+
+    .final-subtitle {
+      font-size: 18.5px;
+      line-height: 1.65;
+      color: var(--text-secondary);
+      max-width: 56ch;
+      margin-bottom: 52px;
+    }
+
+    .final-steps {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 28px 56px;
+      padding: 38px 0;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 52px;
+      text-align: left;
+    }
+
+    .final-step {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .final-step__label {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    .final-step__text {
+      font-size: 16px;
+      line-height: 1.6;
+      color: var(--text-secondary);
+    }
+
+    .final-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .final-btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 60px;
+      padding: 14px 26px;
+      border-radius: 999px;
+      background-color: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border-strong);
+      box-shadow: var(--inner-highlight);
+      color: var(--text);
+      font-family: var(--font-heading);
+      font-size: 15.5px;
+      font-weight: 700;
+      cursor: pointer;
+      user-select: none;
+      touch-action: manipulation;
+      transition: transform 100ms ease-out, border-color 0.22s var(--ease-fluid), background-color 0.22s var(--ease-fluid);
+    }
+
+    .final-btn-secondary svg {
+      width: 17px;
+      height: 17px;
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .final-btn-secondary:hover {
+        border-color: var(--accent);
+        background-color: rgba(47, 212, 200, 0.14);
+        transform: translateY(-1px);
+      }
+    }
+
+    .final-btn-secondary:active {
+      transform: scale(0.97);
+    }
+
+    .final-note {
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+
+    .site-footer {
+      background-color: var(--bg);
+      border-top: 1px solid var(--border);
+      padding: 26px 0 34px;
+    }
+
+    .site-footer__inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px 24px;
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .site-footer__link {
+      color: var(--text-secondary);
+      border-bottom: 1px solid rgba(232, 238, 247, 0.28);
+      padding-bottom: 1px;
+      transition: color 0.2s ease, border-color 0.2s ease;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .site-footer__link:hover {
+        color: var(--accent);
+        border-color: var(--accent);
+      }
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 1240px) {
+      .container {
+        padding: 0 32px;
+      }
+
+      .hero__portrait-stage {
+        right: -24px;
+        height: min(74vh, 640px);
+        opacity: 0.85;
+      }
+
+      .hero__action-dock {
+        grid-template-columns: 1fr;
+        justify-items: center;
+        gap: 16px;
+        padding: 20px 0 28px;
+      }
+
+      .hero__cta-center {
+        grid-column: 1;
+      }
+
+      .hero__contact-btns {
+        grid-column: 1;
+        justify-self: end;
+        padding-bottom: 0;
+      }
+
+      .hero__formats,
+      .packages-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 1080px) {
+      .calc-grid {
+        grid-template-columns: 1fr;
+        gap: 32px;
+      }
+
+      .cases-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 20px;
+      }
+
+      .cases-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 768px) {
+      .container {
+        padding: 0 20px;
+      }
+
+      .hero__topbar {
+        padding: 16px 0 4px;
+      }
+
+      .hero__brand {
+        font-size: 13px;
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+
+      .hero__curtain {
+        -webkit-mask-image: radial-gradient(ellipse 95% 42% at 55% 18%, #000 0%, rgba(0, 0, 0, 0.5) 55%, transparent 86%);
+        mask-image: radial-gradient(ellipse 95% 42% at 55% 18%, #000 0%, rgba(0, 0, 0, 0.5) 55%, transparent 86%);
+      }
+
+      .hero__stage-light::after {
+        background: linear-gradient(0deg, #0A0C10 0%, #0A0C10 64%, rgba(10, 12, 16, 0.2) 82%, transparent 100%);
+      }
+
+      .hero__portrait-stage {
+        position: relative;
+        right: auto;
+        bottom: auto;
+        height: 248px;
+        width: 100%;
+        justify-content: center;
+        margin-top: 4px;
+        opacity: 1;
+      }
+
+      .hero__portrait {
+        height: 100%;
+        width: auto;
+        max-width: 100%;
+        -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 72%, transparent 100%);
+        mask-image: linear-gradient(180deg, #000 0%, #000 72%, transparent 100%);
+      }
+
+      .hero__main {
+        padding: 0 0 28px;
+        margin-top: -16px;
+        max-width: 100%;
+      }
+
+      .hero__title {
+        font-size: 27px;
+        line-height: 1.15;
+        margin-bottom: 14px;
+      }
+
+      .hero__title-accent {
+        margin-top: 6px;
+      }
+
+      .hero__subtitle {
+        font-size: 16px;
+        line-height: 1.52;
+        margin-bottom: 22px;
+      }
+
+      .hero__cta-block {
+        align-items: stretch;
+        gap: 12px;
+      }
+
+      .btn-primary {
+        width: 100%;
+        min-height: 54px;
+        padding: 6px 6px 6px 20px;
+        font-size: 14.5px;
+        gap: 10px;
+        white-space: nowrap;
+      }
+
+      .btn-primary__circle {
+        width: 42px;
+        height: 42px;
+      }
+
+      .hero__cta-note {
+        font-size: 14px;
+        justify-content: flex-start;
+      }
+
+      .hero__contact-btns {
+        justify-self: stretch;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+      }
+
+      .btn-secondary {
+        width: 100%;
+        min-height: 46px;
+        padding: 10px 10px;
+        font-size: 13px;
+        gap: 6px;
+      }
+
+      .hero__bottom {
+        padding: 24px 0 36px;
+      }
+
+      .hero__formats {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+
+      .hero__format-head {
+        justify-content: space-between;
+      }
+
+      .calc-section,
+      .packages-section,
+      .cases-section,
+      .final-stage {
+        min-height: auto;
+        display: block;
+      }
+
+      .calc-section,
+      .packages-section,
+      .cases-section {
+        padding: 64px 0 72px;
+      }
+
+      .section-title {
+        font-size: 26px;
+      }
+
+      .section-subtitle {
+        font-size: 16px;
+      }
+
+      .calc-option {
+        padding: 16px;
+        font-size: 15.5px;
+      }
+
+      .calc-check-row {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 14px;
+      }
+
+      .calc-input-wrap {
+        width: 100%;
+        justify-content: space-between;
+      }
+
+      .calc-input {
+        font-size: 18px;
+        width: 100%;
+      }
+
+      .calc-sheet {
+        padding: 22px 18px 20px;
+      }
+
+      .calc-sheet__payback-num {
+        font-size: 26px;
+      }
+
+      .packages-grid {
+        grid-template-columns: 1fr;
+        gap: 14px;
+      }
+
+      .conditions-grid {
+        grid-template-columns: 1fr;
+        gap: 28px;
+        margin-top: 32px;
+        padding-top: 28px;
+      }
+
+      .conditions-list li {
+        font-size: 16px;
+      }
+
+      .cases-facts {
+        border-radius: 18px;
+        padding: 14px;
+        width: 100%;
+      }
+
+      .cases-grid {
+        grid-template-columns: 1fr;
+        gap: 18px;
+      }
+
+      .case-card {
+        min-height: auto;
+      }
+
+      .case-card__media {
+        height: 215px;
+      }
+
+      .case-card__body {
+        padding: 22px 20px 24px;
+        gap: 18px;
+      }
+
+      .final-section {
+        display: block;
+        padding: 64px 0 56px;
+      }
+
+      .final-title {
+        font-size: 24px;
+      }
+
+      .final-subtitle {
+        font-size: 16px;
+        margin-bottom: 28px;
+      }
+
+      .final-steps {
+        grid-template-columns: 1fr;
+        gap: 18px;
+        padding: 22px 0;
+        margin-bottom: 28px;
+      }
+
+      .final-actions {
+        width: 100%;
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .final-actions .btn-primary,
+      .final-btn-secondary {
+        width: 100%;
+        min-height: 54px;
+        justify-content: center;
+      }
+
+      .final-actions .btn-primary {
+        justify-content: space-between;
+      }
+
+      .site-footer__inner {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+        font-size: 12px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+  <main>
+    <!-- ===== SCREEN 1: HERO ===== -->
+    <section class="hero" id="top" aria-label="Первый экран">
+      <div class="hero__stage-light" aria-hidden="true">
+        <div class="hero__curtain"></div>
+        <div class="hero__beams"></div>
+      </div>
+
+      <div class="container">
+        <header class="hero__topbar">
+          <div class="hero__brand">
+            <span>Сергей Румянцев</span>
+            <span class="hero__brand-role">· маркетинг и&nbsp;ИИ-системы</span>
+          </div>
+        </header>
+      </div>
+
+      <div class="hero__portrait-stage" aria-hidden="true">
+        <img
+          src="assets/sergey-cutout.webp"
+          alt="Сергей Румянцев"
+          class="hero__portrait"
+          width="920"
+          height="920"
+          decoding="async"
+          fetchpriority="high"
+        >
+      </div>
+
+      <div class="container">
+        <div class="hero__main">
+          <h1 class="hero__title">
+            Сайт, бот и&nbsp;ведение контента.
+            <span class="hero__title-accent">Цель: продажи, а&nbsp;не&nbsp;охваты</span>
+          </h1>
+
+          <p class="hero__subtitle">
+            Собираю промо-сайт или&nbsp;визитку, связываю с&nbsp;ботом и&nbsp;веду контент с&nbsp;воронкой от&nbsp;15&nbsp;000&nbsp;₽. За&nbsp;минуту подберите формат и&nbsp;оцените окупаемость.
+          </p>
+
+          <div class="hero__cta-block">
+            <a
+              href="https://t.me/Svroum"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-primary"
+              data-scroll-target="#calc"
+            >
+              <span>Подобрать формат и&nbsp;окупаемость</span>
+              <span class="btn-primary__circle" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M5 12h14"></path>
+                  <path d="m12 5 7 7-7 7"></path>
+                </svg>
+              </span>
+            </a>
+
+            <p class="hero__cta-note">
+              <span>Первая консультация бесплатно</span>
+              <span aria-hidden="true">·</span>
+              <span><a class="hero__inline-link" href="https://t.me/Svroum" target="_blank" rel="noopener noreferrer">Telegram @Svroum</a> · <a class="hero__inline-link" href="https://max.ru/u/f9LHodD0cOJInPJlHs_Dh9kNa5gY2xaQoRBJz2e94qPLEDNkXOA1SeZINHs" target="_blank" rel="noopener noreferrer">МАКС</a></span>
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero__bottom">
+        <div class="container">
+          <div class="hero__formats" aria-label="Фиксированные форматы">
+            <div class="hero__format-item">
+              <div class="hero__format-head">
+                <span class="hero__format-name">Старт</span>
+                <span class="hero__format-price">от&nbsp;15&nbsp;000&nbsp;₽</span>
+              </div>
+              <span class="hero__format-desc">Сайт-визитка или&nbsp;промо-сайт</span>
+            </div>
+
+            <div class="hero__format-item">
+              <div class="hero__format-head">
+                <span class="hero__format-name">Автоматизация</span>
+                <span class="hero__format-price">от&nbsp;30&nbsp;000&nbsp;₽</span>
+              </div>
+              <span class="hero__format-desc">Сайт + бот или&nbsp;автоворонка</span>
+            </div>
+
+            <div class="hero__format-item">
+              <div class="hero__format-head">
+                <span class="hero__format-name">Абонемент</span>
+                <span class="hero__format-price">40&nbsp;000&nbsp;₽/мес</span>
+              </div>
+              <span class="hero__format-desc">Сайт + бот + ведение контента</span>
+            </div>
+
+            <div class="hero__format-item">
+              <div class="hero__format-head">
+                <span class="hero__format-name">Ведение соцсетей</span>
+                <span class="hero__format-price">от&nbsp;15&nbsp;000&nbsp;₽/мес</span>
+              </div>
+              <span class="hero__format-desc">Отдельная опция</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== SCREEN 2: INTERACTIVE CALCULATOR ===== -->
+    <section class="calc-section" id="calc" aria-labelledby="calc-heading">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <h2 class="section-title" id="calc-heading">
+            Подберите формат и&nbsp;посмотрите, за&nbsp;сколько клиентов он&nbsp;окупится
+          </h2>
+          <p class="section-subtitle">
+            Отметьте свою задачу и&nbsp;укажите средний чек. Без&nbsp;телефона, почты и&nbsp;регистрации - расчёт появится сразу.
+          </p>
+        </div>
+
+        <div class="calc-grid" data-reveal>
+          <div class="calc-controls">
+            <div class="calc-group">
+              <p class="calc-group__label">Что сейчас тормозит продажи?</p>
+              <div class="calc-options" role="group" aria-label="Выбор задачи">
+                <button type="button" class="calc-option" data-pkg="start" aria-pressed="true">
+                  <span class="calc-option__dot" aria-hidden="true"></span>
+                  <span>Нет сайта или&nbsp;старый не&nbsp;даёт заявок</span>
+                </button>
+                <button type="button" class="calc-option" data-pkg="auto" aria-pressed="false">
+                  <span class="calc-option__dot" aria-hidden="true"></span>
+                  <span>Реклама идёт, но&nbsp;обращения теряются</span>
+                </button>
+                <button type="button" class="calc-option" data-pkg="sub" aria-pressed="false">
+                  <span class="calc-option__dot" aria-hidden="true"></span>
+                  <span>Нужна система под&nbsp;ключ с&nbsp;ведением</span>
+                </button>
+                <button type="button" class="calc-option" data-pkg="smm" aria-pressed="false">
+                  <span class="calc-option__dot" aria-hidden="true"></span>
+                  <span>Сайт уже работает, некому вести соцсети</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="calc-group">
+              <label class="calc-group__label" for="avgCheckInput" style="display:block;">Ваш средний чек клиента, ₽</label>
+              <div class="calc-check-row">
+                <div class="calc-input-wrap">
+                  <input
+                    id="avgCheckInput"
+                    class="calc-input"
+                    type="text"
+                    inputmode="numeric"
+                    value="15 000"
+                    aria-label="Средний чек в рублях"
+                  >
+                  <span class="calc-input-currency">₽</span>
+                </div>
+                <input
+                  id="avgCheckRange"
+                  class="calc-range"
+                  type="range"
+                  min="2000"
+                  max="200000"
+                  step="1000"
+                  value="15000"
+                  aria-label="Ползунок среднего чека"
+                >
+              </div>
+              <div class="calc-presets" role="group" aria-label="Быстрый выбор среднего чека">
+                <button type="button" class="calc-preset" data-check="5000" aria-pressed="false">5&nbsp;000&nbsp;₽</button>
+                <button type="button" class="calc-preset" data-check="15000" aria-pressed="true">15&nbsp;000&nbsp;₽</button>
+                <button type="button" class="calc-preset" data-check="35000" aria-pressed="false">35&nbsp;000&nbsp;₽</button>
+                <button type="button" class="calc-preset" data-check="100000" aria-pressed="false">100&nbsp;000&nbsp;₽</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="calc-sheet-shell">
+            <aside class="calc-sheet" aria-live="polite">
+              <div class="calc-sheet__doc-head">
+                <p class="calc-sheet__eyebrow">ОРИЕНТИРОВОЧНЫЙ РАСЧЁТ</p>
+                <span class="calc-sheet__date" id="resDocDate"></span>
+              </div>
+
+              <div class="calc-sheet__rows">
+                <div class="calc-sheet__row">
+                  <span class="calc-sheet__key">Формат</span>
+                  <span class="calc-sheet__val" id="resPkgName">Старт</span>
+                </div>
+                <p class="calc-sheet__sub" id="resPkgDesc">Сайт-визитка или промо-сайт</p>
+                <div class="calc-sheet__row">
+                  <span class="calc-sheet__key">Стоимость</span>
+                  <span class="calc-sheet__val calc-sheet__val--price" id="resPkgPrice">от 15 000 ₽</span>
+                </div>
+              </div>
+
+              <div class="calc-sheet__payback">
+                <div class="calc-sheet__payback-head">
+                  <p class="calc-sheet__payback-label">Точка окупаемости</p>
+                  <span class="calc-sheet__payback-tag" id="resPaybackTag">быстрая окупаемость</span>
+                </div>
+                <p class="calc-sheet__payback-num" id="resPayback">1 клиент</p>
+                <div class="calc-sheet__payback-bar" aria-hidden="true">
+                  <div class="calc-sheet__payback-fill" id="resPaybackBar"></div>
+                </div>
+                <p class="calc-sheet__disclaimer">
+                  Ориентир по&nbsp;выручке, без&nbsp;учёта маржи, хостинга и&nbsp;рекламного бюджета.
+                </p>
+              </div>
+
+              <div class="calc-sheet__deliverables">
+                <p class="calc-sheet__deliverables-title">Что получите на&nbsp;руки</p>
+                <ul class="calc-sheet__deliverables-list" id="resDeliverables"></ul>
+              </div>
+
+              <div class="calc-sheet__preview-wrap">
+                <div class="calc-sheet__preview-head">
+                  <span class="calc-sheet__preview-label">Текст вашей заявки</span>
+                  <button type="button" class="calc-sheet__copy-mini" id="resCopyMini">Скопировать</button>
+                </div>
+                <div class="calc-sheet__preview" id="resPreview"></div>
+              </div>
+
+              <div class="calc-sheet__actions">
+                <a
+                  id="resTgLink"
+                  href="https://t.me/Svroum"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn-sheet-primary"
+                >
+                  <span>Отправить расчёт в&nbsp;Telegram</span>
+                  <span class="btn-sheet-primary__circle" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M5 12h14"></path>
+                      <path d="m12 5 7 7-7 7"></path>
+                    </svg>
+                  </span>
+                </a>
+
+                <a
+                  id="resMaxLink"
+                  href="https://max.ru/u/f9LHodD0cOJInPJlHs_Dh9kNa5gY2xaQoRBJz2e94qPLEDNkXOA1SeZINHs"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn-sheet-secondary"
+                >
+                  <span>Скопировать расчёт и&nbsp;открыть МАКС</span>
+                </a>
+
+                <p class="calc-copy-status" id="calcCopyStatus" aria-live="polite"></p>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== SCREEN 3: PACKAGES & CONDITIONS ===== -->
+    <section class="packages-section" id="packages" aria-labelledby="packages-heading">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <h2 class="section-title" id="packages-heading">
+            Никаких скрытых доплат после начала: работы, цена и&nbsp;границы ответственности понятны заранее
+          </h2>
+          <p class="section-subtitle">
+            Что входит в&nbsp;каждый формат и&nbsp;за&nbsp;что платить отдельно.
+          </p>
+        </div>
+
+        <div class="packages-grid" data-reveal>
+          <div class="pkg-card-shell" data-card-pkg="start">
+            <article class="pkg-card">
+              <div class="pkg-card__top">
+                <p class="pkg-card__name">Старт</p>
+                <p class="pkg-card__price">от&nbsp;15&nbsp;000&nbsp;₽</p>
+                <ul class="pkg-card__list">
+                  <li>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>
+                    <span>Сайт-визитка или&nbsp;промо-сайт под&nbsp;заявки с&nbsp;телефона и&nbsp;компьютера</span>
+                  </li>
+                  <li>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>
+                    <span>Понятная структура, цены и&nbsp;прямой переход в&nbsp;Telegram или&nbsp;МАКС</span>
+                  </li>
+                  <li>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>
+                    <span>Базовая настройка и&nbsp;публикация под&nbsp;ключ</span>
+                  </li>
+                </ul>
+              </div>
+              <button type="button" class="pkg-card__btn" data-pick-pkg="start">Выбрать в&nbsp;расчёте</button>
+            </article>
+          </div>
+
+          <div class="pkg-card-shell" data-card-pkg="auto">
+            <article class="pkg-card">
+              <div class="pkg-card__top">
+                <p class="pkg-card__name">Автоматизация</p>
+                <p class="pkg-card__price">от&nbsp;30&nbsp;000&nbsp;₽</p>
+                <ul class="pkg-card__list">
+                  <li>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>
+                    <span>Всё из&nbsp;формата «Старт»</span>
+                  </li>
+                  <li>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>
+                    <span>Telegram-бот или&nbsp;автоворонка, которая отвечает сразу и&nbsp;собирает заявки</span>
+                  </li>
+                  <li>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>
+                    <span>Связка сайта и&nbsp;бота, чтобы обращения не&nbsp;терялись</span>
+                  </li>
+                </ul>
+              </div>
+              <button type="button" class="pkg-card__btn" data-pick-pkg="auto">Выбрать в&nbsp;расчёте</button>
+            </article>
+          </div>
+
+          <div class="pkg-card-shell" data-card-pkg="sub">
+            <article class="pkg-card">
+              <div class="pkg-card__top">
+                <p class="pkg-card__name">Абонемент</p>
+                <p class="pkg-card__price">40&nbsp;000&nbsp;₽/мес</p>
+                <ul class="pkg-card__list">
+                  <li>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>
+                    <span>Сайт-визитка или&nbsp;промо-сайт + бот и&nbsp;автоворонка</span>
+                  </li>
+                  <li>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>
+                    <span>Регулярное ведение контента с&nbsp;воронкой продаж</span>
+                  </li>
+                  <li>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>
+                    <span>Единая система без&nbsp;поиска трёх разных подрядчиков</span>
+                  </li>
+                </ul>
+              </div>
+              <button type="button" class="pkg-card__btn" data-pick-pkg="sub">Выбрать в&nbsp;расчёте</button>
+            </article>
+          </div>
+
+          <div class="pkg-card-shell" data-card-pkg="smm">
+            <article class="pkg-card">
+              <div class="pkg-card__top">
+                <p class="pkg-card__name">Ведение соцсетей</p>
+                <p class="pkg-card__price">от&nbsp;15&nbsp;000&nbsp;₽/мес</p>
+                <ul class="pkg-card__list">
+                  <li>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>
+                    <span>Базовый набор: 2&nbsp;канала, 8&#8209;10&nbsp;публикаций в&nbsp;неделю без&nbsp;съёмки</span>
+                  </li>
+                  <li>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>
+                    <span>Площадки: Telegram, ВК, МАКС, YouTube, Instagram</span>
+                  </li>
+                  <li>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>
+                    <span>Тексты и&nbsp;обложки в&nbsp;вашем стиле под&nbsp;реальные обращения</span>
+                  </li>
+                </ul>
+              </div>
+              <button type="button" class="pkg-card__btn" data-pick-pkg="smm">Выбрать в&nbsp;расчёте</button>
+            </article>
+          </div>
+        </div>
+
+        <div class="conditions-grid" data-reveal>
+          <div class="conditions-col">
+            <h3 class="conditions-col__title">Что оплачивается отдельно</h3>
+            <ul class="conditions-list">
+              <li>
+                <svg class="conditions-list__icon--muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 8v4"></path><path d="M12 16h.01"></path></svg>
+                <span>Домен, хостинг и&nbsp;платные подписки сторонних сервисов (если понадобятся под&nbsp;задачу).</span>
+              </li>
+              <li>
+                <svg class="conditions-list__icon--muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 8v4"></path><path d="M12 16h.01"></path></svg>
+                <span>Рекламный бюджет на&nbsp;привлечение трафика: его размер и&nbsp;ориентир цены лида обсуждаем заранее до&nbsp;запуска.</span>
+              </li>
+              <li>
+                <svg class="conditions-list__icon--accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>
+                <span><strong>Первая консультация бесплатно:</strong> посмотрим, что у&nbsp;вас уже есть, и&nbsp;решим, какой шаг нужен первым.</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="conditions-col">
+            <h3 class="conditions-col__title">Фильтр: кому подойдёт, а&nbsp;кому нет</h3>
+            <ul class="conditions-list">
+              <li>
+                <svg class="conditions-list__icon--accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>
+                <span><strong>Подойдёт:</strong> малому и&nbsp;локальному бизнесу (услуги, студии, мастерские, клиники, сложные ниши), где нужны понятные заявки и&nbsp;система в&nbsp;цифрах.</span>
+              </li>
+              <li>
+                <svg class="conditions-list__icon--muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg>
+                <span><strong>Не подойдёт:</strong> если нужны обещания «гарантированных продаж завтра», сомнительные ниши (казино, крипта, азартные игры) или&nbsp;правки каждой запятой вместо работы на&nbsp;результат.</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== SCREEN 4: LIVE CASES SHOWCASE ===== -->
+    <section class="cases-section" id="cases" aria-labelledby="cases-heading">
+      <div class="container">
+        <div class="cases-header" data-reveal>
+          <div class="section-head">
+            <h2 class="section-title" id="cases-heading">
+              Примеры готовых страниц, которые можно открыть прямо&nbsp;сейчас
+            </h2>
+            <p class="section-subtitle">
+              Это не&nbsp;обещание «гарантированных продаж завтра», а&nbsp;живые работы и&nbsp;результаты.
+            </p>
+          </div>
+
+          <div class="cases-facts">
+            <div class="cases-facts__avatar" aria-hidden="true">
+              <img src="assets/sergey-cutout.webp" alt="Сергей Румянцев" width="54" height="54" decoding="async">
+            </div>
+            <div class="cases-facts__info">
+              <div class="cases-facts__top">
+                <span class="cases-facts__author">Сергей Румянцев</span>
+                <a class="cases-facts__link" href="https://srumyantsev.ru/cases/" target="_blank" rel="noopener noreferrer">
+                  <span>Все кейсы в&nbsp;цифрах</span>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M7 17 17 7"></path>
+                    <path d="M7 7h10v10"></path>
+                  </svg>
+                </a>
+              </div>
+              <p class="cases-facts__nums">
+                с&nbsp;1994&nbsp;года <span>·</span> 511+&nbsp;проектов <span>·</span> 284&nbsp;клиента
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="cases-grid" data-reveal>
+          <div class="case-card-shell">
+            <a class="case-card" href="https://srumyantsev.ru/demo-mebel/" target="_blank" rel="noopener noreferrer">
+              <div class="case-card__media">
+                <span class="case-card__niche">Мебель</span>
+                <img
+                  src="assets/case-mebel.webp"
+                  alt="Демо-сайт для студии мебели и кухонь на заказ"
+                  class="case-card__img"
+                  width="960"
+                  height="608"
+                  decoding="sync"
+                >
+              </div>
+              <div class="case-card__body">
+                <div>
+                  <h3 class="case-card__title">Мебель и&nbsp;кухни на&nbsp;заказ</h3>
+                  <p class="case-card__desc">Сайт-визитка для&nbsp;мебельной студии с&nbsp;переходом в&nbsp;расчёт цены и&nbsp;мессенджеры.</p>
+                </div>
+                <span class="case-card__cta">
+                  <span>Открыть страницу</span>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M7 17 17 7"></path>
+                    <path d="M7 7h10v10"></path>
+                  </svg>
+                </span>
+              </div>
+            </a>
+          </div>
+
+          <div class="case-card-shell">
+            <a class="case-card" href="https://srumyantsev.ru/demo-autoservice/" target="_blank" rel="noopener noreferrer">
+              <div class="case-card__media">
+                <span class="case-card__niche">Автосервис</span>
+                <img
+                  src="assets/case-auto.webp"
+                  alt="Сайт-визитка для локального автосервиса"
+                  class="case-card__img"
+                  width="960"
+                  height="608"
+                  decoding="sync"
+                >
+              </div>
+              <div class="case-card__body">
+                <div>
+                  <h3 class="case-card__title">Локальный автосервис</h3>
+                  <p class="case-card__desc">Посадочная страница с&nbsp;записью онлайн и&nbsp;понятными условиями ремонта до&nbsp;визита.</p>
+                </div>
+                <span class="case-card__cta">
+                  <span>Открыть страницу</span>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M7 17 17 7"></path>
+                    <path d="M7 7h10v10"></path>
+                  </svg>
+                </span>
+              </div>
+            </a>
+          </div>
+
+          <div class="case-card-shell">
+            <a class="case-card" href="https://srumyantsev.ru/antisboy/" target="_blank" rel="noopener noreferrer">
+              <div class="case-card__media">
+                <span class="case-card__niche">Строительство</span>
+                <img
+                  src="assets/case-antisboy.webp"
+                  alt="Промо-страница Антисбой под заявки на строительство домов"
+                  class="case-card__img"
+                  width="960"
+                  height="608"
+                  decoding="sync"
+                >
+              </div>
+              <div class="case-card__body">
+                <div>
+                  <h3 class="case-card__title">Строительство домов (Антисбой)</h3>
+                  <p class="case-card__desc">Промо-страница под&nbsp;заявки на&nbsp;строительство домов с&nbsp;ценой и&nbsp;расчётом.</p>
+                </div>
+                <span class="case-card__cta">
+                  <span>Открыть страницу</span>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M7 17 17 7"></path>
+                    <path d="M7 7h10v10"></path>
+                  </svg>
+                </span>
+              </div>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== SCREEN 5: FINAL CTA & FOOTER ===== -->
+    <div class="final-stage" id="final">
+      <section class="final-section" aria-labelledby="final-heading">
+        <div class="container">
+          <div class="final-box" data-reveal>
+            <h2 class="final-title" id="final-heading">Первая консультация бесплатно</h2>
+            <p class="final-subtitle">
+              На&nbsp;консультации посмотрим, что у&nbsp;вас уже работает, и&nbsp;решим, какой шаг даст заявки первым. Отвечу лично в&nbsp;течение дня.
+            </p>
+
+            <div class="final-steps" aria-label="Как проходит первая консультация">
+              <div class="final-step">
+                <span class="final-step__label">Разбор текущей точки</span>
+                <p class="final-step__text">Смотрим, где сейчас теряются обращения: на&nbsp;сайте, в&nbsp;соцсетях или&nbsp;на&nbsp;этапе ответа клиенту.</p>
+              </div>
+              <div class="final-step">
+                <span class="final-step__label">Выбор формата без&nbsp;переплат</span>
+                <p class="final-step__text">Подбираем минимально нужный шаг под&nbsp;ваш средний чек, чтобы не&nbsp;переплачивать за&nbsp;лишние модули.</p>
+              </div>
+              <div class="final-step">
+                <span class="final-step__label">Понятный план действий</span>
+                <p class="final-step__text">Вы уходите со&nbsp;списком конкретных шагов и&nbsp;ориентиром по&nbsp;срокам - даже если решите делать их&nbsp;сами.</p>
+              </div>
+            </div>
+
+            <div class="final-actions">
+              <a
+                id="finalTgLink"
+                href="https://t.me/Svroum"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn-primary"
+              >
+                <span>Отправить расчёт в&nbsp;Telegram</span>
+                <span class="btn-primary__circle" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M5 12h14"></path>
+                    <path d="m12 5 7 7-7 7"></path>
+                  </svg>
+                </span>
+              </a>
+
+              <a
+                id="finalMaxLink"
+                href="https://max.ru/u/f9LHodD0cOJInPJlHs_Dh9kNa5gY2xaQoRBJz2e94qPLEDNkXOA1SeZINHs"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="final-btn-secondary"
+              >
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"></path>
+                </svg>
+                <span>Написать в&nbsp;МАКС</span>
+              </a>
+            </div>
+
+            <p class="final-note">Без&nbsp;анкет, навязчивых звонков и&nbsp;спама</p>
+          </div>
+        </div>
+      </section>
+
+      <footer class="site-footer">
+        <div class="container">
+          <div class="site-footer__inner">
+            <span>ИП Румянцев Сергей Сергеевич · ИНН 402807838797 · ОГРНИП 325400000062800</span>
+            <span>
+              <a class="site-footer__link" href="https://srumyantsev.ru/" target="_blank" rel="noopener noreferrer">srumyantsev.ru</a>
+              &nbsp;· Личные данные на&nbsp;сайте не&nbsp;собираются
+            </span>
+          </div>
+        </div>
+      </footer>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      /* Smooth anchor scroll */
+      var cta = document.querySelector('[data-scroll-target]');
+      if (cta) {
+        cta.addEventListener('click', function (e) {
+          var targetSelector = cta.getAttribute('data-scroll-target');
+          var target = targetSelector ? document.querySelector(targetSelector) : null;
+          if (target) {
+            e.preventDefault();
+            target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+        });
+      }
+
+      /* Subtle GPU-safe scroll reveal via IntersectionObserver */
+      if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        document.documentElement.classList.add('js-ready');
+        var revealNodes = Array.prototype.slice.call(document.querySelectorAll('[data-reveal]'));
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              io.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.08, rootMargin: '0px 0px -32px 0px' });
+
+        revealNodes.forEach(function (el) { io.observe(el); });
+      }
+
+      /* Reading progress thread (GPU transform only) */
+      var progressEl = document.getElementById('scrollProgress');
+      if (progressEl) {
+        var ticking = false;
+        window.addEventListener('scroll', function () {
+          if (ticking) return;
+          ticking = true;
+          requestAnimationFrame(function () {
+            var docH = document.documentElement.scrollHeight - window.innerHeight;
+            var ratio = docH > 0 ? Math.min(1, Math.max(0, window.scrollY / docH)) : 0;
+            progressEl.style.transform = 'scaleX(' + ratio.toFixed(4) + ')';
+            ticking = false;
+          });
+        }, { passive: true });
+      }
+
+      /* Cursor light tracking on Double-Bezel shells (desktop fine pointer only) */
+      if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+        Array.prototype.slice.call(document.querySelectorAll('.pkg-card-shell, .case-card-shell')).forEach(function (shell) {
+          shell.addEventListener('pointermove', function (e) {
+            var rect = shell.getBoundingClientRect();
+            shell.style.setProperty('--mx', (e.clientX - rect.left) + 'px');
+            shell.style.setProperty('--my', (e.clientY - rect.top) + 'px');
+          });
+        });
+      }
+
+      /* Dynamic estimate date */
+      var docDateEl = document.getElementById('resDocDate');
+      if (docDateEl) {
+        var now = new Date();
+        var dd = String(now.getDate()).padStart(2, '0');
+        var mm = String(now.getMonth() + 1).padStart(2, '0');
+        docDateEl.textContent = dd + '.' + mm + '.' + now.getFullYear();
+      }
+
+      var PACKAGES = {
+        start: {
+          name: 'Старт',
+          desc: 'Сайт-визитка или промо-сайт',
+          priceNum: 15000,
+          priceLabel: 'от 15 000 ₽',
+          situation: 'Нет сайта или старый не даёт заявок',
+          deliverables: [
+            'Готовый сайт-визитка или промо-сайт под телефон и компьютер',
+            'Открытые цены, структура под заявки и переход в Telegram или МАКС',
+            'Базовая настройка и публикация под ключ'
+          ]
+        },
+        auto: {
+          name: 'Автоматизация',
+          desc: 'Сайт + бот или автоворонка',
+          priceNum: 30000,
+          priceLabel: 'от 30 000 ₽',
+          situation: 'Реклама идёт, но обращения теряются',
+          deliverables: [
+            'Сайт-визитка или промо-сайт под ключ',
+            'Telegram-бот или автоворонка с мгновенным ответом клиенту',
+            'Сквозная связка сайта и бота без потери обращений'
+          ]
+        },
+        sub: {
+          name: 'Абонемент',
+          desc: 'Сайт + бот + ведение контента',
+          priceNum: 40000,
+          priceLabel: '40 000 ₽/мес',
+          situation: 'Нужна система под ключ с ведением',
+          deliverables: [
+            'Сайт + бот и автоворонка в одной связке',
+            'Регулярное ведение контента с воронкой продаж',
+            'Единая точка ответственности в цифрах'
+          ]
+        },
+        smm: {
+          name: 'Ведение соцсетей',
+          desc: 'Отдельная опция',
+          priceNum: 15000,
+          priceLabel: 'от 15 000 ₽/мес',
+          situation: 'Сайт уже работает, некому вести соцсети',
+          deliverables: [
+            '2 канала, 8-10 публикаций в неделю без съёмки',
+            'Telegram, ВК, МАКС, YouTube, Instagram',
+            'Тексты и обложки в вашем стиле под реальные обращения'
+          ]
+        }
+      };
+
+      var STORAGE_KEY = 'vizitka_uslug_calc_v1';
+      var state = { pkg: 'start', check: 15000 };
+
+      try {
+        var saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
+        if (saved && PACKAGES[saved.pkg] && typeof saved.check === 'number' && saved.check >= 1000) {
+          state = saved;
+        }
+      } catch (err) {}
+
+      var optionBtns = Array.prototype.slice.call(document.querySelectorAll('.calc-option'));
+      var pkgCards = Array.prototype.slice.call(document.querySelectorAll('[data-card-pkg]'));
+      var presetBtns = Array.prototype.slice.call(document.querySelectorAll('.calc-preset'));
+      var inputEl = document.getElementById('avgCheckInput');
+      var rangeEl = document.getElementById('avgCheckRange');
+      var resPkgName = document.getElementById('resPkgName');
+      var resPkgDesc = document.getElementById('resPkgDesc');
+      var resPkgPrice = document.getElementById('resPkgPrice');
+      var resPayback = document.getElementById('resPayback');
+      var resPaybackTag = document.getElementById('resPaybackTag');
+      var resPaybackBar = document.getElementById('resPaybackBar');
+      var resDeliverables = document.getElementById('resDeliverables');
+      var resCopyMini = document.getElementById('resCopyMini');
+      var resPreview = document.getElementById('resPreview');
+      var resTgLink = document.getElementById('resTgLink');
+      var resMaxLink = document.getElementById('resMaxLink');
+      var finalTgLink = document.getElementById('finalTgLink');
+      var finalMaxLink = document.getElementById('finalMaxLink');
+      var copyStatus = document.getElementById('calcCopyStatus');
+
+      function formatRub(n) {
+        return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+      }
+
+      function pluralClients(n) {
+        var mod100 = n % 100;
+        var mod10 = n % 10;
+        if (mod100 >= 11 && mod100 <= 14) return n + ' клиентов';
+        if (mod10 === 1) return n + ' клиент';
+        if (mod10 >= 2 && mod10 <= 4) return n + ' клиента';
+        return n + ' клиентов';
+      }
+
+      function buildMessage(pkg, checkVal, clientsCount) {
+        return (
+          'Здравствуйте, Сергей! Прошёл расчёт на сайте:\n' +
+          'Задача: ' + pkg.situation + '\n' +
+          'Формат: ' + pkg.name + ' (' + pkg.priceLabel + '), средний чек ' + formatRub(checkVal) + ' ₽ (ориентир окупаемости: ' + pluralClients(clientsCount) + ')'
+        );
+      }
+
+      function render() {
+        var pkg = PACKAGES[state.pkg] || PACKAGES.start;
+        var safeCheck = Math.max(1000, Math.min(2000000, state.check || 15000));
+        var clientsCount = Math.max(1, Math.ceil(pkg.priceNum / safeCheck));
+        var msg = buildMessage(pkg, safeCheck, clientsCount);
+
+        optionBtns.forEach(function (btn) {
+          btn.setAttribute('aria-pressed', btn.getAttribute('data-pkg') === state.pkg ? 'true' : 'false');
+        });
+
+        pkgCards.forEach(function (card) {
+          var isSelected = card.getAttribute('data-card-pkg') === state.pkg;
+          card.classList.toggle('is-active', isSelected);
+          card.setAttribute('aria-selected', isSelected ? 'true' : 'false');
+        });
+
+        presetBtns.forEach(function (btn) {
+          btn.setAttribute('aria-pressed', Number(btn.getAttribute('data-check')) === safeCheck ? 'true' : 'false');
+        });
+
+        if (document.activeElement !== inputEl) {
+          inputEl.value = formatRub(safeCheck);
+        }
+        rangeEl.value = String(Math.min(200000, Math.max(2000, safeCheck)));
+
+        resPkgName.textContent = pkg.name;
+        resPkgDesc.textContent = pkg.desc;
+        resPkgPrice.textContent = pkg.priceLabel;
+        resPayback.textContent = pluralClients(clientsCount);
+        if (resPaybackTag) {
+          resPaybackTag.textContent = clientsCount <= 2 ? 'быстрая окупаемость' : (clientsCount <= 5 ? 'рабочий горизонт' : 'системный рост');
+        }
+        if (resPaybackBar) {
+          var fillPct = Math.max(18, Math.min(100, Math.round((1 / Math.min(clientsCount, 8)) * 100)));
+          resPaybackBar.style.width = fillPct + '%';
+        }
+        if (resDeliverables && pkg.deliverables) {
+          resDeliverables.innerHTML = pkg.deliverables.map(function (item) {
+            return '<li>' + item + '</li>';
+          }).join('');
+        }
+        resPreview.textContent = msg;
+
+        var tgUrl = 'https://t.me/Svroum?text=' + encodeURIComponent(msg);
+        resTgLink.href = tgUrl;
+        if (finalTgLink) finalTgLink.href = tgUrl;
+
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify({ pkg: state.pkg, check: safeCheck }));
+        } catch (err) {}
+      }
+
+      optionBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          state.pkg = btn.getAttribute('data-pkg');
+          copyStatus.textContent = '';
+          render();
+        });
+      });
+
+      presetBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          state.check = Number(btn.getAttribute('data-check'));
+          inputEl.value = formatRub(state.check);
+          copyStatus.textContent = '';
+          render();
+        });
+      });
+
+      rangeEl.addEventListener('input', function () {
+        state.check = Number(rangeEl.value);
+        inputEl.value = formatRub(state.check);
+        copyStatus.textContent = '';
+        render();
+      });
+
+      inputEl.addEventListener('input', function () {
+        var digits = inputEl.value.replace(/[^\d]/g, '');
+        if (!digits) return;
+        state.check = Number(digits);
+        copyStatus.textContent = '';
+        render();
+      });
+
+      inputEl.addEventListener('blur', function () {
+        if (!state.check || state.check < 1000) state.check = 15000;
+        inputEl.value = formatRub(state.check);
+        render();
+      });
+
+      function copyCurrentMessage() {
+        var text = resPreview.textContent || '';
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(function () {
+            copyStatus.textContent = 'Текст расчёта скопирован в буфер обмена';
+          }).catch(function () {});
+        }
+      }
+
+      resTgLink.addEventListener('click', copyCurrentMessage);
+      resMaxLink.addEventListener('click', copyCurrentMessage);
+      if (resCopyMini) resCopyMini.addEventListener('click', copyCurrentMessage);
+      if (finalTgLink) finalTgLink.addEventListener('click', copyCurrentMessage);
+      if (finalMaxLink) finalMaxLink.addEventListener('click', copyCurrentMessage);
+
+      pkgCards.forEach(function (card) {
+        card.addEventListener('click', function (e) {
+          if (e.target && e.target.closest && e.target.closest('[data-pick-pkg]')) return;
+          var pkgKey = card.getAttribute('data-card-pkg');
+          if (PACKAGES[pkgKey]) {
+            state.pkg = pkgKey;
+            copyStatus.textContent = '';
+            render();
+          }
+        });
+      });
+
+      var pickBtns = Array.prototype.slice.call(document.querySelectorAll('[data-pick-pkg]'));
+      pickBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var pkgKey = btn.getAttribute('data-pick-pkg');
+          if (PACKAGES[pkgKey]) {
+            state.pkg = pkgKey;
+            copyStatus.textContent = '';
+            render();
+            var calcSection = document.getElementById('calc');
+            if (calcSection) calcSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+        });
+      });
+
+      render();
+    })();
+  </script>
+</body>
+</html>
