@@ -1008,7 +1008,43 @@
       font-size: 16px;
       line-height: 1.56;
       color: var(--text-muted);
-      margin-bottom: 18px;
+      margin-bottom: 24px;
+    }
+
+    .btn-samples {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      min-height: 56px;
+      padding: 0 26px;
+      border-radius: 999px;
+      background-color: rgba(47, 212, 200, 0.08);
+      border: 1px solid rgba(47, 212, 200, 0.42);
+      color: var(--text);
+      font-family: var(--font-heading);
+      font-size: 15px;
+      font-weight: 700;
+      touch-action: manipulation;
+      -webkit-user-select: none;
+      user-select: none;
+      transition: background-color 0.2s var(--ease-out), border-color 0.2s var(--ease-out), transform 0.1s ease-out;
+    }
+
+    .btn-samples svg {
+      width: 17px;
+      height: 17px;
+      color: var(--accent);
+      transition: transform 0.22s var(--ease-fluid);
+    }
+
+    .btn-samples:active {
+      transform: scale(0.985);
+    }
+
+    .btn-samples:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
     }
 
     .skills-bezel {
@@ -1322,8 +1358,13 @@
         background-color: rgba(47, 212, 200, 0.08);
       }
       .btn-secondary:hover svg,
+      .btn-samples:hover svg,
       .case-link:hover svg {
         transform: translateX(3px);
+      }
+      .btn-samples:hover {
+        background-color: rgba(47, 212, 200, 0.16);
+        border-color: rgba(47, 212, 200, 0.7);
       }
       .filter-btn:hover:not([aria-pressed="true"]) {
         border-color: rgba(47, 212, 200, 0.42);
@@ -1569,6 +1610,10 @@
       .method-step-btn {
         font-size: 14px;
         padding: 0 10px;
+      }
+      .btn-samples {
+        width: 100%;
+        min-height: 54px;
       }
       .skills-paper {
         padding: 22px 20px 20px;
@@ -2049,7 +2094,7 @@
             <p class="method-note">
               Делаю контент, который помогает решить бизнес-задачи заказчика.
             </p>
-            <a class="case-link case-link--accent" href="https://svroum.ru/cases/content-examples/">
+            <a class="btn-samples" href="https://svroum.ru/cases/content-examples/">
               <span>Смотреть примеры контента</span>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M5 12h14"></path>
