@@ -1,0 +1,2818 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Стройпример - ремонт квартир под ключ с фиксированной сметой</title>
+  <meta name="description" content="Ремонт квартир под ключ с фиксированной сметой до старта. Считаем стоимость работ и материалов до подписания договора. Оплата после приёмки каждого этапа.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#111214">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@600;700;800&family=JetBrains+Mono:wght@500;600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #111214;
+      --bg-alt: #181A1D;
+      --card: #1D2024;
+      --paper: #FAF8F4;
+      --paper-soft: #F1ECE4;
+      --paper-deep: #E8E1D6;
+      --ink: #F5F4F0;
+      --ink-2: rgba(240, 238, 232, 0.86);
+      --ink-3: rgba(196, 194, 188, 0.74);
+      --paper-ink: #17181A;
+      --paper-muted: #595D64;
+      --accent: #D47A46;
+      --accent-hover: #E58D59;
+      --accent-ink: #111214;
+      --line: rgba(255, 255, 255, 0.14);
+      --line-soft: rgba(255, 255, 255, 0.08);
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+      --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+      --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+      --font-display: "Golos Text", system-ui, -apple-system, "Segoe UI", sans-serif;
+      --font-body: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+      --max: 1320px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-tap-highlight-color: transparent;
+      overscroll-behavior-y: none;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.56;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    /* GPU-safe fixed architectural grain */
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: 40;
+      pointer-events: none;
+      opacity: 0.024;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    /* Reading progress thread */
+    .read-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      z-index: 50;
+      pointer-events: none;
+      background: rgba(255, 255, 255, 0.04);
+    }
+
+    .read-progress-bar {
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, #B56233 0%, var(--accent) 60%, var(--accent-hover) 100%);
+      transform-origin: 0 50%;
+      transform: scaleX(0);
+    }
+
+    a, button {
+      touch-action: manipulation;
+    }
+
+    button, .btn-primary, .btn-copy, .btn-preset, .faq-btn {
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    a:focus-visible,
+    button:focus-visible,
+    input:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+    }
+
+    .wrap {
+      width: 100%;
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 0 56px;
+    }
+
+    /* Scroll reveal choreography (GPU-safe transform + opacity) */
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 640ms var(--ease-out), transform 680ms var(--ease-out);
+    }
+
+    .reveal.is-in {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .reveal-delay-1 { transition-delay: 80ms; }
+    .reveal-delay-2 { transition-delay: 160ms; }
+
+    /* ================= SCREEN 1: HERO ================= */
+    .hero {
+      position: relative;
+      min-height: 100svh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+      background: var(--bg);
+      isolation: isolate;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      z-index: -2;
+      background: var(--bg);
+    }
+
+    .hero-bg img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 68% 48%;
+      display: block;
+      filter: brightness(1.06) contrast(1.04) saturate(1.02);
+    }
+
+    .hero-scrim {
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background:
+        linear-gradient(
+          90deg,
+          rgba(17, 18, 20, 0.90) 0%,
+          rgba(17, 18, 20, 0.68) 38%,
+          rgba(17, 18, 20, 0.18) 64%,
+          rgba(17, 18, 20, 0.06) 100%
+        ),
+        linear-gradient(
+          180deg,
+          rgba(17, 18, 20, 0.42) 0%,
+          rgba(17, 18, 20, 0.04) 28%,
+          rgba(17, 18, 20, 0.14) 72%,
+          rgba(17, 18, 20, 0.86) 100%
+        );
+    }
+
+    .hero-top {
+      padding-top: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .hero-meta {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--ink-2);
+    }
+
+    .hero-city {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .hero-city svg {
+      width: 15px;
+      height: 15px;
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .hero-rating {
+      display: none;
+      align-items: center;
+      gap: 6px;
+      padding-left: 12px;
+      border-left: 1px solid var(--line);
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .hero-rating.is-visible {
+      display: inline-flex;
+    }
+
+    .brand-plate {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 18px;
+      border-radius: 999px;
+      background: rgba(17, 18, 20, 0.64);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+      font-family: var(--font-display);
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+
+    .brand-mark {
+      width: 10px;
+      height: 10px;
+      border: 2px solid var(--accent);
+      border-radius: 2px;
+      flex-shrink: 0;
+    }
+
+    .hero-main {
+      padding: 56px 0 42px;
+      max-width: 760px;
+    }
+
+    .hero-title {
+      margin: 0 0 20px;
+      font-family: var(--font-display);
+      font-size: clamp(31px, 4.05vw, 58px);
+      font-weight: 800;
+      line-height: 1.06;
+      letter-spacing: -0.032em;
+      color: var(--ink);
+      text-shadow: 0 2px 24px rgba(0, 0, 0, 0.34);
+    }
+
+    .hero-title-accent {
+      color: #F2B086;
+    }
+
+    .hero-lead {
+      margin: 0 0 22px;
+      max-width: 580px;
+      font-size: clamp(16px, 1.38vw, 19px);
+      line-height: 1.56;
+      color: var(--ink-2);
+    }
+
+    .hero-price-line {
+      margin: 0 0 30px;
+      display: inline-flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px 18px;
+      font-family: var(--font-mono);
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.01em;
+    }
+
+    .hero-price-accent {
+      color: var(--accent-hover);
+    }
+
+    .hero-price-sep {
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.35);
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      min-height: 58px;
+      padding: 8px 10px 8px 28px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: var(--accent);
+      color: var(--accent-ink);
+      font-family: var(--font-display);
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      text-decoration: none;
+      cursor: pointer;
+      box-shadow:
+        0 14px 36px rgba(212, 122, 70, 0.28),
+        inset 0 1px 0 rgba(255, 255, 255, 0.38);
+      transition: background-color 180ms var(--ease-out), transform 120ms var(--ease-out), box-shadow 200ms var(--ease-out);
+    }
+
+    .btn-primary:active {
+      transform: scale(0.985);
+    }
+
+    .btn-circle {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--accent-ink);
+      color: var(--ink);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: transform 240ms var(--ease-out);
+    }
+
+    .btn-circle svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    .hero-strip-wrap {
+      border-top: 1px solid var(--line);
+      background: linear-gradient(180deg, rgba(17, 18, 20, 0.42) 0%, rgba(17, 18, 20, 0.86) 100%);
+    }
+
+    .hero-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0;
+    }
+
+    .hero-point {
+      padding: 22px 28px 24px 0;
+      border-right: 1px solid var(--line);
+    }
+
+    .hero-point:not(:first-child) {
+      padding-left: 28px;
+    }
+
+    .hero-point:last-child {
+      border-right: none;
+      padding-right: 0;
+    }
+
+    .hero-point-title {
+      margin: 0 0 4px;
+      font-family: var(--font-display);
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--ink);
+      letter-spacing: -0.01em;
+    }
+
+    .hero-point-desc {
+      margin: 0;
+      font-size: 16px;
+      line-height: 1.45;
+      color: rgba(232, 230, 224, 0.82);
+    }
+
+    /* ================= SCREEN 2: CALCULATOR ================= */
+    .calc-section {
+      position: relative;
+      background:
+        radial-gradient(680px 340px at 18% 0%, rgba(212, 122, 70, 0.10), transparent 72%),
+        radial-gradient(520px 280px at 86% 100%, rgba(212, 122, 70, 0.06), transparent 72%),
+        var(--bg-alt);
+      padding: 100px 0 108px;
+      border-top: 1px solid var(--line-soft);
+    }
+
+    .section-head {
+      margin-bottom: 38px;
+      max-width: 980px;
+    }
+
+    .section-title {
+      margin: 0 0 12px;
+      font-family: var(--font-display);
+      font-size: clamp(29px, 3.55vw, 48px);
+      font-weight: 800;
+      line-height: 1.09;
+      letter-spacing: -0.032em;
+      color: var(--ink);
+    }
+
+    .section-lead {
+      margin: 0;
+      font-size: 18px;
+      line-height: 1.56;
+      color: var(--ink-2);
+    }
+
+    .calc-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 28px;
+      align-items: stretch;
+    }
+
+    .bezel-dark {
+      padding: 6px;
+      border-radius: 24px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      display: flex;
+      flex-direction: column;
+      transition: border-color 220ms var(--ease-out);
+    }
+
+    .calc-controls {
+      flex: 1;
+      background: var(--card);
+      border-radius: 19px;
+      padding: 32px;
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.11);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 26px;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .field-label-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .field-label {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--ink-3);
+    }
+
+    .area-readout {
+      font-family: var(--font-display);
+      font-size: 30px;
+      font-weight: 800;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.025em;
+    }
+
+    .level-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .choice-btn {
+      width: 100%;
+      min-height: 56px;
+      padding: 14px 18px;
+      border-radius: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      background: rgba(255, 255, 255, 0.025);
+      color: var(--ink);
+      font-family: var(--font-body);
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 3px;
+      transition: border-color 180ms var(--ease-out), background-color 180ms var(--ease-out), transform 110ms var(--ease-out);
+    }
+
+    .choice-btn:active {
+      transform: scale(0.99);
+    }
+
+    .choice-btn.is-active {
+      border-color: var(--accent);
+      background: rgba(212, 122, 70, 0.14);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
+    }
+
+    .choice-title {
+      font-family: var(--font-display);
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .choice-rate {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink-3);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .choice-btn.is-active .choice-rate {
+      color: var(--accent-hover);
+    }
+
+    .choice-sub {
+      font-size: 16px;
+      line-height: 1.42;
+      color: var(--ink-3);
+    }
+
+    .seg-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .seg-btn {
+      min-height: 50px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      background: rgba(255, 255, 255, 0.025);
+      color: var(--ink-2);
+      font-family: var(--font-body);
+      font-size: 15px;
+      font-weight: 600;
+      text-align: center;
+      cursor: pointer;
+      transition: border-color 180ms var(--ease-out), background-color 180ms var(--ease-out), color 180ms var(--ease-out), transform 110ms var(--ease-out);
+    }
+
+    .seg-btn:active {
+      transform: scale(0.985);
+    }
+
+    .seg-btn.is-active {
+      border-color: var(--accent);
+      background: rgba(212, 122, 70, 0.15);
+      color: var(--ink);
+    }
+
+    .range-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .area-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 8px;
+      border-radius: 999px;
+      background: linear-gradient(
+        90deg,
+        var(--accent) 0%,
+        var(--accent) var(--pct, 29%),
+        rgba(255, 255, 255, 0.14) var(--pct, 29%),
+        rgba(255, 255, 255, 0.14) 100%
+      );
+      outline: none;
+      cursor: pointer;
+    }
+
+    .area-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: var(--paper);
+      border: 4px solid var(--accent);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.42);
+      cursor: pointer;
+      transition: transform 140ms var(--ease-out);
+    }
+
+    .area-slider::-moz-range-thumb {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: var(--paper);
+      border: 4px solid var(--accent);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.42);
+      cursor: pointer;
+    }
+
+    .range-scale {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--ink-3);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Printed Estimate Sheet */
+    .calc-sheet {
+      position: relative;
+      background: var(--paper);
+      color: var(--paper-ink);
+      border-radius: 22px;
+      padding: 32px 34px 30px;
+      box-shadow:
+        0 28px 64px rgba(0, 0, 0, 0.46),
+        inset 0 1px 0 rgba(255, 255, 255, 0.92);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+      overflow: hidden;
+    }
+
+    .sheet-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--paper-muted);
+    }
+
+    .sheet-badge {
+      padding: 5px 10px;
+      border-radius: 6px;
+      background: var(--paper-soft);
+      color: var(--paper-ink);
+      font-size: 12px;
+    }
+
+    .sheet-total-block {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      margin-top: 14px;
+    }
+
+    .sheet-caption {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--paper-muted);
+    }
+
+    .sheet-price {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: clamp(36px, 3.8vw, 54px);
+      font-weight: 800;
+      line-height: 1.02;
+      letter-spacing: -0.035em;
+      color: var(--paper-ink);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .sheet-term-row {
+      margin-top: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px 14px;
+    }
+
+    .sheet-term {
+      margin: 0;
+      font-family: var(--font-mono);
+      font-size: 14px;
+      font-weight: 500;
+      color: #8A4620;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .sheet-unit-rate {
+      margin: 0;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--paper-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Live budget structure bar */
+    .budget-bar {
+      display: flex;
+      gap: 4px;
+      height: 8px;
+      width: 100%;
+      margin-top: 12px;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .budget-seg {
+      height: 100%;
+      border-radius: 999px;
+      transition: flex-grow 380ms var(--ease-out);
+    }
+
+    .budget-seg.is-rough { background: #2D3138; }
+    .budget-seg.is-eng { background: #8E7D6A; }
+    .budget-seg.is-finish { background: var(--accent); }
+
+    .sheet-tear {
+      position: relative;
+      height: 18px;
+      margin: 0 -34px;
+      display: flex;
+      align-items: center;
+    }
+
+    .sheet-tear::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 1px;
+      width: 8px;
+      height: 16px;
+      border-radius: 0 16px 16px 0;
+      background: var(--bg-alt);
+    }
+
+    .sheet-tear::after {
+      content: "";
+      position: absolute;
+      right: 0;
+      top: 1px;
+      width: 8px;
+      height: 16px;
+      border-radius: 16px 0 0 16px;
+      background: var(--bg-alt);
+    }
+
+    .sheet-tear-line {
+      width: calc(100% - 34px);
+      margin: 0 auto;
+      border-top: 1.5px dashed rgba(23, 24, 26, 0.18);
+    }
+
+    .sheet-breakdown {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .breakdown-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 16px;
+      color: var(--paper-ink);
+    }
+
+    .breakdown-name {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .bd-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 2px;
+      flex-shrink: 0;
+    }
+
+    .bd-dot.is-rough { background: #2D3138; }
+    .bd-dot.is-eng { background: #8E7D6A; }
+    .bd-dot.is-finish { background: var(--accent); }
+
+    .breakdown-val {
+      font-family: var(--font-mono);
+      font-size: 15px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      color: var(--paper-ink);
+    }
+
+    .sheet-includes {
+      padding: 14px 16px;
+      border-radius: 14px;
+      background: var(--paper-soft);
+      border: 1px solid rgba(23, 24, 26, 0.08);
+    }
+
+    .sheet-includes-title {
+      margin: 0 0 8px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--paper-muted);
+    }
+
+    .sheet-includes-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      transition: opacity 180ms var(--ease), filter 180ms var(--ease);
+    }
+
+    .sheet-includes-list.is-swapping {
+      opacity: 0.35;
+      filter: blur(2px);
+    }
+
+    .sheet-includes-list li {
+      position: relative;
+      padding-left: 16px;
+      font-size: 16px;
+      line-height: 1.44;
+      color: var(--paper-ink);
+    }
+
+    .sheet-includes-list li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 8px;
+      width: 6px;
+      height: 6px;
+      border-radius: 2px;
+      background: var(--accent);
+    }
+
+    /* Live Telegram preview line (pure paper artifact, no fake phone/chat) */
+    .tg-preview-box {
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: #FFFFFF;
+      border: 1px solid rgba(23, 24, 26, 0.11);
+    }
+
+    .tg-preview-label {
+      display: block;
+      margin-bottom: 4px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--paper-muted);
+    }
+
+    .tg-preview-text {
+      margin: 0;
+      font-size: 14px;
+      line-height: 1.42;
+      color: var(--paper-ink);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .sheet-note {
+      margin: 0;
+      font-size: 14px;
+      line-height: 1.48;
+      color: var(--paper-muted);
+    }
+
+    .sheet-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .sheet-actions .btn-primary {
+      width: 100%;
+      box-shadow: 0 10px 26px rgba(212, 122, 70, 0.28);
+    }
+
+    .btn-copy {
+      width: 100%;
+      min-height: 48px;
+      padding: 10px 18px;
+      border-radius: 999px;
+      border: 1px solid rgba(23, 24, 26, 0.18);
+      background: transparent;
+      color: var(--paper-ink);
+      font-family: var(--font-body);
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: background-color 180ms var(--ease), border-color 180ms var(--ease), color 180ms var(--ease), transform 110ms var(--ease);
+    }
+
+    .btn-copy.is-copied {
+      border-color: var(--accent);
+      background: rgba(212, 122, 70, 0.12);
+      color: #7D3E1A;
+    }
+
+    .btn-copy span {
+      transition: opacity 140ms var(--ease), filter 140ms var(--ease);
+    }
+
+    .btn-copy.is-fading span {
+      opacity: 0;
+      filter: blur(3px);
+    }
+
+    .btn-copy:active {
+      transform: scale(0.985);
+    }
+
+    .btn-copy svg {
+      width: 16px;
+      height: 16px;
+    }
+
+    /* ================= SCREEN 3: PROJECTS (BENTO 1+2) ================= */
+    .projects-section {
+      background:
+        radial-gradient(620px 300px at 84% 0%, rgba(212, 122, 70, 0.07), transparent 72%),
+        var(--bg);
+      padding: 100px 0 108px;
+      border-top: 1px solid var(--line-soft);
+    }
+
+    .bento-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+    }
+
+    .project-card {
+      padding: 6px;
+      border-radius: 24px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      display: flex;
+      flex-direction: column;
+      transition: border-color 240ms var(--ease-out), transform 260ms var(--ease-out);
+    }
+
+    .project-card.is-featured {
+      grid-column: 1 / -1;
+    }
+
+    .project-inner {
+      flex: 1;
+      background: var(--card);
+      border-radius: 19px;
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.10);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .project-card.is-featured .project-inner {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    }
+
+    .project-media {
+      position: relative;
+      overflow: hidden;
+      background: #141619;
+      aspect-ratio: 16 / 10;
+    }
+
+    .project-card.is-featured .project-media {
+      aspect-ratio: auto;
+      min-height: 410px;
+      height: 100%;
+    }
+
+    .project-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 480ms var(--ease-out);
+    }
+
+    .project-body {
+      padding: 28px 30px 30px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .project-card.is-featured .project-body {
+      padding: 34px 36px;
+    }
+
+    .project-meta {
+      margin: 0 0 12px;
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--accent-hover);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .project-title {
+      margin: 0 0 18px;
+      font-family: var(--font-display);
+      font-size: 24px;
+      font-weight: 700;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+
+    .project-card.is-featured .project-title {
+      font-size: 28px;
+    }
+
+    .project-stats {
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 10px 20px;
+      padding: 14px 0 18px;
+      margin-bottom: 18px;
+      border-top: 1px solid var(--line-soft);
+      border-bottom: 1px solid var(--line-soft);
+    }
+
+    .project-price {
+      font-family: var(--font-display);
+      font-size: 30px;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .project-term {
+      font-family: var(--font-mono);
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--ink-3);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .project-list {
+      margin: 0 0 26px;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .project-list li {
+      position: relative;
+      padding-left: 18px;
+      font-size: 16px;
+      line-height: 1.48;
+      color: var(--ink-2);
+    }
+
+    .project-list li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 10px;
+      width: 6px;
+      height: 6px;
+      border-radius: 2px;
+      background: var(--accent);
+    }
+
+    .btn-preset {
+      margin-top: auto;
+      width: 100%;
+      min-height: 48px;
+      padding: 10px 18px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--ink);
+      font-family: var(--font-body);
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      transition: border-color 180ms var(--ease-out), background-color 180ms var(--ease-out), transform 110ms var(--ease-out);
+    }
+
+    .btn-preset:active {
+      transform: scale(0.985);
+    }
+
+    .btn-preset svg {
+      width: 17px;
+      height: 17px;
+      color: var(--accent-hover);
+      flex-shrink: 0;
+      transition: transform 200ms var(--ease-out);
+    }
+
+    /* ================= SCREEN 4: STAGES (EDITORIAL SPLIT) ================= */
+    .stages-section {
+      background:
+        radial-gradient(560px 280px at 14% 12%, rgba(212, 122, 70, 0.07), transparent 72%),
+        var(--bg-alt);
+      padding: 100px 0 108px;
+      border-top: 1px solid var(--line-soft);
+    }
+
+    .stages-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+      gap: 56px;
+      align-items: start;
+    }
+
+    .stages-sticky {
+      position: sticky;
+      top: 36px;
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    .pay-card {
+      padding: 6px;
+      border-radius: 22px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      transition: border-color 220ms var(--ease-out);
+    }
+
+    .pay-card-inner {
+      background: var(--card);
+      border-radius: 17px;
+      padding: 26px 26px 24px;
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.10);
+    }
+
+    .pay-card-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .pay-card-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 19px;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      color: var(--ink);
+    }
+
+    .pay-card-ref {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--ink-3);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .pay-bar {
+      display: grid;
+      grid-template-columns: 20fr 30fr 30fr 20fr;
+      gap: 6px;
+      height: 10px;
+      margin-bottom: 18px;
+    }
+
+    .pay-seg {
+      border-radius: 999px;
+      background: rgba(212, 122, 70, 0.35);
+    }
+
+    .pay-seg:nth-child(2) { background: rgba(212, 122, 70, 0.58); }
+    .pay-seg:nth-child(3) { background: rgba(212, 122, 70, 0.80); }
+    .pay-seg:nth-child(4) { background: var(--accent); }
+
+    .pay-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .pay-item {
+      padding: 13px 14px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.025);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+    }
+
+    .pay-item-top {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 5px;
+    }
+
+    .pay-pct {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 21px;
+      font-weight: 800;
+      color: var(--accent-hover);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.1;
+    }
+
+    .pay-rub {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .pay-label {
+      display: block;
+      font-size: 15px;
+      line-height: 1.38;
+      color: var(--ink-2);
+    }
+
+    .pay-note {
+      margin: 0;
+      padding-top: 16px;
+      border-top: 1px solid var(--line-soft);
+      font-size: 16px;
+      line-height: 1.5;
+      color: var(--ink-3);
+    }
+
+    .stages-list {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .stage-row {
+      padding: 28px 0;
+      border-top: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .stage-row:first-child {
+      padding-top: 4px;
+      border-top: none;
+    }
+
+    .stage-row:last-child {
+      padding-bottom: 0;
+    }
+
+    .stage-kicker {
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--accent-hover);
+    }
+
+    .stage-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 23px;
+      font-weight: 700;
+      line-height: 1.22;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+
+    .stage-desc {
+      margin: 0;
+      font-size: 16px;
+      line-height: 1.58;
+      color: var(--ink-2);
+    }
+
+    .stage-output {
+      margin-top: 6px;
+      padding: 12px 16px;
+      border-radius: 0 10px 10px 0;
+      background: rgba(255, 255, 255, 0.03);
+      border-left: 2px solid var(--accent);
+      font-size: 16px;
+      line-height: 1.48;
+      color: var(--ink-2);
+    }
+
+    .stage-output strong {
+      color: var(--ink);
+      font-weight: 700;
+    }
+
+    /* ================= SCREEN 5: FAQ, FINAL CTA & FOOTER ================= */
+    .faq-section {
+      background: var(--bg);
+      padding: 100px 0 calc(48px + env(safe-area-inset-bottom, 0px));
+      border-top: 1px solid var(--line-soft);
+    }
+
+    .narrow-wrap {
+      width: 100%;
+      max-width: 880px;
+      margin: 0 auto;
+      padding: 0 28px;
+    }
+
+    .faq-head {
+      margin-bottom: 32px;
+    }
+
+    .faq-list {
+      border-top: 1px solid var(--line);
+      margin-bottom: 64px;
+    }
+
+    .faq-item {
+      border-bottom: 1px solid var(--line);
+    }
+
+    .faq-btn {
+      width: 100%;
+      min-height: 64px;
+      padding: 20px 8px 20px 0;
+      border: none;
+      background: transparent;
+      color: var(--ink);
+      font-family: var(--font-display);
+      font-size: 19px;
+      font-weight: 700;
+      line-height: 1.3;
+      letter-spacing: -0.015em;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      transition: color 180ms var(--ease-out);
+    }
+
+    .faq-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      color: var(--ink-2);
+      transition: transform 280ms var(--ease-drawer), border-color 180ms var(--ease-out), color 180ms var(--ease-out);
+    }
+
+    .faq-item.is-open .faq-icon {
+      transform: rotate(45deg);
+      border-color: var(--accent);
+      color: var(--accent-hover);
+    }
+
+    .faq-icon svg {
+      width: 16px;
+      height: 16px;
+    }
+
+    /* Smooth accordion via grid-template-rows */
+    .faq-collapse {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 300ms var(--ease-drawer);
+    }
+
+    .faq-item.is-open .faq-collapse {
+      grid-template-rows: 1fr;
+    }
+
+    .faq-collapse-inner {
+      overflow: hidden;
+    }
+
+    .faq-panel {
+      padding: 0 40px 22px 0;
+      font-size: 16px;
+      line-height: 1.62;
+      color: var(--ink-2);
+    }
+
+    .final-bezel {
+      padding: 6px;
+      border-radius: 26px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.10);
+      margin-bottom: 56px;
+      transition: border-color 240ms var(--ease-out);
+    }
+
+    .final-card {
+      background:
+        radial-gradient(500px 240px at 50% 0%, rgba(212, 122, 70, 0.18), transparent 72%),
+        var(--card);
+      border-radius: 21px;
+      padding: 48px 44px;
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .final-title {
+      margin: 0 0 14px;
+      max-width: 640px;
+      font-family: var(--font-display);
+      font-size: clamp(24px, 3vw, 36px);
+      font-weight: 800;
+      line-height: 1.14;
+      letter-spacing: -0.025em;
+      color: var(--ink);
+      text-wrap: balance;
+    }
+
+    .final-lead {
+      margin: 0 0 30px;
+      max-width: 560px;
+      font-size: 17px;
+      line-height: 1.56;
+      color: var(--ink-2);
+    }
+
+    .site-footer {
+      border-top: 1px solid var(--line-soft);
+      padding-top: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px 24px;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      color: var(--ink-3);
+    }
+
+    .site-footer a {
+      color: var(--ink-2);
+      text-decoration: none;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.22);
+      transition: color 160ms var(--ease-out), border-color 160ms var(--ease-out);
+    }
+
+    /* Desktop hover-only capability guard (mobile-native) */
+    @media (hover: hover) and (pointer: fine) {
+      .btn-primary:hover {
+        background: var(--accent-hover);
+        box-shadow:
+          0 18px 44px rgba(212, 122, 70, 0.36),
+          inset 0 1px 0 rgba(255, 255, 255, 0.44);
+      }
+
+      .btn-primary:hover .btn-circle {
+        transform: translate(3px, -1px) scale(1.05);
+      }
+
+      .bezel-dark:hover,
+      .pay-card:hover,
+      .final-bezel:hover {
+        border-color: rgba(212, 122, 70, 0.42);
+        box-shadow: inset 0 1px 0 rgba(242, 176, 134, 0.28);
+      }
+
+      .project-card:hover {
+        border-color: rgba(212, 122, 70, 0.42);
+        box-shadow: inset 0 1px 0 rgba(242, 176, 134, 0.28);
+      }
+
+      .project-card:hover .project-media img {
+        transform: scale(1.028);
+      }
+
+      .choice-btn:hover {
+        border-color: rgba(255, 255, 255, 0.24);
+        background: rgba(255, 255, 255, 0.05);
+      }
+
+      .seg-btn:hover {
+        border-color: rgba(255, 255, 255, 0.24);
+        color: var(--ink);
+      }
+
+      .area-slider::-webkit-slider-thumb:hover {
+        transform: scale(1.08);
+      }
+
+      .btn-copy:hover {
+        background: rgba(23, 24, 26, 0.05);
+        border-color: rgba(23, 24, 26, 0.34);
+      }
+
+      .btn-preset:hover {
+        border-color: var(--accent);
+        background: rgba(212, 122, 70, 0.12);
+      }
+
+      .btn-preset:hover svg {
+        transform: translateX(3px);
+      }
+
+      .faq-btn:hover {
+        color: var(--accent-hover);
+      }
+
+      .site-footer a:hover {
+        color: var(--accent-hover);
+        border-color: var(--accent-hover);
+      }
+    }
+
+    @media (max-width: 980px) {
+      .wrap {
+        padding: 0 28px;
+      }
+
+      .calc-section,
+      .projects-section,
+      .stages-section {
+        padding: 68px 0 76px;
+      }
+
+      .faq-section {
+        padding: 68px 0 calc(40px + env(safe-area-inset-bottom, 0px));
+      }
+
+      .calc-grid,
+      .bento-grid,
+      .stages-layout {
+        grid-template-columns: 1fr;
+        gap: 24px;
+      }
+
+      .stages-sticky {
+        position: static;
+      }
+
+      .project-card.is-featured .project-inner {
+        grid-template-columns: 1fr;
+      }
+
+      .project-card.is-featured .project-media {
+        aspect-ratio: 16 / 10;
+        min-height: 0;
+        height: auto;
+      }
+
+      .hero-strip {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-point,
+      .hero-point:not(:first-child) {
+        padding: 16px 0;
+        border-right: none;
+        border-bottom: 1px solid var(--line-soft);
+      }
+
+      .hero-point:last-child {
+        border-bottom: none;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .wrap {
+        padding: 0 20px;
+      }
+
+      .hero {
+        min-height: 100svh;
+      }
+
+      .hero-bg img {
+        object-position: 72% 45%;
+      }
+
+      .hero-scrim {
+        background:
+          linear-gradient(
+            180deg,
+            rgba(17, 18, 20, 0.44) 0%,
+            rgba(17, 18, 20, 0.38) 20%,
+            rgba(17, 18, 20, 0.76) 46%,
+            rgba(17, 18, 20, 0.95) 74%,
+            rgba(17, 18, 20, 0.98) 100%
+          );
+      }
+
+      .hero-top {
+        padding-top: 18px;
+        gap: 10px;
+      }
+
+      .hero-meta {
+        font-size: 11.5px;
+        gap: 8px;
+      }
+
+      .brand-plate {
+        padding: 8px 13px;
+        font-size: 12px;
+        letter-spacing: 0.06em;
+      }
+
+      .hero-main {
+        padding: 82px 0 24px;
+      }
+
+      .hero-title {
+        font-size: 30px;
+        line-height: 1.09;
+        margin-bottom: 14px;
+      }
+
+      .hero-lead {
+        font-size: 16px;
+        margin-bottom: 16px;
+      }
+
+      .hero-price-line {
+        font-size: 13px;
+        margin-bottom: 22px;
+        gap: 8px 12px;
+      }
+
+      .btn-primary {
+        width: 100%;
+        min-height: 54px;
+        padding: 6px 8px 6px 18px;
+        font-size: 14px;
+        gap: 10px;
+        white-space: nowrap;
+      }
+
+      .btn-circle {
+        width: 38px;
+        height: 38px;
+      }
+
+      .hero-point {
+        padding: 14px 0;
+      }
+
+      .hero-point-title,
+      .hero-point-desc {
+        font-size: 16px;
+      }
+
+      .calc-section,
+      .projects-section,
+      .stages-section {
+        padding: 56px 0 64px;
+      }
+
+      .faq-section {
+        padding: 56px 0 calc(32px + env(safe-area-inset-bottom, 0px));
+      }
+
+      .narrow-wrap {
+        padding: 0 20px;
+      }
+
+      .section-head {
+        margin-bottom: 26px;
+      }
+
+      .section-lead {
+        font-size: 16px;
+      }
+
+      .calc-controls {
+        padding: 22px 18px;
+        gap: 22px;
+      }
+
+      .choice-btn {
+        padding: 13px 14px;
+      }
+
+      .choice-title {
+        font-size: 15px;
+        gap: 6px;
+      }
+
+      .choice-rate {
+        font-size: 12px;
+      }
+
+      .choice-sub {
+        font-size: 15.5px;
+      }
+
+      .seg-btn {
+        font-size: 14px;
+        padding: 10px 8px;
+        line-height: 1.3;
+      }
+
+      .calc-sheet {
+        padding: 24px 20px 22px;
+        gap: 16px;
+      }
+
+      .sheet-tear {
+        margin: 0 -20px;
+      }
+
+      .breakdown-row {
+        font-size: 15px;
+      }
+
+      .project-body,
+      .project-card.is-featured .project-body {
+        padding: 22px 20px 22px;
+      }
+
+      .project-meta {
+        font-size: 11px;
+        letter-spacing: 0.02em;
+      }
+
+      .project-title,
+      .project-card.is-featured .project-title {
+        font-size: 22px;
+      }
+
+      .project-price {
+        font-size: 26px;
+      }
+
+      .btn-preset {
+        font-size: 14px;
+        padding: 10px 14px;
+        white-space: nowrap;
+      }
+
+      .pay-card-inner {
+        padding: 20px 18px 18px;
+      }
+
+      .pay-grid {
+        gap: 10px;
+      }
+
+      .pay-item {
+        padding: 11px 11px;
+      }
+
+      .pay-pct {
+        font-size: 18px;
+      }
+
+      .pay-rub {
+        font-size: 11.5px;
+      }
+
+      .stage-row {
+        padding: 22px 0;
+      }
+
+      .stage-title {
+        font-size: 20px;
+      }
+
+      .stage-output {
+        font-size: 15px;
+        padding: 12px 14px;
+      }
+
+      .faq-btn {
+        font-size: 17px;
+        padding: 16px 8px 16px 0;
+        min-height: 56px;
+      }
+
+      .faq-panel {
+        padding: 0 0 18px 0;
+        font-size: 16px;
+      }
+
+      .final-card {
+        padding: 32px 20px;
+      }
+
+      .final-lead {
+        font-size: 16px;
+        margin-bottom: 24px;
+      }
+
+      .final-card .btn-primary {
+        width: 100%;
+      }
+
+      .site-footer {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+
+      .reveal {
+        opacity: 1 !important;
+        transform: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="read-progress" aria-hidden="true">
+    <div class="read-progress-bar" id="readProgressBar"></div>
+  </div>
+
+  <section class="hero" id="top" aria-label="Первый экран">
+    <div class="hero-bg" aria-hidden="true">
+      <img src="assets/hero-remont.webp" alt="Современный ремонт квартиры в стиле архитектурный бетон и тёплый дуб" width="1600" height="900" fetchpriority="high">
+    </div>
+    <div class="hero-scrim" aria-hidden="true"></div>
+
+    <div class="wrap">
+      <header class="hero-top">
+        <div class="hero-meta">
+          <span class="hero-city">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/>
+              <circle cx="12" cy="10" r="3"/>
+            </svg>
+            <span id="cityName">Москва и&nbsp;область</span>
+          </span>
+          <span class="hero-rating" id="ratingChip"></span>
+        </div>
+
+        <div class="brand-plate" aria-label="Название компании">
+          <span class="brand-mark" aria-hidden="true"></span>
+          <span id="brandName">Стройпример</span>
+        </div>
+      </header>
+
+      <div class="hero-main">
+        <h1 class="hero-title">Ремонт квартир под&nbsp;ключ <span class="hero-title-accent">с&nbsp;фиксированной сметой</span> до&nbsp;старта</h1>
+        <p class="hero-lead">Считаем стоимость работ и&nbsp;материалов до&nbsp;подписания договора. Оплата после приёмки каждого этапа.</p>
+        <p class="hero-price-line">
+          <span class="hero-price-accent">От&nbsp;9&nbsp;500&nbsp;₽/м²</span>
+          <span class="hero-price-sep" aria-hidden="true"></span>
+          <span>Замер и&nbsp;смета бесплатно</span>
+        </p>
+        <div>
+          <a href="#calculator" class="btn-primary magnetic">
+            <span>Рассчитать смету ремонта квартиры</span>
+            <span class="btn-circle" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 12h14"/>
+                <path d="m12 5 7 7-7 7"/>
+              </svg>
+            </span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-strip-wrap">
+      <div class="wrap">
+        <div class="hero-strip">
+          <div class="hero-point">
+            <p class="hero-point-title">Смета в&nbsp;договоре</p>
+            <p class="hero-point-desc">Цена не&nbsp;растёт в&nbsp;процессе работ</p>
+          </div>
+          <div class="hero-point">
+            <p class="hero-point-title">Оплата по&nbsp;этапам</p>
+            <p class="hero-point-desc">Платите после приёмки</p>
+          </div>
+          <div class="hero-point">
+            <p class="hero-point-title">Фото скрытых работ</p>
+            <p class="hero-point-desc">Отчёт по&nbsp;электрике и&nbsp;трубам до&nbsp;отделки</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="calc-section" id="calculator" aria-label="Калькулятор сметы ремонта">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <h2 class="section-title">Оцените бюджет ремонта за&nbsp;1&nbsp;минуту</h2>
+        <p class="section-lead">Выберите параметры ремонта. Смета пересчитается сразу, без&nbsp;ввода телефона.</p>
+      </div>
+
+      <div class="calc-grid">
+        <div class="bezel-dark reveal">
+          <div class="calc-controls">
+            <div class="field-group">
+              <span class="field-label">1. Уровень ремонта</span>
+              <div class="level-list" id="levelGroup" role="radiogroup" aria-label="Уровень ремонта">
+                <button type="button" class="choice-btn" data-level="cosmetic" aria-pressed="false">
+                  <span class="choice-title">
+                    <span>Косметический</span>
+                    <span class="choice-rate">от 9&nbsp;500&nbsp;₽/м²</span>
+                  </span>
+                  <span class="choice-sub">Обновление стен, пола и&nbsp;света без&nbsp;переноса стен</span>
+                </button>
+                <button type="button" class="choice-btn is-active" data-level="capital" aria-pressed="true">
+                  <span class="choice-title">
+                    <span>Капитальный</span>
+                    <span class="choice-rate">от 16&nbsp;000&nbsp;₽/м²</span>
+                  </span>
+                  <span class="choice-sub">Выравнивание, электрика, сантехника, чистовая отделка</span>
+                </button>
+                <button type="button" class="choice-btn" data-level="design" aria-pressed="false">
+                  <span class="choice-title">
+                    <span>По дизайн-проекту</span>
+                    <span class="choice-rate">от 23&nbsp;000&nbsp;₽/м²</span>
+                  </span>
+                  <span class="choice-sub">Сложные узлы, скрытые двери, теневые профили</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="field-group">
+              <span class="field-label">2. Тип жилья</span>
+              <div class="seg-grid" id="housingGroup" role="radiogroup" aria-label="Тип жилья">
+                <button type="button" class="seg-btn is-active" data-housing="new" aria-pressed="true">Новостройка</button>
+                <button type="button" class="seg-btn" data-housing="secondary" aria-pressed="false">Вторичка (+&nbsp;демонтаж)</button>
+              </div>
+            </div>
+
+            <div class="field-group">
+              <div class="field-label-row">
+                <label class="field-label" for="areaSlider">3. Площадь квартиры</label>
+                <span class="area-readout" id="areaValue">58 м²</span>
+              </div>
+              <div class="range-wrap">
+                <input id="areaSlider" class="area-slider" type="range" min="25" max="140" step="1" value="58" aria-label="Площадь квартиры в квадратных метрах">
+                <div class="range-scale" aria-hidden="true">
+                  <span>25 м²</span>
+                  <span>60 м²</span>
+                  <span>100 м²</span>
+                  <span>140 м²</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="field-group">
+              <span class="field-label">4. Санузел</span>
+              <div class="seg-grid" id="bathGroup" role="radiogroup" aria-label="Тип санузла">
+                <button type="button" class="seg-btn is-active" data-bath="combined" aria-pressed="true">Совмещённый</button>
+                <button type="button" class="seg-btn" data-bath="separate" aria-pressed="false">Раздельный</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="calc-sheet reveal reveal-delay-1" id="calcSheet" aria-live="polite">
+          <div>
+            <div class="sheet-top">
+              <span id="sheetCode">СМЕТА #SP-58</span>
+              <span class="sheet-badge" id="sheetHousingBadge">НОВОСТРОЙКА</span>
+            </div>
+
+            <div class="sheet-total-block">
+              <span class="sheet-caption">Ориентир стоимости</span>
+              <p class="sheet-price" id="sheetPrice">928&nbsp;000&nbsp;₽</p>
+              <div class="sheet-term-row">
+                <p class="sheet-term" id="sheetTerm">Ориентир срока: 7-9 недель</p>
+                <p class="sheet-unit-rate" id="sheetUnitRate">16&nbsp;000&nbsp;₽/м²</p>
+              </div>
+              <div class="budget-bar" aria-hidden="true">
+                <span class="budget-seg is-rough" id="barRough" style="flex-grow: 35;"></span>
+                <span class="budget-seg is-eng" id="barEng" style="flex-grow: 30;"></span>
+                <span class="budget-seg is-finish" id="barFinish" style="flex-grow: 35;"></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="sheet-tear" aria-hidden="true">
+            <div class="sheet-tear-line"></div>
+          </div>
+
+          <div class="sheet-breakdown">
+            <div class="breakdown-row">
+              <span class="breakdown-name"><span class="bd-dot is-rough" aria-hidden="true"></span>Черновые работы и&nbsp;материалы</span>
+              <span class="breakdown-val" id="partRough">325&nbsp;000&nbsp;₽</span>
+            </div>
+            <div class="breakdown-row">
+              <span class="breakdown-name"><span class="bd-dot is-eng" aria-hidden="true"></span>Электрика и&nbsp;сантехника</span>
+              <span class="breakdown-val" id="partEng">278&nbsp;000&nbsp;₽</span>
+            </div>
+            <div class="breakdown-row">
+              <span class="breakdown-name"><span class="bd-dot is-finish" aria-hidden="true"></span>Чистовая отделка</span>
+              <span class="breakdown-val" id="partFinish">325&nbsp;000&nbsp;₽</span>
+            </div>
+          </div>
+
+          <div class="sheet-includes">
+            <p class="sheet-includes-title">Что входит в&nbsp;этот формат</p>
+            <ul class="sheet-includes-list" id="sheetIncludes">
+              <li>Стяжка пола и&nbsp;штукатурка стен по&nbsp;маякам</li>
+              <li>Новая разводка электрики и&nbsp;труб с&nbsp;фотоотчётом</li>
+              <li>Укладка плитки, напольного покрытия и&nbsp;покраска стен</li>
+            </ul>
+          </div>
+
+          <div class="tg-preview-box">
+            <span class="tg-preview-label">Текст сообщения в Telegram</span>
+            <p class="tg-preview-text" id="tgPreviewText">Капитальный ремонт, 58 м², новостройка, совмещённый санузел - ориентир 928 000 ₽ (7-9 недель).</p>
+          </div>
+
+          <p class="sheet-note">Ориентир по&nbsp;работам и&nbsp;черновым материалам. Чистовые материалы и&nbsp;точная сумма фиксируются в&nbsp;договоре после бесплатного замера.</p>
+
+          <div class="sheet-actions">
+            <a id="tgCalcBtn" href="https://t.me/Svroum" target="_blank" rel="noopener" class="btn-primary magnetic">
+              <span>Отправить расчёт в&nbsp;Telegram</span>
+              <span class="btn-circle" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M5 12h14"/>
+                  <path d="m12 5 7 7-7 7"/>
+                </svg>
+              </span>
+            </a>
+            <button type="button" class="btn-copy" id="copyCalcBtn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect width="14" height="14" x="8" y="8" rx="2" ry="2"/>
+                <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>
+              </svg>
+              <span id="copyCalcText">Скопировать расчёт</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="projects-section" id="projects" aria-label="Примеры форматов ремонта">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <h2 class="section-title">Три формата ремонта с&nbsp;готовым расчётом</h2>
+        <p class="section-lead">Посмотрите состав работ, сроки и&nbsp;бюджет по&nbsp;типовым квартирам. Любой пример можно сразу перенести в&nbsp;калькулятор и&nbsp;подстроить под&nbsp;вашу площадь.</p>
+      </div>
+
+      <div class="bento-grid">
+        <article class="project-card is-featured reveal">
+          <div class="project-inner">
+            <div class="project-media">
+              <img src="assets/case-84.webp" alt="Трёхкомнатная квартира 84 м² после ремонта по дизайн-проекту" width="1200" height="750" decoding="async">
+            </div>
+            <div class="project-body">
+              <p class="project-meta">ПО ДИЗАЙН-ПРОЕКТУ · 84 м² · НОВОСТРОЙКА</p>
+              <h3 class="project-title">Трёхкомнатная квартира с&nbsp;теневыми профилями и&nbsp;скрытыми дверями</h3>
+              <div class="project-stats">
+                <span class="project-price">1&nbsp;977&nbsp;000&nbsp;₽</span>
+                <span class="project-term">16-22 недели</span>
+              </div>
+              <ul class="project-list">
+                <li>Полная перепланировка и&nbsp;выравнивание геометрии стен под&nbsp;покраску</li>
+                <li>Коллекторная сантехника, тёплый пол и&nbsp;48 групп освещения по&nbsp;проекту</li>
+                <li>Инженерная доска, крупноформатный керамогранит и&nbsp;двери скрытого монтажа</li>
+              </ul>
+              <button type="button" class="btn-preset" data-preset-level="design" data-preset-housing="new" data-preset-area="84" data-preset-bath="separate">
+                <span>Подставить параметры в&nbsp;расчёт</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M5 12h14"/>
+                  <path d="m12 5 7 7-7 7"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <article class="project-card reveal">
+          <div class="project-inner">
+            <div class="project-media">
+              <img src="assets/case-58.webp" alt="Двухкомнатная квартира 58 м² после капитального ремонта" width="1200" height="750" decoding="async">
+            </div>
+            <div class="project-body">
+              <p class="project-meta">КАПИТАЛЬНЫЙ · 58 м² · ВТОРИЧКА</p>
+              <h3 class="project-title">Двухкомнатная квартира с&nbsp;полным демонтажем и&nbsp;новой электрикой</h3>
+              <div class="project-stats">
+                <span class="project-price">1&nbsp;112&nbsp;000&nbsp;₽</span>
+                <span class="project-term">8-10 недель</span>
+              </div>
+              <ul class="project-list">
+                <li>Демонтаж старой отделки, новая стяжка и&nbsp;штукатурка по&nbsp;маякам</li>
+                <li>Замена всей проводки, труб и&nbsp;сборка электрощита с&nbsp;фотоотчётом</li>
+                <li>Плитка в&nbsp;раздельном санузле, кварцвинил и&nbsp;покраска стен</li>
+              </ul>
+              <button type="button" class="btn-preset" data-preset-level="capital" data-preset-housing="secondary" data-preset-area="58" data-preset-bath="separate">
+                <span>Подставить параметры в&nbsp;расчёт</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M5 12h14"/>
+                  <path d="m12 5 7 7-7 7"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <article class="project-card reveal reveal-delay-1">
+          <div class="project-inner">
+            <div class="project-media">
+              <img src="assets/case-34.webp" alt="Квартира-студия 34 м² после косметического ремонта" width="1200" height="750" decoding="async">
+            </div>
+            <div class="project-body">
+              <p class="project-meta">КОСМЕТИЧЕСКИЙ · 34 м² · НОВОСТРОЙКА</p>
+              <h3 class="project-title">Студия под&nbsp;сдачу или быстрый заезд без&nbsp;переноса стен</h3>
+              <div class="project-stats">
+                <span class="project-price">323&nbsp;000&nbsp;₽</span>
+                <span class="project-term">2-4 недели</span>
+              </div>
+              <ul class="project-list">
+                <li>Подготовка и&nbsp;окрашивание стен в&nbsp;спокойной светлой палитре</li>
+                <li>Укладка ламината, плинтусов и&nbsp;монтаж трекового освещения</li>
+                <li>Установка сантехники и&nbsp;аккуратная герметизация узлов</li>
+              </ul>
+              <button type="button" class="btn-preset" data-preset-level="cosmetic" data-preset-housing="new" data-preset-area="34" data-preset-bath="combined">
+                <span>Подставить параметры в&nbsp;расчёт</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M5 12h14"/>
+                  <path d="m12 5 7 7-7 7"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="stages-section" id="stages" aria-label="Этапы ремонта и график оплаты">
+    <div class="wrap">
+      <div class="stages-layout">
+        <div class="stages-sticky reveal">
+          <div>
+            <h2 class="section-title">Ремонт без&nbsp;скрытых&nbsp;доплат</h2>
+            <p class="section-lead">Фиксируем состав работ и&nbsp;цену до&nbsp;начала работ. Оплата только после приёмки выполненного этапа.</p>
+          </div>
+
+          <div class="pay-card">
+            <div class="pay-card-inner">
+              <div class="pay-card-head">
+                <h3 class="pay-card-title">Оплата по&nbsp;графику и&nbsp;актам</h3>
+                <span class="pay-card-ref" id="payCardRef">для 58 м²</span>
+              </div>
+              <div class="pay-bar" aria-hidden="true">
+                <span class="pay-seg"></span>
+                <span class="pay-seg"></span>
+                <span class="pay-seg"></span>
+                <span class="pay-seg"></span>
+              </div>
+              <div class="pay-grid">
+                <div class="pay-item">
+                  <div class="pay-item-top">
+                    <span class="pay-pct">20%</span>
+                    <span class="pay-rub" id="payRub1">186&nbsp;000&nbsp;₽</span>
+                  </div>
+                  <span class="pay-label">Аванс на&nbsp;старте</span>
+                </div>
+                <div class="pay-item">
+                  <div class="pay-item-top">
+                    <span class="pay-pct">30%</span>
+                    <span class="pay-rub" id="payRub2">278&nbsp;000&nbsp;₽</span>
+                  </div>
+                  <span class="pay-label">После чернового этапа</span>
+                </div>
+                <div class="pay-item">
+                  <div class="pay-item-top">
+                    <span class="pay-pct">30%</span>
+                    <span class="pay-rub" id="payRub3">278&nbsp;000&nbsp;₽</span>
+                  </div>
+                  <span class="pay-label">После инженерии и&nbsp;плитки</span>
+                </div>
+                <div class="pay-item">
+                  <div class="pay-item-top">
+                    <span class="pay-pct">20%</span>
+                    <span class="pay-rub" id="payRub4">186&nbsp;000&nbsp;₽</span>
+                  </div>
+                  <span class="pay-label">После чистовой сдачи</span>
+                </div>
+              </div>
+              <p class="pay-note">20% вносите перед началом работ. Черновые материалы оплачиваются отдельно по&nbsp;чекам поставщиков.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="stages-list">
+          <article class="stage-row reveal">
+            <span class="stage-kicker">ЭТАП 1 · БЕСПЛАТНО</span>
+            <h3 class="stage-title">Замер квартиры и&nbsp;детальная смета</h3>
+            <p class="stage-desc">Инженер снимает размеры лазерным уровнем, проверяет стены, стояки и&nbsp;ввод электрики. За&nbsp;24 часа готовим подробную смету по&nbsp;каждому помещению.</p>
+            <div class="stage-output"><strong>На&nbsp;руки:</strong> смета с&nbsp;объёмами работ и&nbsp;списком черновых материалов.</div>
+          </article>
+
+          <article class="stage-row reveal">
+            <span class="stage-kicker">ЭТАП 2 · ФИКСАЦИЯ</span>
+            <h3 class="stage-title">Договор с&nbsp;неизменной ценой и&nbsp;сроками</h3>
+            <p class="stage-desc">Закрепляем итоговую стоимость, календарный план и&nbsp;порядок приёмки. Сумма не&nbsp;меняется, если вы сами не&nbsp;добавляете новые виды работ.</p>
+            <div class="stage-output"><strong>На&nbsp;руки:</strong> договор, фиксированная смета и&nbsp;график поставок.</div>
+          </article>
+
+          <article class="stage-row reveal">
+            <span class="stage-kicker">ЭТАП 3 · ЧЕРНОВЫЕ И&nbsp;ИНЖЕНЕРИЯ</span>
+            <h3 class="stage-title">Скрытые работы с&nbsp;фотоотчётом</h3>
+            <p class="stage-desc">Выполняем демонтаж, стяжку, штукатурку по&nbsp;маякам, разводку электрики и&nbsp;труб. До&nbsp;закрытия стен и&nbsp;коробов присылаем фото всех трасс и&nbsp;узлов.</p>
+            <div class="stage-output"><strong>На&nbsp;руки:</strong> фотоархив скрытой электрики и&nbsp;труб + акт приёмки этапа.</div>
+          </article>
+
+          <article class="stage-row reveal">
+            <span class="stage-kicker">ЭТАП 4 · ФИНАЛ</span>
+            <h3 class="stage-title">Чистовая отделка и&nbsp;сдача по&nbsp;чек-листу</h3>
+            <p class="stage-desc">Укладываем полы, красим стены, ставим двери, свет и&nbsp;сантехнику. Вывозим строительный мусор и&nbsp;проверяем квартиру по&nbsp;чек-листу вместе с&nbsp;вами.</p>
+            <div class="stage-output"><strong>На&nbsp;руки:</strong> готовая квартира и&nbsp;итоговый акт с&nbsp;гарантией по&nbsp;договору.</div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="faq-section" id="faq" aria-label="Частые вопросы и заявка">
+    <div class="narrow-wrap">
+      <div class="faq-head reveal">
+        <h2 class="section-title">Частые вопросы</h2>
+      </div>
+
+      <div class="faq-list reveal" id="faqList">
+        <div class="faq-item is-open">
+          <button type="button" class="faq-btn" aria-expanded="true">
+            <span>Вырастет&nbsp;ли смета в&nbsp;процессе ремонта?</span>
+            <span class="faq-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 5v14"/>
+                <path d="M5 12h14"/>
+              </svg>
+            </span>
+          </button>
+          <div class="faq-collapse">
+            <div class="faq-collapse-inner">
+              <div class="faq-panel">Нет, если состав работ не&nbsp;меняется. Все объёмы фиксируем в&nbsp;договоре после замера. Если вы решите добавить перегородку, тёплый пол или перенести розетки по&nbsp;ходу ремонта, мы сначала согласуем дополнительную смету и&nbsp;только потом приступим к&nbsp;работе.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-btn" aria-expanded="false">
+            <span>Кто закупает черновые и&nbsp;чистовые материалы?</span>
+            <span class="faq-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 5v14"/>
+                <path d="M5 12h14"/>
+              </svg>
+            </span>
+          </button>
+          <div class="faq-collapse">
+            <div class="faq-collapse-inner">
+              <div class="faq-panel">Черновые материалы (смеси, кабель, трубы, гипсокартон) можем взять на&nbsp;себя с&nbsp;доставкой и&nbsp;разгрузкой - оплата по&nbsp;чекам поставщиков. Чистовую отделку (плитку, пол, сантехнику, свет) вы выбираете сами, а&nbsp;мы даём точный расчёт количества с&nbsp;запасом на&nbsp;подрезку.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-btn" aria-expanded="false">
+            <span>Можно&nbsp;ли начать ремонт без&nbsp;готового дизайн-проекта?</span>
+            <span class="faq-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 5v14"/>
+                <path d="M5 12h14"/>
+              </svg>
+            </span>
+          </button>
+          <div class="faq-collapse">
+            <div class="faq-collapse-inner">
+              <div class="faq-panel">Да. Для&nbsp;косметического и&nbsp;капитального ремонта достаточно плана расстановки мебели, розеток и&nbsp;сантехники. Помогаем составить его на&nbsp;замере, чтобы электрика и&nbsp;трубы сразу легли в&nbsp;нужные точки.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-btn" aria-expanded="false">
+            <span>Как контролировать объект, если нет времени ездить?</span>
+            <span class="faq-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 5v14"/>
+                <path d="M5 12h14"/>
+              </svg>
+            </span>
+          </button>
+          <div class="faq-collapse">
+            <div class="faq-collapse-inner">
+              <div class="faq-panel">Ведём отдельный чат по&nbsp;квартире. Каждую неделю присылаем фото и&nbsp;короткое видео по&nbsp;выполненным работам, а&nbsp;перед закрытием скрытой электрики и&nbsp;труб - схему и&nbsp;фотоотчёт.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="final-bezel reveal">
+        <div class="final-card">
+          <h2 class="final-title">Нужна точная смета по&nbsp;вашей квартире?</h2>
+          <p class="final-lead">Отправьте параметры из&nbsp;калькулятора в&nbsp;Telegram. Уточним детали, подскажем по&nbsp;срокам и&nbsp;договоримся о&nbsp;бесплатном выезде инженера на&nbsp;замер.</p>
+          <a id="finalTgBtn" href="https://t.me/Svroum" target="_blank" rel="noopener" class="btn-primary magnetic">
+            <span>Отправить расчёт в&nbsp;Telegram</span>
+            <span class="btn-circle" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 12h14"/>
+                <path d="m12 5 7 7-7 7"/>
+              </svg>
+            </span>
+          </a>
+        </div>
+      </div>
+
+      <footer class="site-footer">
+        <div><span id="footerBrand">Стройпример</span> · <span id="footerCity">Москва и&nbsp;область</span></div>
+        <div>Демо-витрина · <a href="https://svroum.ru/" rel="noopener">svroum.ru</a></div>
+      </footer>
+    </div>
+  </section>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = 'stroyprimer_calc_v2';
+      const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const params = new URLSearchParams(window.location.search);
+      const customName = (params.get('name') || '').trim();
+      const customCity = (params.get('city') || '').trim();
+      const customRating = (params.get('rating') || '').trim();
+      const brandLabel = customName || 'Стройпример';
+
+      if (customName) {
+        const brandEl = document.getElementById('brandName');
+        const footerBrandEl = document.getElementById('footerBrand');
+        if (brandEl) brandEl.textContent = customName;
+        if (footerBrandEl) footerBrandEl.textContent = customName;
+        document.title = customName + ' - ремонт квартир под ключ с фиксированной сметой';
+      }
+
+      if (customCity) {
+        const cityEl = document.getElementById('cityName');
+        const footerCityEl = document.getElementById('footerCity');
+        if (cityEl) cityEl.textContent = customCity;
+        if (footerCityEl) footerCityEl.textContent = customCity;
+      }
+
+      if (customRating) {
+        const ratingEl = document.getElementById('ratingChip');
+        if (ratingEl) {
+          ratingEl.textContent = customRating;
+          ratingEl.classList.add('is-visible');
+        }
+      }
+
+      const LEVELS = {
+        cosmetic: {
+          label: 'Косметический',
+          previewTitle: 'Косметический ремонт',
+          rate: 9500,
+          split: [0.25, 0.20, 0.55],
+          weeksPer50: [3, 5],
+          includes: [
+            'Подготовка и\u00A0выравнивание стен под\u00A0покраску или\u00A0обои',
+            'Укладка ламината, плинтусов и\u00A0замена розеток со\u00A0светом',
+            'Обновление санузла без\u00A0переноса перегородок и\u00A0труб'
+          ]
+        },
+        capital: {
+          label: 'Капитальный',
+          previewTitle: 'Капитальный ремонт',
+          rate: 16000,
+          split: [0.35, 0.30, 0.35],
+          weeksPer50: [7, 9],
+          includes: [
+            'Стяжка пола и\u00A0штукатурка стен по\u00A0маякам',
+            'Новая разводка электрики и\u00A0труб с\u00A0фотоотчётом',
+            'Укладка плитки, напольного покрытия и\u00A0покраска стен'
+          ]
+        },
+        design: {
+          label: 'По дизайн-проекту',
+          previewTitle: 'Ремонт по дизайн-проекту',
+          rate: 23000,
+          split: [0.30, 0.30, 0.40],
+          weeksPer50: [11, 15],
+          includes: [
+            'Реализация сложных узлов, ниш и\u00A0теневых профилей',
+            'Монтаж дверей скрытого монтажа, коллекторов и\u00A0тёплого пола',
+            'Сверка чистовых узлов по\u00A0рабочим чертежам дизайн-проекта'
+          ]
+        }
+      };
+
+      const state = {
+        level: 'capital',
+        housing: 'new',
+        area: 58,
+        bath: 'combined'
+      };
+
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
+        if (saved && typeof saved === 'object') {
+          if (saved.level && LEVELS[saved.level]) state.level = saved.level;
+          if (saved.housing === 'new' || saved.housing === 'secondary') state.housing = saved.housing;
+          if (typeof saved.area === 'number' && saved.area >= 25 && saved.area <= 140) state.area = saved.area;
+          if (saved.bath === 'combined' || saved.bath === 'separate') state.bath = saved.bath;
+        }
+      } catch (e) {}
+
+      const slider = document.getElementById('areaSlider');
+      const areaValue = document.getElementById('areaValue');
+      const sheetCode = document.getElementById('sheetCode');
+      const sheetHousingBadge = document.getElementById('sheetHousingBadge');
+      const sheetPrice = document.getElementById('sheetPrice');
+      const sheetTerm = document.getElementById('sheetTerm');
+      const sheetUnitRate = document.getElementById('sheetUnitRate');
+      const barRough = document.getElementById('barRough');
+      const barEng = document.getElementById('barEng');
+      const barFinish = document.getElementById('barFinish');
+      const partRough = document.getElementById('partRough');
+      const partEng = document.getElementById('partEng');
+      const partFinish = document.getElementById('partFinish');
+      const sheetIncludes = document.getElementById('sheetIncludes');
+      const tgPreviewText = document.getElementById('tgPreviewText');
+      const payCardRef = document.getElementById('payCardRef');
+      const payRub1 = document.getElementById('payRub1');
+      const payRub2 = document.getElementById('payRub2');
+      const payRub3 = document.getElementById('payRub3');
+      const payRub4 = document.getElementById('payRub4');
+      const tgCalcBtn = document.getElementById('tgCalcBtn');
+      const finalTgBtn = document.getElementById('finalTgBtn');
+      const copyCalcBtn = document.getElementById('copyCalcBtn');
+      const copyCalcText = document.getElementById('copyCalcText');
+
+      let currentMessage = '';
+      let displayedTotal = null;
+      let animFrameId = null;
+      let lastRenderedLevel = '';
+
+      function formatRub(val) {
+        return Math.round(val / 1000) * 1000;
+      }
+
+      function formatNum(num) {
+        return num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, '\u00A0') + '\u00A0₽';
+      }
+
+      function pluralWeeks(n) {
+        const mod100 = n % 100;
+        if (mod100 >= 11 && mod100 <= 14) return 'недель';
+        const mod10 = n % 10;
+        if (mod10 === 1) return 'неделю';
+        if (mod10 >= 2 && mod10 <= 4) return 'недели';
+        return 'недель';
+      }
+
+      function animateTotal(target) {
+        if (prefersReduced || displayedTotal === null || displayedTotal === target) {
+          displayedTotal = target;
+          sheetPrice.textContent = formatNum(target);
+          return;
+        }
+        if (animFrameId) cancelAnimationFrame(animFrameId);
+        const startVal = displayedTotal;
+        const diff = target - startVal;
+        const startTime = performance.now();
+        const duration = 260;
+
+        function tick(now) {
+          const progress = Math.min(1, (now - startTime) / duration);
+          const eased = 1 - Math.pow(1 - progress, 3);
+          const val = formatRub(startVal + diff * eased);
+          sheetPrice.textContent = formatNum(val);
+          if (progress < 1) {
+            animFrameId = requestAnimationFrame(tick);
+          } else {
+            displayedTotal = target;
+            sheetPrice.textContent = formatNum(target);
+            animFrameId = null;
+          }
+        }
+        animFrameId = requestAnimationFrame(tick);
+      }
+
+      function syncButtonsFromState() {
+        document.querySelectorAll('#levelGroup .choice-btn').forEach(function (b) {
+          const active = b.dataset.level === state.level;
+          b.classList.toggle('is-active', active);
+          b.setAttribute('aria-pressed', active ? 'true' : 'false');
+        });
+        document.querySelectorAll('#housingGroup .seg-btn').forEach(function (b) {
+          const active = b.dataset.housing === state.housing;
+          b.classList.toggle('is-active', active);
+          b.setAttribute('aria-pressed', active ? 'true' : 'false');
+        });
+        document.querySelectorAll('#bathGroup .seg-btn').forEach(function (b) {
+          const active = b.dataset.bath === state.bath;
+          b.classList.toggle('is-active', active);
+          b.setAttribute('aria-pressed', active ? 'true' : 'false');
+        });
+        slider.value = String(state.area);
+      }
+
+      function updateCalc(instant) {
+        const cfg = LEVELS[state.level];
+        const housingMult = state.housing === 'secondary' ? 1.15 : 1;
+        const bathExtra = state.bath === 'separate' ? 45000 : 0;
+        const total = formatRub(state.area * cfg.rate * housingMult + bathExtra);
+
+        const rough = formatRub(total * cfg.split[0]);
+        const eng = formatRub(total * cfg.split[1]);
+        const finish = total - rough - eng;
+
+        const areaFactor = Math.max(0.75, Math.min(1.65, state.area / 58));
+        const extraSec = state.housing === 'secondary' ? 1 : 0;
+        const minW = Math.max(2, Math.round(cfg.weeksPer50[0] * areaFactor) + extraSec);
+        const maxW = Math.max(minW + 2, Math.round(cfg.weeksPer50[1] * areaFactor) + extraSec);
+
+        const pct = ((state.area - 25) / (140 - 25)) * 100;
+        slider.style.setProperty('--pct', pct.toFixed(1) + '%');
+
+        areaValue.textContent = state.area + ' м²';
+        sheetCode.textContent = 'СМЕТА #SP-' + state.area;
+        sheetHousingBadge.textContent = state.housing === 'secondary' ? 'ВТОРИЧКА' : 'НОВОСТРОЙКА';
+
+        if (instant) {
+          displayedTotal = total;
+          sheetPrice.textContent = formatNum(total);
+        } else {
+          animateTotal(total);
+        }
+
+        const weekWord = pluralWeeks(maxW);
+        const termRange = minW + '-' + maxW + ' ' + weekWord;
+        sheetTerm.textContent = 'Ориентир срока: ' + termRange;
+        const perM2 = Math.round(total / state.area / 100) * 100;
+        if (sheetUnitRate) sheetUnitRate.textContent = formatNum(perM2) + '/м²';
+
+        barRough.style.flexGrow = String(Math.round(cfg.split[0] * 100));
+        barEng.style.flexGrow = String(Math.round(cfg.split[1] * 100));
+        barFinish.style.flexGrow = String(Math.round(cfg.split[2] * 100));
+
+        partRough.textContent = formatNum(rough);
+        partEng.textContent = formatNum(eng);
+        partFinish.textContent = formatNum(finish);
+
+        /* Sync live ruble installments in Screen 4 (20 / 30 / 30 / 20) */
+        const p1 = formatRub(total * 0.20);
+        const p2 = formatRub(total * 0.30);
+        const p3 = formatRub(total * 0.30);
+        const p4 = total - p1 - p2 - p3;
+        if (payCardRef) payCardRef.textContent = 'для ' + state.area + ' м²';
+        if (payRub1) payRub1.textContent = formatNum(p1);
+        if (payRub2) payRub2.textContent = formatNum(p2);
+        if (payRub3) payRub3.textContent = formatNum(p3);
+        if (payRub4) payRub4.textContent = formatNum(p4);
+
+        if (lastRenderedLevel !== state.level) {
+          const nextHtml = cfg.includes.map(function (item) {
+            return '<li>' + item + '</li>';
+          }).join('');
+          if (!instant && !prefersReduced && lastRenderedLevel) {
+            sheetIncludes.classList.add('is-swapping');
+            setTimeout(function () {
+              sheetIncludes.innerHTML = nextHtml;
+              sheetIncludes.classList.remove('is-swapping');
+            }, 130);
+          } else {
+            sheetIncludes.innerHTML = nextHtml;
+          }
+          lastRenderedLevel = state.level;
+        }
+
+        const housingLabel = state.housing === 'secondary' ? 'вторичка с демонтажем' : 'новостройка';
+        const bathLabel = state.bath === 'separate' ? 'раздельный санузел' : 'совмещённый санузел';
+        const plainTotal = formatNum(total).replace(/\u00A0/g, ' ');
+
+        tgPreviewText.textContent =
+          cfg.previewTitle + ', ' + state.area + ' м², ' + housingLabel + ', ' + bathLabel +
+          ' - ориентир ' + plainTotal + ' (' + termRange + ').';
+
+        currentMessage = [
+          'Здравствуйте! Расчёт ремонта с сайта «' + brandLabel + '»:',
+          '- Уровень: ' + cfg.label,
+          '- Жильё: ' + housingLabel,
+          '- Площадь: ' + state.area + ' м²',
+          '- Санузел: ' + bathLabel,
+          '- Ориентир сметы: ' + plainTotal + ' (' + termRange + ')',
+          'Хочу уточнить точную смету и договориться о замере.'
+        ].join('\n');
+
+        const tgUrl = 'https://t.me/Svroum?text=' + encodeURIComponent(currentMessage);
+        tgCalcBtn.href = tgUrl;
+        if (finalTgBtn) finalTgBtn.href = tgUrl;
+
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (e) {}
+      }
+
+      document.querySelectorAll('#levelGroup .choice-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          state.level = btn.dataset.level;
+          syncButtonsFromState();
+          updateCalc(false);
+        });
+      });
+
+      document.querySelectorAll('#housingGroup .seg-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          state.housing = btn.dataset.housing;
+          syncButtonsFromState();
+          updateCalc(false);
+        });
+      });
+
+      document.querySelectorAll('#bathGroup .seg-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          state.bath = btn.dataset.bath;
+          syncButtonsFromState();
+          updateCalc(false);
+        });
+      });
+
+      slider.addEventListener('input', function () {
+        state.area = parseInt(slider.value, 10);
+        updateCalc(true);
+      });
+
+      copyCalcBtn.addEventListener('click', function () {
+        function swapLabel(nextText, copiedState) {
+          if (prefersReduced) {
+            copyCalcText.textContent = nextText;
+            copyCalcBtn.classList.toggle('is-copied', copiedState);
+            return;
+          }
+          copyCalcBtn.classList.add('is-fading');
+          setTimeout(function () {
+            copyCalcText.textContent = nextText;
+            copyCalcBtn.classList.toggle('is-copied', copiedState);
+            copyCalcBtn.classList.remove('is-fading');
+          }, 120);
+        }
+
+        function markCopied() {
+          swapLabel('Расчёт скопирован', true);
+          setTimeout(function () {
+            swapLabel('Скопировать расчёт', false);
+          }, 2000);
+        }
+
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(currentMessage).then(markCopied).catch(markCopied);
+        } else {
+          markCopied();
+        }
+      });
+
+      document.querySelectorAll('.btn-preset').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const lvl = btn.dataset.presetLevel;
+          const hsg = btn.dataset.presetHousing;
+          const ar = parseInt(btn.dataset.presetArea, 10);
+          const bth = btn.dataset.presetBath;
+
+          if (lvl && LEVELS[lvl]) state.level = lvl;
+          if (hsg) state.housing = hsg;
+          if (!isNaN(ar)) state.area = ar;
+          if (bth) state.bath = bth;
+
+          syncButtonsFromState();
+          updateCalc(false);
+          const calcSection = document.getElementById('calculator');
+          if (calcSection) calcSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+      });
+
+      document.querySelectorAll('#faqList .faq-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const item = btn.closest('.faq-item');
+          const willOpen = !item.classList.contains('is-open');
+          document.querySelectorAll('#faqList .faq-item').forEach(function (other) {
+            other.classList.remove('is-open');
+            const otherBtn = other.querySelector('.faq-btn');
+            if (otherBtn) otherBtn.setAttribute('aria-expanded', 'false');
+          });
+          if (willOpen) {
+            item.classList.add('is-open');
+            btn.setAttribute('aria-expanded', 'true');
+          }
+        });
+      });
+
+      /* IntersectionObserver for smooth scroll reveals */
+      const revealEls = document.querySelectorAll('.reveal');
+      if (!prefersReduced && 'IntersectionObserver' in window) {
+        const io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-in');
+              io.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+        revealEls.forEach(function (el) { io.observe(el); });
+      } else {
+        revealEls.forEach(function (el) { el.classList.add('is-in'); });
+      }
+
+      /* Reading progress thread (rAF-throttled) */
+      const progressBar = document.getElementById('readProgressBar');
+      let progressTicking = false;
+      function updateProgress() {
+        const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+        const ratio = Math.min(1, Math.max(0, window.scrollY / maxScroll));
+        if (progressBar) progressBar.style.transform = 'scaleX(' + ratio.toFixed(4) + ')';
+        progressTicking = false;
+      }
+      window.addEventListener('scroll', function () {
+        if (!progressTicking) {
+          progressTicking = true;
+          requestAnimationFrame(updateProgress);
+        }
+      }, { passive: true });
+
+      /* Subtle magnetic response for desktop pointers */
+      if (!prefersReduced && window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+        document.querySelectorAll('.magnetic').forEach(function (el) {
+          el.addEventListener('mousemove', function (e) {
+            const rect = el.getBoundingClientRect();
+            const dx = ((e.clientX - rect.left) / rect.width - 0.5) * 6;
+            const dy = ((e.clientY - rect.top) / rect.height - 0.5) * 4;
+            el.style.transform = 'translate3d(' + dx.toFixed(1) + 'px, ' + dy.toFixed(1) + 'px, 0)';
+          });
+          el.addEventListener('mouseleave', function () {
+            el.style.transform = '';
+          });
+        });
+      }
+
+      syncButtonsFromState();
+      updateCalc(true);
+      updateProgress();
+    })();
+  </script>
+</body>
+</html>
