@@ -1,0 +1,2354 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0A0C10">
+  <title>Кейсы: контент, ИИ и маркетинговые воронки - Сергей Румянцев</title>
+  <meta name="description" content="6 реальных проектов Сергея Румянцева: GPT-продавец на Авито, контент-завод на ИИ-агентах, Telegram-воронки, рост охватов и продажи через контент.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://svroum.ru/cases/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Кейсы: контент, ИИ и маркетинговые воронки - Сергей Румянцев">
+  <meta property="og:description" content="6 проектов с реальными цифрами: контент, боты, автоворонки и продажи.">
+  <meta property="og:url" content="https://svroum.ru/cases/">
+  <meta property="og:locale" content="ru_RU">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230A0C10'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Arial,sans-serif' font-weight='800' font-size='18' fill='%232FD4C8'%3E%D0%A1%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Manrope:wght@400;500;600;700;800&family=Montserrat:wght@700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0A0C10;
+      --bg-alt: #0E1117;
+      --surface-shell: rgba(255, 255, 255, 0.032);
+      --surface-core: #131720;
+      --surface-core-hover: #171D29;
+      --border-outer: rgba(255, 255, 255, 0.075);
+      --border: rgba(255, 255, 255, 0.11);
+      --border-strong: rgba(255, 255, 255, 0.22);
+      --inner-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.11);
+      --text: #F7F9FC;
+      --text-secondary: rgba(230, 237, 247, 0.86);
+      --text-muted: rgba(176, 188, 205, 0.74);
+      --accent: #2FD4C8;
+      --accent-hover: #4BE3D8;
+      --accent-blue: #227CE8;
+      --accent-glow: rgba(47, 212, 200, 0.25);
+      --btn-text: #081213;
+      --paper: #FFFDF8;
+      --paper-muted: #F3EFE6;
+      --paper-ink: #11161C;
+      --paper-secondary: #4E5865;
+      --font-display: 'Montserrat', 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-heading: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --font-body: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+      --ease-fluid: cubic-bezier(0.22, 1, 0.36, 1);
+      --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+      --shadow-card: 0 22px 52px rgba(0, 0, 0, 0.44), 0 2px 8px rgba(0, 0, 0, 0.26);
+      --shadow-paper: 0 34px 74px rgba(0, 0, 0, 0.54), 0 4px 16px rgba(0, 0, 0, 0.30);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.56;
+      -webkit-font-smoothing: antialiased;
+      -webkit-tap-highlight-color: transparent;
+      scroll-behavior: smooth;
+      overscroll-behavior-y: none;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      overflow-x: hidden;
+      min-height: 100svh;
+      position: relative;
+    }
+
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: 40;
+      pointer-events: none;
+      opacity: 0.028;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 160 160' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button,
+    a.btn-primary,
+    a.btn-secondary,
+    a.case-link,
+    a.final-link,
+    a.topbar__back,
+    a.topbar__tg {
+      touch-action: manipulation;
+      -webkit-user-select: none;
+      user-select: none;
+    }
+
+    /* Scroll reveal (visible by default if JS off) */
+    [data-reveal] {
+      opacity: 1;
+      transform: translateY(0);
+      transition: opacity 0.68s var(--ease-fluid), transform 0.68s var(--ease-fluid);
+    }
+
+    .js-ready [data-reveal]:not(.is-visible) {
+      opacity: 0;
+      transform: translateY(18px);
+    }
+
+    .scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      z-index: 45;
+      pointer-events: none;
+      transform-origin: left center;
+      transform: scaleX(0);
+      background: linear-gradient(90deg, var(--accent-blue) 0%, var(--accent) 100%);
+      opacity: 0.92;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 0 56px;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* ===== SCREEN 1: HERO ===== */
+    .hero {
+      position: relative;
+      min-height: 100svh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background-color: var(--bg);
+      overflow: hidden;
+      isolation: isolate;
+    }
+
+    .hero__stage-light {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(660px 540px at 78% 36%, rgba(34, 124, 232, 0.24) 0%, rgba(34, 124, 232, 0) 68%),
+        radial-gradient(500px 440px at 66% 52%, rgba(47, 212, 200, 0.14) 0%, rgba(47, 212, 200, 0) 70%);
+    }
+
+    .topbar {
+      padding: 22px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+      position: relative;
+      z-index: 3;
+    }
+
+    .topbar__inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .topbar__back {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-heading);
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text);
+      min-height: 44px;
+      transition: color 0.2s var(--ease-out);
+    }
+
+    .topbar__back svg {
+      width: 18px;
+      height: 18px;
+      color: var(--accent);
+      transition: transform 0.22s var(--ease-out);
+    }
+
+    .topbar__tg {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      min-height: 44px;
+      padding: 0 4px;
+      transition: color 0.2s var(--ease-out);
+    }
+
+    .topbar__tg svg {
+      width: 15px;
+      height: 15px;
+      color: var(--accent);
+    }
+
+    .hero__main {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      padding: 36px 0 40px;
+    }
+
+    .hero__grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(280px, 0.75fr);
+      gap: 56px;
+      align-items: center;
+    }
+
+    .hero__role {
+      font-family: var(--font-mono);
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 20px;
+    }
+
+    .hero__title {
+      font-family: var(--font-display);
+      font-size: clamp(36px, 3.85vw, 56px);
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -0.028em;
+      color: var(--text);
+      margin-bottom: 24px;
+      max-width: 780px;
+    }
+
+    .hero__title-accent {
+      color: var(--accent);
+    }
+
+    .hero__lead {
+      font-size: 20px;
+      line-height: 1.6;
+      color: var(--text-secondary);
+      max-width: 610px;
+      margin-bottom: 34px;
+    }
+
+    .hero__actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      min-height: 60px;
+      padding: 6px 8px 6px 28px;
+      border-radius: 999px;
+      background-color: var(--accent);
+      color: var(--btn-text);
+      font-family: var(--font-display);
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      box-shadow: 0 12px 32px var(--accent-glow), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+      transition: background-color 0.2s var(--ease-out), transform 0.1s ease-out, box-shadow 0.25s var(--ease-out);
+    }
+
+    .btn-primary:active {
+      transform: scale(0.975);
+    }
+
+    .btn-primary__circle {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      background-color: var(--btn-text);
+      color: var(--accent);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: transform 0.24s var(--ease-fluid);
+    }
+
+    .btn-primary__circle svg {
+      width: 19px;
+      height: 19px;
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 60px;
+      padding: 0 26px;
+      border-radius: 999px;
+      background-color: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: var(--text);
+      font-family: var(--font-heading);
+      font-size: 16px;
+      font-weight: 700;
+      transition: border-color 0.2s var(--ease-out), background-color 0.2s var(--ease-out), transform 0.1s ease-out;
+    }
+
+    .btn-secondary svg {
+      width: 17px;
+      height: 17px;
+      color: var(--accent);
+      transition: transform 0.22s var(--ease-fluid);
+    }
+
+    .btn-secondary:active {
+      transform: scale(0.975);
+    }
+
+    .hero__cta-note {
+      margin-top: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0 8px;
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+
+    .hero__inline-link {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: 0 2px;
+      color: var(--text-secondary);
+      text-decoration: underline;
+      text-decoration-color: rgba(47, 212, 200, 0.45);
+      text-underline-offset: 3px;
+      transition: color 0.2s var(--ease-out);
+    }
+
+    .btn-primary:focus-visible,
+    .btn-secondary:focus-visible,
+    .topbar__back:focus-visible,
+    .topbar__tg:focus-visible,
+    .hero__inline-link:focus-visible,
+    .filter-btn:focus-visible,
+    .case-link:focus-visible,
+    .method-step-btn:focus-visible,
+    .final-link:focus-visible,
+    .site-footer a:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+    }
+
+    .hero__portrait-col {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+    }
+
+    .portrait-wrap {
+      position: relative;
+      width: 100%;
+      max-width: 440px;
+      aspect-ratio: 4 / 5;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .portrait-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      object-position: center bottom;
+      filter: drop-shadow(0 24px 48px rgba(0, 0, 0, 0.55));
+      -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 84%, transparent 100%);
+      mask-image: linear-gradient(to bottom, #000 0%, #000 84%, transparent 100%);
+    }
+
+    .portrait-caption {
+      position: absolute;
+      right: 18px;
+      bottom: 14px;
+      z-index: 2;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      color: var(--text-secondary);
+      text-align: right;
+      text-shadow: 0 2px 10px rgba(10, 12, 16, 0.9);
+    }
+
+    .hero__bottom {
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      background: rgba(14, 17, 23, 0.62);
+      position: relative;
+      z-index: 3;
+    }
+
+    .hero__facts {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .hero__fact {
+      padding: 20px 28px 20px 0;
+      border-right: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .hero__fact:not(:first-child) {
+      padding-left: 28px;
+    }
+
+    .hero__fact:last-child {
+      border-right: none;
+      padding-right: 0;
+    }
+
+    .hero__fact-num {
+      font-family: var(--font-mono);
+      font-size: 22px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      color: var(--text);
+      letter-spacing: -0.02em;
+    }
+
+    .hero__fact-num span {
+      color: var(--accent);
+    }
+
+    .hero__fact-desc {
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+
+    /* ===== SCREEN 2: CASES SHOWCASE (BENTO + LIVE FILTER) ===== */
+    .cases-section {
+      background-color: var(--bg-alt);
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      padding: 104px 0;
+      position: relative;
+    }
+
+    .cases-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 32px;
+      margin-bottom: 24px;
+    }
+
+    .cases-head__text {
+      max-width: 560px;
+    }
+
+    .section-title {
+      font-family: var(--font-heading);
+      font-size: clamp(30px, 3.4vw, 48px);
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -0.034em;
+      color: var(--text);
+      margin-bottom: 12px;
+    }
+
+    .section-subtitle {
+      font-size: 17px;
+      line-height: 1.56;
+      color: var(--text-secondary);
+    }
+
+    .cases-filter {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .filter-btn {
+      appearance: none;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background-color: rgba(255, 255, 255, 0.03);
+      color: var(--text-secondary);
+      font-family: var(--font-heading);
+      font-size: 14px;
+      font-weight: 700;
+      min-height: 48px;
+      padding: 0 18px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background-color 0.2s var(--ease-out), color 0.2s var(--ease-out), border-color 0.2s var(--ease-out), transform 0.1s ease-out;
+    }
+
+    .filter-btn[aria-pressed="true"] {
+      background-color: var(--accent);
+      border-color: var(--accent);
+      color: var(--btn-text);
+      box-shadow: 0 6px 20px rgba(47, 212, 200, 0.22);
+    }
+
+    .filter-btn:active {
+      transform: scale(0.975);
+    }
+
+    /* Live filter recommendation & Telegram preview bar (Signature Detail) */
+    .filter-summary {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      align-items: center;
+      gap: 16px 28px;
+      padding: 20px 24px;
+      border-radius: 18px;
+      background-color: rgba(19, 23, 32, 0.82);
+      border: 1px solid rgba(255, 255, 255, 0.10);
+      box-shadow: var(--inner-highlight);
+      margin-bottom: 32px;
+    }
+
+    .filter-summary__left {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .filter-summary__meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px 14px;
+    }
+
+    .filter-summary__count {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--accent);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .filter-summary__outcome {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+
+    .filter-summary__hint {
+      font-size: 16px;
+      line-height: 1.5;
+      color: var(--text-secondary);
+      transition: opacity 0.2s var(--ease-fluid), filter 0.2s var(--ease-fluid);
+    }
+
+    .filter-summary__right {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding-left: 24px;
+      border-left: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .filter-preview__label {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .filter-preview__text {
+      font-size: 16px;
+      line-height: 1.48;
+      color: var(--text);
+      transition: opacity 0.2s var(--ease-fluid), filter 0.2s var(--ease-fluid);
+    }
+
+    .filter-preview__actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px 16px;
+    }
+
+    .copy-msg-btn {
+      appearance: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      min-height: 48px;
+      padding: 0 16px;
+      border-radius: 999px;
+      background-color: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: var(--text-secondary);
+      font-family: var(--font-heading);
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: border-color 0.2s var(--ease-out), color 0.2s var(--ease-out), background-color 0.2s var(--ease-out), transform 0.1s ease-out;
+    }
+
+    .copy-msg-btn svg {
+      width: 15px;
+      height: 15px;
+      color: var(--accent);
+    }
+
+    .copy-msg-btn:active {
+      transform: scale(0.985);
+    }
+
+    .copy-msg-btn.is-copied {
+      border-color: rgba(47, 212, 200, 0.55);
+      background-color: rgba(47, 212, 200, 0.12);
+      color: var(--accent);
+    }
+
+    .copy-msg-btn:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+    }
+
+    .is-morphing {
+      opacity: 0.25;
+      filter: blur(2px);
+    }
+
+    @keyframes cardPop {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .case-bezel.is-entering {
+      animation: cardPop 0.28s var(--ease-fluid) both;
+    }
+
+    .cases-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+    }
+
+    .case-bezel {
+      padding: 6px;
+      border-radius: 26px;
+      background-color: var(--surface-shell);
+      border: 1px solid var(--border-outer);
+      box-shadow: var(--shadow-card);
+      display: flex;
+      transition: border-color 0.28s var(--ease-out), transform 0.28s var(--ease-fluid);
+    }
+
+    .case-bezel[hidden] {
+      display: none;
+    }
+
+    .case-bezel--wide {
+      grid-column: 1 / -1;
+    }
+
+    .cases-grid--filtered .case-bezel--wide {
+      grid-column: auto;
+    }
+
+    .case-card {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      background-color: var(--surface-core);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      box-shadow: var(--inner-highlight);
+      padding: 30px;
+      position: relative;
+      overflow: hidden;
+      transition: border-color 0.28s var(--ease-out), background-color 0.28s var(--ease-out);
+    }
+
+    .case-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 16%;
+      right: 16%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(47, 212, 200, 0.35), transparent);
+      opacity: 0;
+      transition: opacity 0.32s var(--ease-out);
+      pointer-events: none;
+    }
+
+    .case-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0;
+      background: radial-gradient(380px circle at var(--mx, 50%) var(--my, 0%), rgba(47, 212, 200, 0.07), transparent 65%);
+      transition: opacity 0.3s var(--ease-out);
+    }
+
+    .cases-grid:not(.cases-grid--filtered) .case-bezel--wide .case-hero-metric__val {
+      font-size: clamp(34px, 3.4vw, 48px);
+    }
+    .cases-grid:not(.cases-grid--filtered) .case-bezel--wide .case-card {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+      gap: 24px 44px;
+      align-items: center;
+      padding: 34px 36px;
+      background:
+        radial-gradient(520px 260px at 8% 0%, rgba(47, 212, 200, 0.08) 0%, transparent 72%),
+        var(--surface-core);
+    }
+
+    .cases-grid:not(.cases-grid--filtered) .case-bezel--wide .case-card__main {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .cases-grid:not(.cases-grid--filtered) .case-bezel--wide .case-metrics {
+      margin-bottom: 0;
+    }
+
+    .cases-grid:not(.cases-grid--filtered) .case-bezel--wide .case-footer {
+      grid-column: 1 / -1;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      padding-top: 14px;
+      margin-top: 0;
+    }
+
+    .case-card__head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px 12px;
+      margin-bottom: 10px;
+    }
+
+    .case-card__tag {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent);
+      white-space: nowrap;
+    }
+
+    .case-card__badge {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .case-card__title {
+      font-family: var(--font-heading);
+      font-size: clamp(22px, 2vw, 28px);
+      font-weight: 800;
+      line-height: 1.18;
+      letter-spacing: -0.025em;
+      color: var(--text);
+      margin-bottom: 10px;
+    }
+
+    .case-card__role {
+      font-size: 16px;
+      line-height: 1.54;
+      color: var(--text-secondary);
+      margin-bottom: 22px;
+    }
+
+    .case-hero-metric {
+      padding: 18px 20px;
+      border-radius: 14px;
+      background: linear-gradient(90deg, rgba(47, 212, 200, 0.11) 0%, rgba(47, 212, 200, 0.02) 100%);
+      border-left: 3px solid var(--accent);
+      margin-bottom: 22px;
+    }
+
+    .cases-grid:not(.cases-grid--filtered) .case-bezel--wide .case-hero-metric {
+      margin-bottom: 0;
+    }
+
+    .case-hero-metric__val {
+      display: block;
+      font-family: var(--font-display);
+      font-size: clamp(28px, 2.7vw, 38px);
+      font-weight: 800;
+      line-height: 1.08;
+      letter-spacing: -0.035em;
+      font-variant-numeric: tabular-nums;
+      color: var(--accent);
+      margin-bottom: 5px;
+    }
+
+    .case-hero-metric__label {
+      display: block;
+      font-size: 14px;
+      line-height: 1.44;
+      color: var(--text-secondary);
+    }
+
+    .case-metrics {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      margin-bottom: 22px;
+    }
+
+    .case-metric {
+      padding: 14px 12px 14px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .case-metric:nth-child(even) {
+      padding-left: 16px;
+      padding-right: 0;
+      border-left: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .case-metric--wide {
+      grid-column: 1 / -1;
+      padding-left: 0 !important;
+      padding-right: 0 !important;
+      border-left: none !important;
+    }
+
+    .case-metric dt {
+      order: 2;
+      font-size: 13px;
+      line-height: 1.38;
+      color: var(--text-muted);
+    }
+
+    .case-metric dd {
+      order: 1;
+      font-family: var(--font-mono);
+      font-size: 18px;
+      font-weight: 600;
+      line-height: 1.2;
+      font-variant-numeric: tabular-nums;
+      color: var(--text);
+    }
+
+    .case-footer {
+      margin-top: auto;
+      padding-top: 6px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px 18px;
+    }
+
+    .case-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      min-height: 44px;
+      font-family: var(--font-heading);
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      transition: color 0.2s var(--ease-out);
+    }
+
+    .case-link--accent {
+      color: var(--accent);
+    }
+
+    .case-link svg {
+      width: 16px;
+      height: 16px;
+      transition: transform 0.22s var(--ease-fluid);
+    }
+
+    /* ===== SCREEN 3: INTERACTIVE METHOD & SKILLS PAPER SHEET ===== */
+    .method-section {
+      background-color: var(--bg);
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      padding: 104px 0;
+      position: relative;
+    }
+
+    .method-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+      gap: 56px;
+      align-items: center;
+    }
+
+    .method-lead {
+      font-size: 18px;
+      line-height: 1.62;
+      color: var(--text-secondary);
+      max-width: 580px;
+      margin-bottom: 26px;
+    }
+
+    .method-hint {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.03em;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+
+    .method-flow {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 10px 14px;
+      border-radius: 18px;
+      background-color: var(--surface-core);
+      border: 1px solid var(--border);
+      box-shadow: var(--inner-highlight);
+      margin-bottom: 24px;
+    }
+
+    .method-step-btn {
+      appearance: none;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text);
+      font-family: var(--font-heading);
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: -0.015em;
+      min-height: 48px;
+      padding: 0 12px;
+      border-radius: 11px;
+      cursor: pointer;
+      transition: background-color 0.2s var(--ease-out), color 0.2s var(--ease-out), border-color 0.2s var(--ease-out), transform 0.1s ease-out;
+    }
+
+    .method-step-btn--final {
+      color: var(--accent);
+    }
+
+    .method-step-btn[aria-pressed="true"] {
+      background-color: rgba(47, 212, 200, 0.16);
+      border-color: rgba(47, 212, 200, 0.45);
+      color: var(--accent);
+    }
+
+    .method-step-btn:active {
+      transform: scale(0.97);
+    }
+
+    .method-arrow {
+      font-family: var(--font-mono);
+      font-size: 14px;
+      color: var(--text-muted);
+      user-select: none;
+    }
+
+    .method-note {
+      font-size: 16px;
+      line-height: 1.56;
+      color: var(--text-muted);
+      margin-bottom: 18px;
+    }
+
+    .skills-bezel {
+      padding: 6px;
+      border-radius: 26px;
+      background-color: var(--surface-shell);
+      border: 1px solid var(--border-outer);
+      box-shadow: var(--shadow-paper);
+    }
+
+    .skills-paper {
+      background-color: var(--paper);
+      color: var(--paper-ink);
+      border-radius: 20px;
+      padding: 30px 32px 26px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .skills-paper__top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 14px;
+      margin-bottom: 16px;
+      border-bottom: 1px dashed rgba(17, 22, 28, 0.18);
+    }
+
+    .skills-paper__eyebrow {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #0D7A73;
+    }
+
+    .skills-paper__code {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--paper-secondary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .skills-paper__sub {
+      font-family: var(--font-heading);
+      font-size: 20px;
+      font-weight: 800;
+      line-height: 1.25;
+      letter-spacing: -0.02em;
+      color: var(--paper-ink);
+      margin-bottom: 20px;
+    }
+
+    .skills-group {
+      padding: 15px 0;
+      border-top: 1px solid rgba(17, 22, 28, 0.10);
+    }
+
+    .skills-group:last-of-type {
+      padding-bottom: 18px;
+    }
+
+    .skills-group__title {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--paper-secondary);
+      margin-bottom: 10px;
+    }
+
+    .skills-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .skills-tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 6px 12px;
+      border-radius: 8px;
+      background-color: var(--paper-muted);
+      border: 1px solid rgba(17, 22, 28, 0.09);
+      font-family: var(--font-heading);
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--paper-ink);
+      line-height: 1.3;
+      transition: background-color 0.22s var(--ease-out), color 0.22s var(--ease-out), opacity 0.22s var(--ease-out), transform 0.22s var(--ease-fluid);
+    }
+
+    .skills-paper.is-filtering .skills-tag {
+      opacity: 0.36;
+    }
+
+    .skills-paper.is-filtering .skills-tag.is-matched {
+      opacity: 1;
+      background-color: #11161C;
+      border-color: #11161C;
+      color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    .skills-paper__foot {
+      padding-top: 16px;
+      margin-top: 4px;
+      border-top: 1px dashed rgba(17, 22, 28, 0.22);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .skills-paper__foot::before,
+    .skills-paper__foot::after {
+      content: "";
+      position: absolute;
+      top: -9px;
+      width: 8px;
+      height: 16px;
+      background-color: var(--bg);
+      pointer-events: none;
+    }
+
+    .skills-paper__foot::before {
+      left: -32px;
+      border-radius: 0 16px 16px 0;
+    }
+
+    .skills-paper__foot::after {
+      right: -32px;
+      border-radius: 16px 0 0 16px;
+    }
+
+    .skills-paper__outcome {
+      font-family: var(--font-heading);
+      font-size: 14px;
+      font-weight: 600;
+      line-height: 1.44;
+      color: var(--paper-ink);
+      transition: opacity 0.2s var(--ease-fluid);
+    }
+
+    .skills-paper__outcome strong {
+      color: #0D7A73;
+    }
+
+    .skills-paper__meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--paper-secondary);
+    }
+
+    /* ===== SCREEN 4: FINAL CTA & FOOTER ===== */
+    .final-section {
+      background-color: var(--bg-alt);
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      padding: 104px 0 88px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .final-section::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(680px 380px at 50% 22%, rgba(34, 124, 232, 0.18) 0%, rgba(34, 124, 232, 0) 70%),
+        radial-gradient(460px 280px at 50% 34%, rgba(47, 212, 200, 0.11) 0%, rgba(47, 212, 200, 0) 72%);
+    }
+
+    .final-bezel {
+      max-width: 880px;
+      margin: 0 auto;
+      padding: 6px;
+      border-radius: 28px;
+      background-color: var(--surface-shell);
+      border: 1px solid var(--border-outer);
+      box-shadow: var(--shadow-card);
+      position: relative;
+      z-index: 2;
+    }
+
+    .final-card {
+      background-color: var(--surface-core);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      box-shadow: var(--inner-highlight);
+      padding: 58px 48px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .final-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 16px;
+    }
+
+    .final-title {
+      font-family: var(--font-display);
+      font-size: clamp(26px, 3.2vw, 42px);
+      font-weight: 800;
+      line-height: 1.12;
+      letter-spacing: -0.028em;
+      color: var(--text);
+      margin-bottom: 16px;
+      max-width: 640px;
+    }
+
+    .final-lead {
+      font-size: 18px;
+      line-height: 1.6;
+      color: var(--text-secondary);
+      max-width: 560px;
+      margin-bottom: 32px;
+    }
+
+    .final-links {
+      margin-top: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 6px 20px;
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+
+    .final-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 44px;
+      color: var(--text-secondary);
+      font-weight: 600;
+      transition: color 0.2s var(--ease-out);
+    }
+
+    .site-footer {
+      background-color: var(--bg);
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 28px 0 calc(36px + env(safe-area-inset-bottom));
+    }
+
+    .site-footer__inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+
+    .site-footer__nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px 24px;
+    }
+
+    .site-footer a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      color: var(--text-secondary);
+      transition: color 0.2s var(--ease-out);
+    }
+
+    /* ===== POINTER-ONLY HOVER GUARD (mobile-native) ===== */
+    @media (hover: hover) and (pointer: fine) {
+      .topbar__back:hover,
+      .topbar__tg:hover,
+      .hero__inline-link:hover,
+      .case-link:hover,
+      .final-link:hover,
+      .site-footer a:hover {
+        color: var(--accent);
+      }
+      .topbar__back:hover svg {
+        transform: translateX(-3px);
+      }
+      .btn-primary:hover {
+        background-color: var(--accent-hover);
+        box-shadow: 0 16px 40px rgba(47, 212, 200, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+      }
+      .btn-primary:hover .btn-primary__circle {
+        transform: scale(1.06) translateX(2px);
+      }
+      .btn-primary--down:hover .btn-primary__circle {
+        transform: scale(1.06) translateY(2px);
+      }
+      .btn-secondary:hover {
+        border-color: rgba(47, 212, 200, 0.48);
+        background-color: rgba(47, 212, 200, 0.08);
+      }
+      .btn-secondary:hover svg,
+      .case-link:hover svg {
+        transform: translateX(3px);
+      }
+      .filter-btn:hover:not([aria-pressed="true"]) {
+        border-color: rgba(47, 212, 200, 0.42);
+        color: var(--text);
+      }
+      .case-bezel:hover {
+        border-color: rgba(47, 212, 200, 0.26);
+        transform: translateY(-2px);
+      }
+      .case-bezel:hover .case-card {
+        border-color: rgba(255, 255, 255, 0.16);
+      }
+      .case-bezel:hover .case-card::before,
+      .case-bezel:hover .case-card::after {
+        opacity: 1;
+      }
+      .copy-msg-btn:hover:not(.is-copied) {
+        border-color: rgba(47, 212, 200, 0.45);
+        color: var(--text);
+      }
+      .method-step-btn:hover:not([aria-pressed="true"]) {
+        background-color: rgba(255, 255, 255, 0.05);
+        color: var(--accent);
+      }
+    }
+
+    @media (max-width: 1024px) {
+      .container {
+        padding: 0 32px;
+      }
+      .hero__grid {
+        gap: 36px;
+      }
+      .cases-head {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 20px;
+      }
+      .cases-grid:not(.cases-grid--filtered) .case-bezel--wide .case-card {
+        grid-template-columns: 1fr;
+        gap: 20px;
+        padding: 28px;
+      }
+    }
+
+    @media (max-width: 820px) {
+      .hero {
+        min-height: auto;
+      }
+      .container {
+        padding: 0 20px;
+      }
+      .topbar {
+        padding: 12px 0;
+      }
+      .topbar__inner {
+        gap: 10px;
+      }
+      .topbar__back {
+        font-size: 13.5px;
+        gap: 6px;
+        white-space: nowrap;
+      }
+      .topbar__tg {
+        font-size: 12px;
+        gap: 5px;
+        white-space: nowrap;
+      }
+      .hero__main {
+        padding: 18px 0 22px;
+      }
+      .hero__grid {
+        grid-template-columns: 1fr;
+        gap: 18px;
+      }
+      .hero__role {
+        font-size: 12px;
+        margin-bottom: 10px;
+      }
+      .hero__title {
+        font-size: 27px;
+        line-height: 1.12;
+        margin-bottom: 12px;
+      }
+      .hero__lead {
+        font-size: 16px;
+        margin-bottom: 20px;
+      }
+      .hero__actions {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+      }
+      .btn-primary,
+      .btn-secondary {
+        width: 100%;
+        min-height: 54px;
+        font-size: 15px;
+      }
+      .btn-primary {
+        justify-content: space-between;
+        padding: 6px 8px 6px 22px;
+      }
+      .btn-primary__circle {
+        width: 42px;
+        height: 42px;
+      }
+      .hero__cta-note {
+        margin-top: 6px;
+        font-size: 13px;
+      }
+      .hero__portrait-col {
+        justify-content: center;
+      }
+      .portrait-wrap {
+        max-width: 260px;
+        aspect-ratio: 1 / 1;
+      }
+      .hero__facts {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 0;
+      }
+      .hero__fact {
+        padding: 14px 8px 14px 0;
+        border-right: 1px solid rgba(255, 255, 255, 0.08);
+        border-bottom: none;
+      }
+      .hero__fact:not(:first-child) {
+        padding-left: 8px;
+      }
+      .hero__fact:last-child {
+        border-right: none;
+        padding-right: 0;
+      }
+      .hero__fact-num {
+        font-size: 14px;
+        line-height: 1.22;
+      }
+      .hero__fact-desc {
+        font-size: 11px;
+        line-height: 1.32;
+      }
+      .cases-section {
+        padding: 56px 0;
+      }
+      .cases-head {
+        margin-bottom: 18px;
+      }
+      .section-title {
+        font-size: 26px;
+      }
+      .section-subtitle {
+        font-size: 16px;
+      }
+      .filter-summary {
+        grid-template-columns: 1fr;
+        padding: 16px;
+        margin-bottom: 22px;
+        gap: 14px;
+      }
+      .filter-summary__right {
+        padding-left: 0;
+        padding-top: 14px;
+        border-left: none;
+        border-top: 1px solid rgba(255, 255, 255, 0.08);
+      }
+      .filter-preview__actions {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 6px;
+      }
+      .copy-msg-btn {
+        justify-content: center;
+        width: 100%;
+      }
+      .cases-grid {
+        grid-template-columns: 1fr;
+        gap: 18px;
+      }
+      .case-bezel--wide {
+        grid-column: auto;
+      }
+      .cases-grid:not(.cases-grid--filtered) .case-bezel--wide .case-card {
+        display: flex;
+        flex-direction: column;
+        padding: 20px;
+        gap: 0;
+      }
+      .cases-grid:not(.cases-grid--filtered) .case-bezel--wide .case-hero-metric {
+        margin-bottom: 20px;
+      }
+      .cases-grid:not(.cases-grid--filtered) .case-bezel--wide .case-metrics {
+        margin-bottom: 20px;
+      }
+      .cases-grid:not(.cases-grid--filtered) .case-bezel--wide .case-footer {
+        border-top: none;
+        padding-top: 4px;
+      }
+      .case-card {
+        padding: 20px;
+      }
+      .case-hero-metric__val {
+        font-size: 28px;
+      }
+      .case-metrics {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .case-metric {
+        padding: 12px 10px 12px 0;
+      }
+      .case-metric:nth-child(even) {
+        padding-left: 12px;
+        padding-right: 0;
+        border-left: 1px solid rgba(255, 255, 255, 0.08);
+      }
+      .case-metric dd {
+        font-size: 16px;
+      }
+      .case-metric dt {
+        font-size: 12px;
+      }
+      .case-footer {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 2px;
+      }
+      .method-section {
+        padding: 56px 0;
+      }
+      .method-grid {
+        grid-template-columns: 1fr;
+        gap: 32px;
+      }
+      .method-lead {
+        font-size: 16px;
+        margin-bottom: 20px;
+      }
+      .method-flow {
+        padding: 10px;
+        gap: 4px;
+        justify-content: flex-start;
+      }
+      .method-step-btn {
+        font-size: 14px;
+        padding: 0 10px;
+      }
+      .skills-paper {
+        padding: 22px 20px 20px;
+      }
+      .skills-paper__foot::before {
+        left: -20px;
+      }
+      .skills-paper__foot::after {
+        right: -20px;
+      }
+      .skills-paper__sub {
+        font-size: 18px;
+      }
+      .final-section {
+        padding: 56px 0;
+      }
+      .final-card {
+        padding: 32px 20px;
+      }
+      .final-title {
+        font-size: 26px;
+      }
+      .final-lead {
+        font-size: 16px;
+        margin-bottom: 24px;
+      }
+      .final-links {
+        flex-direction: column;
+        gap: 2px;
+      }
+      .final-sep {
+        display: none;
+      }
+      .site-footer__inner {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+      }
+      .site-footer__nav {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 2px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "ProfilePage",
+      "name": "Кейсы: контент, ИИ и маркетинговые воронки",
+      "url": "https://svroum.ru/cases/",
+      "mainEntity": {
+        "@type": "Person",
+        "name": "Сергей Румянцев",
+        "jobTitle": "Контент-маркетолог / AI-контент-продюсер",
+        "url": "https://svroum.ru/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div class="scroll-progress" aria-hidden="true"></div>
+
+  <main>
+    <!-- ===== SCREEN 1: HERO ===== -->
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="hero__stage-light" aria-hidden="true"></div>
+
+      <header class="topbar">
+        <div class="container topbar__inner">
+          <a class="topbar__back" href="https://svroum.ru/">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m12 19-7-7 7-7"></path>
+              <path d="M19 12H5"></path>
+            </svg>
+            <span>Главная svroum.ru</span>
+          </a>
+          <a class="topbar__tg" href="https://t.me/Svroum" target="_blank" rel="noopener noreferrer">
+            <span>Telegram @Svroum</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M7 17 17 7"></path>
+              <path d="M7 7h10v10"></path>
+            </svg>
+          </a>
+        </div>
+      </header>
+
+      <div class="hero__main">
+        <div class="container">
+          <div class="hero__grid">
+            <div class="hero__content">
+              <p class="hero__role">Контент-маркетолог · AI-контент-продюсер</p>
+              <h1 class="hero__title" id="hero-title">
+                Контент, ИИ и&nbsp;маркетинговые<br>воронки <span class="hero__title-accent">в&nbsp;цифрах</span>
+              </h1>
+              <p class="hero__lead">
+                Не&nbsp;делаю контент ради контента. Использую ИИ для&nbsp;выпуска контента, обработки заявок и&nbsp;продаж. Ниже&nbsp;- 6&nbsp;проектов с&nbsp;реальными цифрами.
+              </p>
+              <div class="hero__actions">
+                <a class="btn-primary btn-primary--down" href="#cases">
+                  <span>Смотреть 6&nbsp;кейсов</span>
+                  <span class="btn-primary__circle" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M12 5v14"></path>
+                      <path d="m19 12-7 7-7-7"></path>
+                    </svg>
+                  </span>
+                </a>
+              </div>
+              <p class="hero__cta-note">
+                <span>Первая консультация бесплатно</span>
+                <span aria-hidden="true">·</span>
+                <span>отвечу лично в&nbsp;</span><a class="hero__inline-link" href="https://t.me/Svroum" target="_blank" rel="noopener noreferrer">Telegram</a><span>или&nbsp;</span><a class="hero__inline-link" href="https://max.ru/u/f9LHodD0cOJInPJlHs_Dh9kNa5gY2xaQoRBJz2e94qPLEDNkXOA1SeZINHs" target="_blank" rel="noopener noreferrer">МАКС</a>
+              </p>
+            </div>
+
+            <div class="hero__portrait-col">
+              <div class="portrait-wrap">
+                <img src="sergey-cutout.webp" alt="Сергей Румянцев" width="900" height="1125" decoding="async" fetchpriority="high">
+                <span class="portrait-caption">Сергей Румянцев</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero__bottom">
+        <div class="container">
+          <div class="hero__facts" aria-label="Ключевые факты опыта">
+            <div class="hero__fact">
+              <span class="hero__fact-num">с&nbsp;<span>1994</span>&nbsp;года</span>
+              <span class="hero__fact-desc">в&nbsp;маркетинге и&nbsp;продажах</span>
+            </div>
+            <div class="hero__fact">
+              <span class="hero__fact-num"><span>511+</span>&nbsp;проектов</span>
+              <span class="hero__fact-desc">сайты, воронки, контент и&nbsp;боты</span>
+            </div>
+            <div class="hero__fact">
+              <span class="hero__fact-num"><span>284</span>&nbsp;клиента</span>
+              <span class="hero__fact-desc">в&nbsp;сложных и&nbsp;локальных нишах</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== SCREEN 2: 6 CASES IN NUMBERS (ASYMMETRICAL BENTO + LIVE FILTER) ===== -->
+    <section class="cases-section" id="cases" aria-labelledby="cases-title">
+      <div class="container">
+        <div class="cases-head" data-reveal>
+          <div class="cases-head__text">
+            <h2 class="section-title" id="cases-title">Шесть проектов в&nbsp;цифрах</h2>
+            <p class="section-subtitle">
+              Выберите направление, чтобы сразу увидеть похожую задачу и&nbsp;реальные показатели.
+            </p>
+          </div>
+          <div class="cases-filter" role="group" aria-label="Фильтр кейсов по направлению">
+            <button type="button" class="filter-btn" data-filter="all" aria-pressed="true">Все 6</button>
+            <button type="button" class="filter-btn" data-filter="ai" aria-pressed="false">ИИ и&nbsp;боты</button>
+            <button type="button" class="filter-btn" data-filter="funnel" aria-pressed="false">Воронки</button>
+            <button type="button" class="filter-btn" data-filter="tg" aria-pressed="false">Telegram и&nbsp;трафик</button>
+          </div>
+        </div>
+
+        <div class="filter-summary" id="filterSummary" aria-live="polite" data-reveal>
+          <div class="filter-summary__left">
+            <div class="filter-summary__meta">
+              <span class="filter-summary__count" id="filterCount">Показано: 6 из&nbsp;6</span>
+              <span class="filter-summary__outcome" id="filterOutcome">На&nbsp;руки: разбор задачи и&nbsp;план первого шага</span>
+            </div>
+            <p class="filter-summary__hint" id="filterHint">Форматы на&nbsp;svroum.ru: от&nbsp;сайта-визитки (15&nbsp;000&nbsp;₽) до&nbsp;абонемента под&nbsp;ключ (40&nbsp;000&nbsp;₽/мес).</p>
+          </div>
+          <div class="filter-summary__right">
+            <span class="filter-preview__label">Текст для&nbsp;Telegram (подставится сам):</span>
+            <p class="filter-preview__text" id="filterPreviewText">«Здравствуйте, Сергей! Посмотрел ваши кейсы на&nbsp;svroum.ru, хочу обсудить свою задачу.»</p>
+            <div class="filter-preview__actions">
+              <a class="case-link case-link--accent" id="filterTgLink" href="https://t.me/Svroum?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%2C%20%D0%A1%D0%B5%D1%80%D0%B3%D0%B5%D0%B9!%20%D0%9F%D0%BE%D1%81%D0%BC%D0%BE%D1%82%D1%80%D0%B5%D0%BB%20%D0%B2%D0%B0%D1%88%D0%B8%20%D0%BA%D0%B5%D0%B9%D1%81%D1%8B%20%D0%BD%D0%B0%20svroum.ru%2C%20%D1%85%D0%BE%D1%87%D1%83%20%D0%BE%D0%B1%D1%81%D1%83%D0%B4%D0%B8%D1%82%D1%8C%20%D1%81%D0%B2%D0%BE%D1%8E%20%D0%B7%D0%B0%D0%B4%D0%B0%D1%87%D1%83." target="_blank" rel="noopener noreferrer">
+                <span id="filterTgLabel">Отправить в&nbsp;Telegram</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M7 17 17 7"></path>
+                  <path d="M7 7h10v10"></path>
+                </svg>
+              </a>
+              <button type="button" class="copy-msg-btn" id="copyMsgBtn">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect>
+                  <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path>
+                </svg>
+                <span id="copyMsgLabel">Скопировать текст</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="cases-grid" id="casesGrid" data-reveal>
+          <!-- Case 1 (Flagship wide) -->
+          <div class="case-bezel case-bezel--wide" data-tags="ai">
+            <article class="case-card" aria-labelledby="case-1">
+              <div class="case-card__main">
+                <div class="case-card__head">
+                  <p class="case-card__tag">ИИ и&nbsp;боты</p>
+                  <span class="case-card__badge">Кейс 01 · Продажи без&nbsp;менеджера</span>
+                </div>
+                <h3 class="case-card__title" id="case-1">GPT-продавец на&nbsp;Авито</h3>
+                <p class="case-card__role">Спроектировал сценарии консультаций, внедрил и&nbsp;обучил&nbsp;GPT-продавца.</p>
+                <div class="case-hero-metric">
+                  <span class="case-hero-metric__val">412&nbsp;000&nbsp;₽</span>
+                  <span class="case-hero-metric__label">дополнительной выручки за&nbsp;месяц</span>
+                </div>
+              </div>
+              <dl class="case-metrics">
+                <div class="case-metric">
+                  <dt>диалогов с&nbsp;ИИ-ассистентом за&nbsp;месяц</dt>
+                  <dd>328</dd>
+                </div>
+                <div class="case-metric">
+                  <dt>время ответа</dt>
+                  <dd>40&nbsp;мин&nbsp;&rarr;&nbsp;4&nbsp;с</dd>
+                </div>
+                <div class="case-metric">
+                  <dt>продаж без&nbsp;менеджера</dt>
+                  <dd>39</dd>
+                </div>
+                <div class="case-metric">
+                  <dt>ночная продажа за&nbsp;13&nbsp;минут (19.01.2026)</dt>
+                  <dd>48&nbsp;000&nbsp;₽</dd>
+                </div>
+              </dl>
+              <div class="case-footer">
+                <a class="case-link case-link--accent" href="https://t.me/Svroum?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%2C%20%D0%A1%D0%B5%D1%80%D0%B3%D0%B5%D0%B9!%20%D0%9F%D0%BE%D1%81%D0%BC%D0%BE%D1%82%D1%80%D0%B5%D0%BB%20%D0%BA%D0%B5%D0%B9%D1%81%20%C2%ABGPT-%D0%BF%D1%80%D0%BE%D0%B4%D0%B0%D0%B2%D0%B5%D1%86%20%D0%BD%D0%B0%20%D0%90%D0%B2%D0%B8%D1%82%D0%BE%C2%BB%2C%20%D1%85%D0%BE%D1%87%D1%83%20%D0%BE%D0%B1%D1%81%D1%83%D0%B4%D0%B8%D1%82%D1%8C%20%D0%BF%D0%BE%D1%85%D0%BE%D0%B6%D1%83%D1%8E%20%D0%B7%D0%B0%D0%B4%D0%B0%D1%87%D1%83." target="_blank" rel="noopener noreferrer">
+                  <span>Обсудить похожую задачу</span>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M7 17 17 7"></path>
+                    <path d="M7 7h10v10"></path>
+                  </svg>
+                </a>
+              </div>
+            </article>
+          </div>
+
+          <!-- Case 2 -->
+          <div class="case-bezel" data-tags="ai">
+            <article class="case-card" aria-labelledby="case-2">
+              <div class="case-card__head">
+                <p class="case-card__tag">ИИ и&nbsp;боты</p>
+                <span class="case-card__badge">Кейс 02</span>
+              </div>
+              <h3 class="case-card__title" id="case-2">Контент-производство</h3>
+              <p class="case-card__role">Собрал контент-завод на&nbsp;ИИ-агентах с&nbsp;Claude и&nbsp;ChatGPT: автоматизировал выпуск от&nbsp;подбора тем до&nbsp;готового материала.</p>
+              <div class="case-hero-metric">
+                <span class="case-hero-metric__val">-60%</span>
+                <span class="case-hero-metric__label">времени на&nbsp;выпуск пакета с&nbsp;контент-заводом</span>
+              </div>
+              <dl class="case-metrics">
+                <div class="case-metric">
+                  <dt>личное время на&nbsp;выпуск пакета</dt>
+                  <dd>10&nbsp;&rarr;&nbsp;4&nbsp;ч</dd>
+                </div>
+                <div class="case-metric">
+                  <dt>в&nbsp;версиях для&nbsp;двух площадок</dt>
+                  <dd>10&nbsp;роликов</dd>
+                </div>
+                <div class="case-metric">
+                  <dt>для&nbsp;Telegram в&nbsp;одном пакете</dt>
+                  <dd>8&nbsp;постов</dd>
+                </div>
+                <div class="case-metric">
+                  <dt>замеры до и&nbsp;после ИИ (март-апрель 2026)</dt>
+                  <dd>5 + 5&nbsp;пакетов</dd>
+                </div>
+              </dl>
+              <div class="case-footer">
+                <a class="case-link case-link--accent" href="https://t.me/Svroum?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%2C%20%D0%A1%D0%B5%D1%80%D0%B3%D0%B5%D0%B9!%20%D0%9F%D0%BE%D1%81%D0%BC%D0%BE%D1%82%D1%80%D0%B5%D0%BB%20%D0%BA%D0%B5%D0%B9%D1%81%20%C2%AB%D0%9A%D0%BE%D0%BD%D1%82%D0%B5%D0%BD%D1%82-%D0%BF%D1%80%D0%BE%D0%B8%D0%B7%D0%B2%D0%BE%D0%B4%D1%81%D1%82%D0%B2%D0%BE%C2%BB%2C%20%D1%85%D0%BE%D1%87%D1%83%20%D0%BE%D0%B1%D1%81%D1%83%D0%B4%D0%B8%D1%82%D1%8C%20%D0%BF%D0%BE%D1%85%D0%BE%D0%B6%D1%83%D1%8E%20%D0%B7%D0%B0%D0%B4%D0%B0%D1%87%D1%83." target="_blank" rel="noopener noreferrer">
+                  <span>Обсудить похожую задачу</span>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M7 17 17 7"></path>
+                    <path d="M7 7h10v10"></path>
+                  </svg>
+                </a>
+              </div>
+            </article>
+          </div>
+
+          <!-- Case 3 -->
+          <div class="case-bezel" data-tags="funnel">
+            <article class="case-card" aria-labelledby="case-3">
+              <div class="case-card__head">
+                <p class="case-card__tag">Воронки</p>
+                <span class="case-card__badge">Кейс 03</span>
+              </div>
+              <h3 class="case-card__title" id="case-3">Telegram-автоворонка нутрициолога</h3>
+              <p class="case-card__role">Спроектировал и&nbsp;собрал путь клиента от&nbsp;рекламы до&nbsp;покупки через&nbsp;бота.</p>
+              <div class="case-hero-metric">
+                <span class="case-hero-metric__val">123&nbsp;840&nbsp;₽</span>
+                <span class="case-hero-metric__label">выручки за&nbsp;месяц при&nbsp;рекламном бюджете 30&nbsp;000&nbsp;₽</span>
+              </div>
+              <dl class="case-metrics">
+                <div class="case-metric">
+                  <dt>выручка к&nbsp;бюджету (123&nbsp;840&nbsp;₽ / 30&nbsp;000&nbsp;₽)</dt>
+                  <dd>4,13x</dd>
+                </div>
+                <div class="case-metric">
+                  <dt>вошли в&nbsp;воронку (лид 27&nbsp;₽)</dt>
+                  <dd>1&nbsp;120</dd>
+                </div>
+                <div class="case-metric">
+                  <dt>покупок по&nbsp;1&nbsp;290&nbsp;₽</dt>
+                  <dd>96</dd>
+                </div>
+                <div class="case-metric">
+                  <dt>конверсия в&nbsp;покупку</dt>
+                  <dd>8,6%</dd>
+                </div>
+              </dl>
+              <div class="case-footer">
+                <a class="case-link case-link--accent" href="https://t.me/Svroum?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%2C%20%D0%A1%D0%B5%D1%80%D0%B3%D0%B5%D0%B9!%20%D0%9F%D0%BE%D1%81%D0%BC%D0%BE%D1%82%D1%80%D0%B5%D0%BB%20%D0%BA%D0%B5%D0%B9%D1%81%20%C2%ABTelegram-%D0%B0%D0%B2%D1%82%D0%BE%D0%B2%D0%BE%D1%80%D0%BE%D0%BD%D0%BA%D0%B0%20%D0%BD%D1%83%D1%82%D1%80%D0%B8%D1%86%D0%B8%D0%BE%D0%BB%D0%BE%D0%B3%D0%B0%C2%BB%2C%20%D1%85%D0%BE%D1%87%D1%83%20%D0%BE%D0%B1%D1%81%D1%83%D0%B4%D0%B8%D1%82%D1%8C%20%D0%BF%D0%BE%D1%85%D0%BE%D0%B6%D1%83%D1%8E%20%D0%B7%D0%B0%D0%B4%D0%B0%D1%87%D1%83." target="_blank" rel="noopener noreferrer">
+                  <span>Обсудить похожую задачу</span>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M7 17 17 7"></path>
+                    <path d="M7 7h10v10"></path>
+                  </svg>
+                </a>
+              </div>
+            </article>
+          </div>
+
+          <!-- Case 4 -->
+          <div class="case-bezel" data-tags="funnel tg">
+            <article class="case-card" aria-labelledby="case-4">
+              <div class="case-card__head">
+                <p class="case-card__tag">Воронки · Telegram</p>
+                <span class="case-card__badge">Кейс 04</span>
+              </div>
+              <h3 class="case-card__title" id="case-4">Telegram-канал юриста</h3>
+              <p class="case-card__role">Пересобрал позиционирование канала и&nbsp;связал органический контент с&nbsp;платным продвижением.</p>
+              <div class="case-hero-metric">
+                <span class="case-hero-metric__val">350&nbsp;&rarr;&nbsp;2&nbsp;800</span>
+                <span class="case-hero-metric__label">средний охват за&nbsp;6&nbsp;месяцев</span>
+              </div>
+              <dl class="case-metrics">
+                <div class="case-metric">
+                  <dt>целевых подписчиков за&nbsp;6&nbsp;месяцев</dt>
+                  <dd>+918</dd>
+                </div>
+                <div class="case-metric">
+                  <dt>за&nbsp;подписчика</dt>
+                  <dd>87&nbsp;₽</dd>
+                </div>
+                <div class="case-metric">
+                  <dt>заключённых договора</dt>
+                  <dd>3</dd>
+                </div>
+                <div class="case-metric">
+                  <dt>консультации чат-бота в&nbsp;день</dt>
+                  <dd>11-34</dd>
+                </div>
+              </dl>
+              <div class="case-footer">
+                <a class="case-link case-link--accent" href="https://t.me/Svroum?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%2C%20%D0%A1%D0%B5%D1%80%D0%B3%D0%B5%D0%B9!%20%D0%9F%D0%BE%D1%81%D0%BC%D0%BE%D1%82%D1%80%D0%B5%D0%BB%20%D0%BA%D0%B5%D0%B9%D1%81%20%C2%ABTelegram-%D0%BA%D0%B0%D0%BD%D0%B0%D0%BB%20%D1%8E%D1%80%D0%B8%D1%81%D1%82%D0%B0%C2%BB%2C%20%D1%85%D0%BE%D1%87%D1%83%20%D0%BE%D0%B1%D1%81%D1%83%D0%B4%D0%B8%D1%82%D1%8C%20%D0%BF%D0%BE%D1%85%D0%BE%D0%B6%D1%83%D1%8E%20%D0%B7%D0%B0%D0%B4%D0%B0%D1%87%D1%83." target="_blank" rel="noopener noreferrer">
+                  <span>Обсудить похожую задачу</span>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M7 17 17 7"></path>
+                    <path d="M7 7h10v10"></path>
+                  </svg>
+                </a>
+              </div>
+            </article>
+          </div>
+
+          <!-- Case 5 -->
+          <div class="case-bezel" data-tags="tg">
+            <article class="case-card" aria-labelledby="case-5">
+              <div class="case-card__head">
+                <p class="case-card__tag">Telegram и&nbsp;трафик</p>
+                <span class="case-card__badge">Кейс 05</span>
+              </div>
+              <h3 class="case-card__title" id="case-5">Миграционные услуги в&nbsp;Telegram</h3>
+              <p class="case-card__role">Разработал контент-стратегию чата и&nbsp;наладил регулярный выпуск контента.</p>
+              <div class="case-hero-metric">
+                <span class="case-hero-metric__val">18-51</span>
+                <span class="case-hero-metric__label">продажа в&nbsp;месяц в&nbsp;2023-2024&nbsp;годах</span>
+              </div>
+              <dl class="case-metrics">
+                <div class="case-metric">
+                  <dt>средний чек</dt>
+                  <dd>$1&nbsp;900+</dd>
+                </div>
+                <div class="case-metric">
+                  <dt>участников чата</dt>
+                  <dd>8&nbsp;500+</dd>
+                </div>
+                <div class="case-metric case-metric--wide">
+                  <dt>активных участников чата по&nbsp;Аргентине через 3&nbsp;года (ноябрь 2026&nbsp;года)</dt>
+                  <dd>6&nbsp;800</dd>
+                </div>
+              </dl>
+              <div class="case-footer">
+                <a class="case-link case-link--accent" href="https://t.me/Svroum?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%2C%20%D0%A1%D0%B5%D1%80%D0%B3%D0%B5%D0%B9!%20%D0%9F%D0%BE%D1%81%D0%BC%D0%BE%D1%82%D1%80%D0%B5%D0%BB%20%D0%BA%D0%B5%D0%B9%D1%81%20%C2%AB%D0%9C%D0%B8%D0%B3%D1%80%D0%B0%D1%86%D0%B8%D0%BE%D0%BD%D0%BD%D1%8B%D0%B5%20%D1%83%D1%81%D0%BB%D1%83%D0%B3%D0%B8%20%D0%B2%20Telegram%C2%BB%2C%20%D1%85%D0%BE%D1%87%D1%83%20%D0%BE%D0%B1%D1%81%D1%83%D0%B4%D0%B8%D1%82%D1%8C%20%D0%BF%D0%BE%D1%85%D0%BE%D0%B6%D1%83%D1%8E%20%D0%B7%D0%B0%D0%B4%D0%B0%D1%87%D1%83." target="_blank" rel="noopener noreferrer">
+                  <span>Обсудить похожую задачу</span>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M7 17 17 7"></path>
+                    <path d="M7 7h10v10"></path>
+                  </svg>
+                </a>
+              </div>
+            </article>
+          </div>
+
+          <!-- Case 6 (Closing wide) -->
+          <div class="case-bezel case-bezel--wide" data-tags="tg">
+            <article class="case-card" aria-labelledby="case-6">
+              <div class="case-card__main">
+                <div class="case-card__head">
+                  <p class="case-card__tag">Telegram и&nbsp;трафик</p>
+                  <span class="case-card__badge">Кейс 06 · Быстрый старт продаж</span>
+                </div>
+                <h3 class="case-card__title" id="case-6">Telegram-чат услуг по&nbsp;банкротству</h3>
+                <p class="case-card__role">Отобрал целевую аудиторию и&nbsp;привлёк её&nbsp;в&nbsp;чат клиента через инвайтинг.</p>
+                <div class="case-hero-metric">
+                  <span class="case-hero-metric__val">300&nbsp;000&nbsp;₽+</span>
+                  <span class="case-hero-metric__label">две сделки за&nbsp;один день через два дня после запуска (по&nbsp;отзыву клиента)</span>
+                </div>
+              </div>
+              <dl class="case-metrics">
+                <div class="case-metric">
+                  <dt>участников чата (412 онлайн на&nbsp;момент замера)</dt>
+                  <dd>9&nbsp;500+</dd>
+                </div>
+                <div class="case-metric">
+                  <dt>за&nbsp;приглашение</dt>
+                  <dd>1,36&nbsp;₽</dd>
+                </div>
+              </dl>
+              <div class="case-footer">
+                <a class="case-link case-link--accent" href="https://t.me/Svroum?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%2C%20%D0%A1%D0%B5%D1%80%D0%B3%D0%B5%D0%B9!%20%D0%9F%D0%BE%D1%81%D0%BC%D0%BE%D1%82%D1%80%D0%B5%D0%BB%20%D0%BA%D0%B5%D0%B9%D1%81%20%C2%ABTelegram-%D1%87%D0%B0%D1%82%20%D1%83%D1%81%D0%BB%D1%83%D0%B3%20%D0%BF%D0%BE%20%D0%B1%D0%B0%D0%BD%D0%BA%D1%80%D0%BE%D1%82%D1%81%D1%82%D0%B2%D1%83%C2%BB%2C%20%D1%85%D0%BE%D1%87%D1%83%20%D0%BE%D0%B1%D1%81%D1%83%D0%B4%D0%B8%D1%82%D1%8C%20%D0%BF%D0%BE%D1%85%D0%BE%D0%B6%D1%83%D1%8E%20%D0%B7%D0%B0%D0%B4%D0%B0%D1%87%D1%83." target="_blank" rel="noopener noreferrer">
+                  <span>Обсудить похожую задачу</span>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M7 17 17 7"></path>
+                    <path d="M7 7h10v10"></path>
+                  </svg>
+                </a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== SCREEN 3: INTERACTIVE METHOD & COMPETENCIES PAPER SHEET ===== -->
+    <section class="method-section" id="method" aria-labelledby="method-title">
+      <div class="container">
+        <div class="method-grid" data-reveal>
+          <div class="method-content">
+            <h2 class="section-title" id="method-title">Как я&nbsp;подхожу к&nbsp;контенту</h2>
+            <p class="method-lead">
+              Сначала разбираю задачу по&nbsp;частям. Потом собираю путь клиента. И&nbsp;только после этого решаю, какие публикации, видео, боты и&nbsp;каналы действительно нужны.
+            </p>
+            <p class="method-hint">Нажмите на&nbsp;шаг, чтобы подсветить нужные компетенции на&nbsp;листе:</p>
+            <div class="method-flow" role="group" aria-label="Путь клиента от аудитории до денег">
+              <button type="button" class="method-step-btn" data-step="audience" aria-pressed="false">аудитория</button>
+              <span class="method-arrow" aria-hidden="true">&rarr;</span>
+              <button type="button" class="method-step-btn" data-step="content" aria-pressed="false">контент</button>
+              <span class="method-arrow" aria-hidden="true">&rarr;</span>
+              <button type="button" class="method-step-btn" data-step="action" aria-pressed="false">действие</button>
+              <span class="method-arrow" aria-hidden="true">&rarr;</span>
+              <button type="button" class="method-step-btn" data-step="conversion" aria-pressed="false">конверсия</button>
+              <span class="method-arrow" aria-hidden="true">&rarr;</span>
+              <button type="button" class="method-step-btn method-step-btn--final" data-step="money" aria-pressed="false">деньги</button>
+            </div>
+            <p class="method-note">
+              Делаю контент, который помогает решить бизнес-задачи заказчика.
+            </p>
+          </div>
+
+          <div class="skills-bezel">
+            <aside class="skills-paper" id="skillsPaper" aria-labelledby="skills-heading">
+              <div class="skills-paper__top">
+                <p class="skills-paper__eyebrow" id="skills-heading">Профиль компетенций</p>
+                <span class="skills-paper__code" id="skillsStatus">13&nbsp;навыков</span>
+              </div>
+              <p class="skills-paper__sub">От&nbsp;отдельных инструментов<br>к&nbsp;рабочей системе.</p>
+
+              <div class="skills-group">
+                <p class="skills-group__title">Стратегия и&nbsp;цифры</p>
+                <div class="skills-tags">
+                  <span class="skills-tag" data-steps="audience content">Контент-стратегия</span>
+                  <span class="skills-tag" data-steps="action conversion money">Контентные воронки</span>
+                  <span class="skills-tag" data-steps="audience conversion money">Маркетинговая аналитика</span>
+                  <span class="skills-tag" data-steps="money">Экономика сделки</span>
+                </div>
+              </div>
+
+              <div class="skills-group">
+                <p class="skills-group__title">Контент и&nbsp;каналы</p>
+                <div class="skills-tags">
+                  <span class="skills-tag" data-steps="audience content action">Telegram-маркетинг</span>
+                  <span class="skills-tag" data-steps="audience content">SMM</span>
+                  <span class="skills-tag" data-steps="content action">Копирайтинг</span>
+                  <span class="skills-tag" data-steps="audience content">Короткие видео</span>
+                  <span class="skills-tag" data-steps="content">Визуальный контент</span>
+                </div>
+              </div>
+
+              <div class="skills-group">
+                <p class="skills-group__title">ИИ и&nbsp;процессы</p>
+                <div class="skills-tags">
+                  <span class="skills-tag" data-steps="content action conversion">ИИ-автоматизация</span>
+                  <span class="skills-tag" data-steps="action conversion money">GPT-ассистенты</span>
+                  <span class="skills-tag" data-steps="content">Редакционный процесс</span>
+                  <span class="skills-tag" data-steps="content money">Управление подрядчиками</span>
+                </div>
+              </div>
+
+              <div class="skills-paper__foot">
+                <p class="skills-paper__outcome" id="skillsStepOutcome">
+                  <strong>Итог системы:</strong> понятный путь от&nbsp;первого касания до&nbsp;оплаты без&nbsp;лишней ручной рутины.
+                </p>
+                <div class="skills-paper__meta">
+                  <span>SVROUM.RU · КЕЙСЫ</span>
+                  <span>С&nbsp;1994&nbsp;ГОДА В&nbsp;МАРКЕТИНГЕ</span>
+                </div>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== SCREEN 4: FINAL CTA ===== -->
+    <section class="final-section" id="contact" aria-labelledby="final-title">
+      <div class="container">
+        <div class="final-bezel" data-reveal>
+          <div class="final-card">
+            <p class="final-eyebrow">Первая консультация бесплатно</p>
+            <h2 class="final-title" id="final-title">Разберём вашу задачу на&nbsp;цифрах</h2>
+            <p class="final-lead">
+              Посмотрим, что сейчас работает, где теряются заявки и&nbsp;какой шаг даст результат первым. Отвечу лично в&nbsp;течение дня.
+            </p>
+            <a class="btn-primary" href="https://t.me/Svroum" target="_blank" rel="noopener noreferrer">
+              <span>Написать в&nbsp;Telegram</span>
+              <span class="btn-primary__circle" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M5 12h14"></path>
+                  <path d="m12 5 7 7-7 7"></path>
+                </svg>
+              </span>
+            </a>
+            <div class="final-links">
+              <a class="final-link" href="https://max.ru/u/f9LHodD0cOJInPJlHs_Dh9kNa5gY2xaQoRBJz2e94qPLEDNkXOA1SeZINHs" target="_blank" rel="noopener noreferrer">Написать в&nbsp;МАКС</a>
+              <span class="final-sep" aria-hidden="true">·</span>
+              <a class="final-link" href="https://svroum.ru/">Смотреть форматы и&nbsp;цены&nbsp;&rarr;</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>&copy; 2026 Сергей Румянцев</span>
+      <nav class="site-footer__nav" aria-label="Ссылки в подвале">
+        <a href="https://svroum.ru/">Главная svroum.ru</a>
+        <a href="https://t.me/Svroum" target="_blank" rel="noopener noreferrer">Telegram @Svroum</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      document.documentElement.classList.add('js-ready');
+
+      /* Reading progress thread */
+      var bar = document.querySelector('.scroll-progress');
+      if (bar) {
+        var onScroll = function () {
+          var max = document.documentElement.scrollHeight - window.innerHeight;
+          var pct = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+          bar.style.transform = 'scaleX(' + pct.toFixed(4) + ')';
+        };
+        window.addEventListener('scroll', onScroll, { passive: true });
+        onScroll();
+      }
+
+      /* Scroll reveal via IntersectionObserver */
+      var reveals = document.querySelectorAll('[data-reveal]');
+      if ('IntersectionObserver' in window) {
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              io.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.08, rootMargin: '0px 0px -24px 0px' });
+        reveals.forEach(function (el) { io.observe(el); });
+      } else {
+        reveals.forEach(function (el) { el.classList.add('is-visible'); });
+      }
+
+      /* Live cases filter + recommendation & Telegram preview bar */
+      var filterMeta = {
+        all: {
+          outcome: 'На руки: разбор задачи и план первого шага',
+          hint: 'Форматы на svroum.ru: от сайта-визитки (15 000 ₽) до абонемента под ключ (40 000 ₽/мес).',
+          label: 'Отправить в Telegram',
+          text: 'Здравствуйте, Сергей! Посмотрел ваши кейсы на svroum.ru, хочу обсудить свою задачу.'
+        },
+        ai: {
+          outcome: 'На руки: сценарии бота или контент-завода под ваш бизнес',
+          hint: 'Под эти задачи подходит формат «Автоматизация» (сайт + бот от 30 000 ₽) или отдельный ИИ-бот.',
+          label: 'Отправить запрос по ИИ',
+          text: 'Здравствуйте, Сергей! Посмотрел кейсы по ИИ и ботам на svroum.ru, хочу обсудить внедрение.'
+        },
+        funnel: {
+          outcome: 'На руки: схема пути клиента и связка реклама -> бот -> заявка',
+          hint: 'Под эти задачи подходит «Автоматизация» (от 30 000 ₽) или «Абонемент» (40 000 ₽/мес).',
+          label: 'Отправить запрос по воронке',
+          text: 'Здравствуйте, Сергей! Посмотрел кейсы по воронкам на svroum.ru, хочу обсудить сборку воронки.'
+        },
+        tg: {
+          outcome: 'На руки: контент-план, упаковка канала и понятный приток целевых',
+          hint: 'Под эти задачи подходит ведение соцсетей (от 15 000 ₽/мес) или «Абонемент» (40 000 ₽/мес).',
+          label: 'Отправить запрос по Telegram',
+          text: 'Здравствуйте, Сергей! Посмотрел кейсы по Telegram и трафику на svroum.ru, хочу обсудить проект.'
+        }
+      };
+
+      var btns = document.querySelectorAll('.filter-btn');
+      var grid = document.getElementById('casesGrid');
+      var cards = document.querySelectorAll('#casesGrid .case-bezel');
+      var countEl = document.getElementById('filterCount');
+      var outcomeEl = document.getElementById('filterOutcome');
+      var hintEl = document.getElementById('filterHint');
+      var previewEl = document.getElementById('filterPreviewText');
+      var tgLinkEl = document.getElementById('filterTgLink');
+      var tgLabelEl = document.getElementById('filterTgLabel');
+      var copyBtn = document.getElementById('copyMsgBtn');
+      var copyLabel = document.getElementById('copyMsgLabel');
+      var currentMsgText = filterMeta.all.text;
+
+      var morphText = function (el, nextText) {
+        if (!el) return;
+        el.classList.add('is-morphing');
+        setTimeout(function () {
+          el.textContent = nextText;
+          el.classList.remove('is-morphing');
+        }, 120);
+      };
+
+      btns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var key = btn.getAttribute('data-filter') || 'all';
+          var visible = 0;
+
+          btns.forEach(function (b) {
+            b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
+          });
+
+          if (grid) {
+            grid.classList.toggle('cases-grid--filtered', key !== 'all');
+          }
+
+          cards.forEach(function (card) {
+            var match = key === 'all' || (card.getAttribute('data-tags') || '').split(/\s+/).indexOf(key) !== -1;
+            card.hidden = !match;
+            if (match) {
+              visible += 1;
+              card.classList.remove('is-entering');
+              void card.offsetWidth;
+              card.classList.add('is-entering');
+            }
+          });
+
+          var meta = filterMeta[key] || filterMeta.all;
+          currentMsgText = meta.text;
+          if (countEl) countEl.textContent = 'Показано: ' + visible + ' из 6';
+          if (outcomeEl) outcomeEl.textContent = meta.outcome;
+          morphText(hintEl, meta.hint);
+          morphText(previewEl, '«' + meta.text + '»');
+          if (tgLabelEl) tgLabelEl.textContent = meta.label;
+          if (tgLinkEl) tgLinkEl.href = 'https://t.me/Svroum?text=' + encodeURIComponent(meta.text);
+        });
+      });
+
+      if (copyBtn) {
+        copyBtn.addEventListener('click', function () {
+          var done = function () {
+            copyBtn.classList.add('is-copied');
+            if (copyLabel) copyLabel.textContent = 'Скопировано';
+            setTimeout(function () {
+              copyBtn.classList.remove('is-copied');
+              if (copyLabel) copyLabel.textContent = 'Скопировать текст';
+            }, 1800);
+          };
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(currentMsgText).then(done).catch(done);
+          } else {
+            done();
+          }
+        });
+      }
+
+      /* Subtle pointer-tracked edge reflection on desktop cards */
+      if (window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+        document.querySelectorAll('.case-card').forEach(function (card) {
+          card.addEventListener('pointermove', function (e) {
+            var rect = card.getBoundingClientRect();
+            card.style.setProperty('--mx', (e.clientX - rect.left) + 'px');
+            card.style.setProperty('--my', (e.clientY - rect.top) + 'px');
+          });
+        });
+      }
+
+      /* Interactive method chain -> highlight matching skills & outcome on paper sheet */
+      var stepBtns = document.querySelectorAll('.method-step-btn');
+      var paper = document.getElementById('skillsPaper');
+      var skillTags = document.querySelectorAll('#skillsPaper .skills-tag');
+      var skillsStatus = document.getElementById('skillsStatus');
+      var skillsOutcome = document.getElementById('skillsStepOutcome');
+      var stepLabels = {
+        audience: 'Этап: аудитория',
+        content: 'Этап: контент',
+        action: 'Этап: действие',
+        conversion: 'Этап: конверсия',
+        money: 'Этап: деньги'
+      };
+      var stepOutcomes = {
+        audience: 'На выходе: точный портрет покупателя и каналы, где он сейчас ищет решение.',
+        content: 'На выходе: регулярный выпуск постов и роликов на языке клиента без выгорания.',
+        action: 'На выходе: понятный шаг без барьеров (бот, расчёт или короткая запись в Telegram).',
+        conversion: 'На выходе: быстрый ответ за секунды и воронка, в которой не теряются заявки.',
+        money: 'На выходе: прозрачная экономика сделки и окупаемость вложений в реальных продажах.'
+      };
+      var defaultOutcomeHtml = '<strong>Итог системы:</strong> понятный путь от&nbsp;первого касания до&nbsp;оплаты без&nbsp;лишней ручной рутины.';
+      var activeStep = '';
+
+      stepBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var step = btn.getAttribute('data-step') || '';
+          activeStep = activeStep === step ? '' : step;
+
+          stepBtns.forEach(function (b) {
+            b.setAttribute('aria-pressed', b.getAttribute('data-step') === activeStep ? 'true' : 'false');
+          });
+
+          if (!paper) return;
+          if (!activeStep) {
+            paper.classList.remove('is-filtering');
+            skillTags.forEach(function (t) { t.classList.remove('is-matched'); });
+            if (skillsStatus) skillsStatus.textContent = '13 навыков';
+            if (skillsOutcome) skillsOutcome.innerHTML = defaultOutcomeHtml;
+            return;
+          }
+
+          paper.classList.add('is-filtering');
+          var matched = 0;
+          skillTags.forEach(function (t) {
+            var steps = (t.getAttribute('data-steps') || '').split(/\s+/);
+            var ok = steps.indexOf(activeStep) !== -1;
+            t.classList.toggle('is-matched', ok);
+            if (ok) matched += 1;
+          });
+          if (skillsStatus) {
+            skillsStatus.textContent = (stepLabels[activeStep] || '') + ' · ' + matched;
+          }
+          if (skillsOutcome) {
+            skillsOutcome.textContent = stepOutcomes[activeStep] || '';
+          }
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
