@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0A0C10">
+  <title>Примеры контента - Сергей Румянцев</title>
+  <meta name="description" content="Публикации, короткие видео и продающие лендинги из реальных проектов Сергея Румянцева.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://svroum.ru/cases/content-examples/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Примеры контента - Сергей Румянцев">
+  <meta property="og:description" content="Публикации, короткие видео и продающие лендинги из реальных проектов.">
+  <meta property="og:url" content="https://svroum.ru/cases/content-examples/">
+  <meta property="og:locale" content="ru_RU">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230A0C10'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Arial,sans-serif' font-weight='800' font-size='18' fill='%232FD4C8'%3E%D0%A1%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Manrope:wght@400;500;600;700;800&family=Montserrat:wght@700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0A0C10;
+      --bg-alt: #0E1117;
+      --surface-shell: rgba(255, 255, 255, 0.032);
+      --surface-core: #131720;
+      --border-outer: rgba(255, 255, 255, 0.075);
+      --border: rgba(255, 255, 255, 0.11);
+      --inner-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.11);
+      --text: #F7F9FC;
+      --text-secondary: rgba(230, 237, 247, 0.86);
+      --text-muted: rgba(176, 188, 205, 0.74);
+      --accent: #2FD4C8;
+      --accent-hover: #4BE3D8;
+      --accent-blue: #227CE8;
+      --accent-glow: rgba(47, 212, 200, 0.25);
+      --btn-text: #081213;
+      --font-display: 'Montserrat', 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-heading: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --font-body: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+      --ease-fluid: cubic-bezier(0.22, 1, 0.36, 1);
+      --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+      --shadow-card: 0 22px 52px rgba(0, 0, 0, 0.44), 0 2px 8px rgba(0, 0, 0, 0.26);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.56;
+      -webkit-font-smoothing: antialiased;
+      -webkit-tap-highlight-color: transparent;
+      scroll-behavior: smooth;
+      overscroll-behavior-y: none;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      overflow-x: hidden;
+      min-height: 100svh;
+      position: relative;
+    }
+
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: 40;
+      pointer-events: none;
+      opacity: 0.028;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 160 160' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    a, button {
+      touch-action: manipulation;
+      -webkit-user-select: none;
+      user-select: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 0 56px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .topbar {
+      padding: 22px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+      position: relative;
+      z-index: 3;
+    }
+
+    .topbar__inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .topbar__back {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-heading);
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text);
+      min-height: 44px;
+      white-space: nowrap;
+      transition: color 0.2s var(--ease-out);
+    }
+
+    .topbar__back svg {
+      width: 18px;
+      height: 18px;
+      color: var(--accent);
+      transition: transform 0.22s var(--ease-out);
+    }
+
+    .topbar__tg {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      min-height: 44px;
+      white-space: nowrap;
+      transition: color 0.2s var(--ease-out);
+    }
+
+    .topbar__tg svg {
+      width: 15px;
+      height: 15px;
+      color: var(--accent);
+    }
+
+    .hero-head {
+      padding: 64px 0 48px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-head::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(620px 360px at 78% 15%, rgba(34, 124, 232, 0.18) 0%, transparent 70%),
+        radial-gradient(420px 280px at 22% 20%, rgba(47, 212, 200, 0.10) 0%, transparent 70%);
+    }
+
+    .hero-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      font-family: var(--font-display);
+      font-size: clamp(32px, 3.8vw, 52px);
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -0.028em;
+      color: var(--text);
+      margin-bottom: 16px;
+    }
+
+    .lead {
+      font-size: 18px;
+      line-height: 1.58;
+      color: var(--text-secondary);
+      max-width: 620px;
+    }
+
+    .section {
+      padding: 56px 0 72px;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .section--alt {
+      background-color: var(--bg-alt);
+    }
+
+    .section-title {
+      font-family: var(--font-heading);
+      font-size: clamp(24px, 2.6vw, 34px);
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -0.028em;
+      color: var(--text);
+      margin-bottom: 28px;
+    }
+
+    .sample-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+    }
+
+    .sample-bezel {
+      padding: 6px;
+      border-radius: 26px;
+      background-color: var(--surface-shell);
+      border: 1px solid var(--border-outer);
+      box-shadow: var(--shadow-card);
+      display: flex;
+      transition: border-color 0.25s var(--ease-out), transform 0.25s var(--ease-fluid);
+    }
+
+    .sample-card {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      background-color: var(--surface-core);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      box-shadow: var(--inner-highlight);
+      padding: 24px;
+    }
+
+    .preview {
+      height: 164px;
+      border-radius: 14px;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+      color: #fff;
+      font-family: var(--font-display);
+      font-size: clamp(24px, 2.6vw, 34px);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      text-align: center;
+      padding: 20px;
+      background: linear-gradient(135deg, #1E2534 0%, #0E1522 100%);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .preview.vk { background: linear-gradient(135deg, #0077FF 0%, #064D98 100%); }
+    .preview.clips { background: linear-gradient(135deg, #7A48DF 0%, #2B6CE6 100%); }
+    .preview.ig { background: linear-gradient(135deg, #7428B9 0%, #DC3C62 55%, #E89634 100%); }
+    .preview.yt { background: linear-gradient(135deg, #D9122F 0%, #7C0D1D 100%); }
+    .preview.tg { background: linear-gradient(135deg, #143652 0%, #2282AF 100%); }
+    .preview.nur { background: linear-gradient(135deg, #5F3FA8 0%, #9376D6 100%); }
+    .preview.site-a { background: linear-gradient(135deg, #172738 0%, #0E5A68 100%); }
+    .preview.site-b { background: linear-gradient(135deg, #212630 0%, #3E4A5C 100%); }
+
+    .brand-icon {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 78px;
+      height: 78px;
+      border-radius: 20px;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      color: #fff;
+    }
+
+    .brand-icon svg {
+      display: block;
+      width: 48px;
+      height: 48px;
+    }
+
+    .preview.yt .brand-icon {
+      background: transparent;
+      border: none;
+    }
+
+    .preview.yt .brand-icon svg {
+      width: 76px;
+      height: 76px;
+    }
+
+    .sample-tag {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+
+    .sample-title {
+      font-family: var(--font-heading);
+      font-size: 22px;
+      font-weight: 800;
+      line-height: 1.22;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      margin-bottom: 12px;
+    }
+
+    .sample-link {
+      margin-top: auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      min-height: 44px;
+      font-family: var(--font-heading);
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--accent);
+      transition: color 0.2s var(--ease-out);
+    }
+
+    .sample-link svg {
+      width: 16px;
+      height: 16px;
+      transition: transform 0.22s var(--ease-fluid);
+    }
+
+    .site-footer {
+      background-color: var(--bg);
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 28px 0 calc(36px + env(safe-area-inset-bottom));
+    }
+
+    .site-footer__inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+
+    .site-footer__nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px 24px;
+    }
+
+    .site-footer a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      color: var(--text-secondary);
+      transition: color 0.2s var(--ease-out);
+    }
+
+    a:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .topbar__back:hover,
+      .topbar__tg:hover,
+      .site-footer a:hover {
+        color: var(--accent);
+      }
+      .topbar__back:hover svg {
+        transform: translateX(-3px);
+      }
+      .sample-bezel:hover {
+        border-color: rgba(47, 212, 200, 0.28);
+        transform: translateY(-2px);
+      }
+      .sample-link:hover svg {
+        transform: translate(2px, -2px);
+      }
+    }
+
+    @media (max-width: 1024px) {
+      .container {
+        padding: 0 32px;
+      }
+    }
+
+    @media (max-width: 820px) {
+      .container {
+        padding: 0 20px;
+      }
+      .topbar {
+        padding: 12px 0;
+      }
+      .topbar__inner {
+        gap: 10px;
+      }
+      .topbar__back {
+        font-size: 13.5px;
+        gap: 6px;
+      }
+      .topbar__tg {
+        font-size: 12px;
+        gap: 5px;
+      }
+      .hero-head {
+        padding: 36px 0 32px;
+      }
+      h1 {
+        font-size: 28px;
+      }
+      .lead {
+        font-size: 16px;
+      }
+      .section {
+        padding: 40px 0 52px;
+      }
+      .sample-grid {
+        grid-template-columns: 1fr;
+        gap: 18px;
+      }
+      .sample-card {
+        padding: 20px;
+      }
+      .site-footer__inner,
+      .site-footer__nav {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 6px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar__inner">
+      <a class="topbar__back" href="https://svroum.ru/cases/">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="m12 19-7-7 7-7"></path>
+          <path d="M19 12H5"></path>
+        </svg>
+        <span>Все кейсы</span>
+      </a>
+      <a class="topbar__tg" href="https://t.me/Svroum" target="_blank" rel="noopener noreferrer">
+        <span>Telegram @Svroum</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M7 17 17 7"></path>
+          <path d="M7 7h10v10"></path>
+        </svg>
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero-head">
+      <div class="container">
+        <p class="hero-eyebrow">Портфолио · Живые ссылки</p>
+        <h1>Примеры контента</h1>
+        <p class="lead">Публикации, короткие видео и&nbsp;продающие лендинги из&nbsp;реальных проектов. Каждая карточка ведёт на&nbsp;оригинал.</p>
+      </div>
+    </section>
+
+    <section class="section section--alt" aria-labelledby="social-samples">
+      <div class="container">
+        <h2 class="section-title" id="social-samples">Публикации и&nbsp;короткие видео</h2>
+        <div class="sample-grid">
+          <div class="sample-bezel">
+            <article class="sample-card">
+              <a href="https://vk.ru/wall-208263245_2553" target="_blank" rel="noopener noreferrer" aria-label="Публикация ВКонтакте">
+                <div class="preview vk">
+                  <span class="brand-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 13h8c2 8 5 12 8 13V13h8v13c3-2 6-7 8-13h8c-2 7-6 12-9 15 4 3 7 7 10 13h-9c-2-4-5-7-8-9v9h-5C14 41 8 30 6 13Z" fill="currentColor"/></svg></span>
+                </div>
+              </a>
+              <p class="sample-tag">VK · Пост</p>
+              <h3 class="sample-title">Публикация ВКонтакте</h3>
+              <a class="sample-link" href="https://vk.ru/wall-208263245_2553" target="_blank" rel="noopener noreferrer">
+                <span>Открыть оригинал</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"></path><path d="M7 7h10v10"></path></svg>
+              </a>
+            </article>
+          </div>
+
+          <div class="sample-bezel">
+            <article class="sample-card">
+              <a href="https://vk.ru/clip-208263245_456239688?c=1" target="_blank" rel="noopener noreferrer" aria-label="Клип ВКонтакте">
+                <div class="preview clips">
+                  <span class="brand-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="10" y="5" width="28" height="38" rx="10" stroke="currentColor" stroke-width="4" fill="none"/><path d="m20 16 13 8-13 8Z" fill="currentColor"/></svg></span>
+                </div>
+              </a>
+              <p class="sample-tag">VK · Клипы</p>
+              <h3 class="sample-title">Клип ВКонтакте</h3>
+              <a class="sample-link" href="https://vk.ru/clip-208263245_456239688?c=1" target="_blank" rel="noopener noreferrer">
+                <span>Открыть оригинал</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"></path><path d="M7 7h10v10"></path></svg>
+              </a>
+            </article>
+          </div>
+
+          <div class="sample-bezel">
+            <article class="sample-card">
+              <a href="https://www.instagram.com/reel/DXWv9J-sJfQ/" target="_blank" rel="noopener noreferrer" aria-label="Короткий ролик в Instagram">
+                <div class="preview ig">
+                  <span class="brand-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="8" y="8" width="32" height="32" rx="10" stroke="currentColor" stroke-width="4" fill="none"/><circle cx="24" cy="24" r="8" stroke="currentColor" stroke-width="4" fill="none"/><circle cx="34" cy="14" r="2.5" fill="currentColor"/></svg></span>
+                </div>
+              </a>
+              <p class="sample-tag">Instagram · Короткое видео</p>
+              <h3 class="sample-title">Ролик в&nbsp;Instagram</h3>
+              <a class="sample-link" href="https://www.instagram.com/reel/DXWv9J-sJfQ/" target="_blank" rel="noopener noreferrer">
+                <span>Открыть оригинал</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"></path><path d="M7 7h10v10"></path></svg>
+              </a>
+            </article>
+          </div>
+
+          <div class="sample-bezel">
+            <article class="sample-card">
+              <a href="https://youtube.com/shorts/FdkU8cNr-vc" target="_blank" rel="noopener noreferrer" aria-label="Короткое видео на YouTube">
+                <div class="preview yt">
+                  <span class="brand-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="4" y="10" width="40" height="28" rx="9" fill="#fff"/><path d="m21 17 12 7-12 7Z" fill="#D9122F"/></svg></span>
+                </div>
+              </a>
+              <p class="sample-tag">YouTube · Короткое видео</p>
+              <h3 class="sample-title">Ролик на&nbsp;YouTube</h3>
+              <a class="sample-link" href="https://youtube.com/shorts/FdkU8cNr-vc" target="_blank" rel="noopener noreferrer">
+                <span>Открыть оригинал</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"></path><path d="M7 7h10v10"></path></svg>
+              </a>
+            </article>
+          </div>
+
+          <div class="sample-bezel">
+            <article class="sample-card">
+              <a href="https://t.me/adv_arg1/66408" target="_blank" rel="noopener noreferrer" aria-label="TerraNova - судебный кейс об оспаривании миграционного декрета">
+                <div class="preview tg">
+                  <span class="brand-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M43 7 4 22c-2 .7-2 2.2 0 2.8l10 3.1 4 12c.4 1.2 1.4 1.5 2.3.5l5.6-5.6 11 8c2 1.2 3.6.4 4.1-2L47 11c.7-3-1.1-4.3-4-4ZM18 28l21-14-17 17-.7 5-3.3-8Z" fill="currentColor"/></svg></span>
+                </div>
+              </a>
+              <p class="sample-tag">Telegram · TerraNova</p>
+              <h3 class="sample-title">Публикация в&nbsp;Telegram</h3>
+              <a class="sample-link" href="https://t.me/adv_arg1/66408" target="_blank" rel="noopener noreferrer">
+                <span>Открыть оригинал</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"></path><path d="M7 7h10v10"></path></svg>
+              </a>
+            </article>
+          </div>
+
+          <div class="sample-bezel">
+            <article class="sample-card">
+              <a href="https://t.me/nurtarokids/159" target="_blank" rel="noopener noreferrer" aria-label="NURTARO - публикация в Telegram">
+                <div class="preview nur">
+                  <span class="brand-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M43 7 4 22c-2 .7-2 2.2 0 2.8l10 3.1 4 12c.4 1.2 1.4 1.5 2.3.5l5.6-5.6 11 8c2 1.2 3.6.4 4.1-2L47 11c.7-3-1.1-4.3-4-4ZM18 28l21-14-17 17-.7 5-3.3-8Z" fill="currentColor"/></svg></span>
+                </div>
+              </a>
+              <p class="sample-tag">Telegram · NURTARO</p>
+              <h3 class="sample-title">Публикация в&nbsp;Telegram</h3>
+              <a class="sample-link" href="https://t.me/nurtarokids/159" target="_blank" rel="noopener noreferrer">
+                <span>Открыть оригинал</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"></path><path d="M7 7h10v10"></path></svg>
+              </a>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="landing-pages">
+      <div class="container">
+        <h2 class="section-title" id="landing-pages">Продающие лендинги</h2>
+        <div class="sample-grid">
+          <div class="sample-bezel">
+            <article class="sample-card">
+              <a href="https://relotera.com/assessment/" target="_blank" rel="noopener noreferrer" aria-label="Продающий лендинг - RELOTERA">
+                <div class="preview site-a">RELOTERA</div>
+              </a>
+              <p class="sample-tag">Сайт · Анкета и&nbsp;воронка</p>
+              <h3 class="sample-title">Продающий лендинг RELOTERA</h3>
+              <a class="sample-link" href="https://relotera.com/assessment/" target="_blank" rel="noopener noreferrer">
+                <span>Открыть оригинал</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"></path><path d="M7 7h10v10"></path></svg>
+              </a>
+            </article>
+          </div>
+
+          <div class="sample-bezel">
+            <article class="sample-card">
+              <a href="https://proverjdo.ru/" target="_blank" rel="noopener noreferrer" aria-label="Продающий лендинг - Проверь До">
+                <div class="preview site-b">Проверь До</div>
+              </a>
+              <p class="sample-tag">Сайт · Сервис проверки</p>
+              <h3 class="sample-title">Продающий лендинг «Проверь До»</h3>
+              <a class="sample-link" href="https://proverjdo.ru/" target="_blank" rel="noopener noreferrer">
+                <span>Открыть оригинал</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"></path><path d="M7 7h10v10"></path></svg>
+              </a>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>&copy; 2026 Сергей Румянцев</span>
+      <nav class="site-footer__nav" aria-label="Ссылки в подвале">
+        <a href="https://svroum.ru/cases/">Все кейсы</a>
+        <a href="https://svroum.ru/">Главная svroum.ru</a>
+        <a href="https://t.me/Svroum" target="_blank" rel="noopener noreferrer">Telegram @Svroum</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>
