@@ -360,6 +360,20 @@
       flex-shrink: 0;
     }
 
+    .brand-logo-img {
+      max-height: 40px;
+      max-width: 132px;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      border-radius: 10px;
+      flex-shrink: 0;
+    }
+
+    .brand-logo-img[hidden] {
+      display: none;
+    }
+
     .brand-text {
       display: flex;
       flex-direction: column;
@@ -1877,13 +1891,14 @@
 
             <div class="hero-right">
               <div class="brand-badge">
-                <span class="brand-mark" aria-hidden="true">
+                <span class="brand-mark" id="brand-mark" aria-hidden="true">
                   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M3 10.5 12 3l9 7.5"></path>
                     <path d="M5 9.5V20h14V9.5"></path>
                     <path d="M9.5 20v-6h5v6"></path>
                   </svg>
                 </span>
+                <img class="brand-logo-img" id="brand-logo-img" alt="" hidden>
                 <div class="brand-text">
                   <span class="brand-name" id="brand-name">Хвойный Каркас</span>
                   <span class="brand-city" id="brand-city">Москва и&nbsp;Московская область</span>
@@ -2389,13 +2404,27 @@
       const params = new URLSearchParams(window.location.search);
       const name = params.get("name");
       const city = params.get("city");
+      const logo = (params.get("logo") || "").trim();
       const demo = params.get("demo");
       let brandName = "Хвойный Каркас";
+      const brandMarkEl = document.getElementById("brand-mark");
+      const brandLogoImgEl = document.getElementById("brand-logo-img");
       if (name && name.trim()) {
         brandName = name.trim();
         document.getElementById("brand-name").textContent = brandName;
         document.getElementById("footer-brand").textContent = brandName;
         document.title = brandName + " - тёплые каркасные дома за 45-75 дней";
+      }
+      if (/^https?:\/\//i.test(logo) && brandLogoImgEl) {
+        if (brandMarkEl) brandMarkEl.style.display = "none";
+        brandLogoImgEl.src = logo;
+        brandLogoImgEl.alt = brandName;
+        brandLogoImgEl.hidden = false;
+        brandLogoImgEl.onerror = function () {
+          brandLogoImgEl.hidden = true;
+        };
+      } else if (name && name.trim() && brandMarkEl) {
+        brandMarkEl.style.display = "none";
       }
       if (city && city.trim()) {
         document.getElementById("brand-city").textContent = city.trim();

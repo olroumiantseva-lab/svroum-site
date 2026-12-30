@@ -253,6 +253,20 @@
       flex-shrink: 0;
     }
 
+    .brand-logo-img {
+      max-height: 28px;
+      max-width: 110px;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      border-radius: 6px;
+      flex-shrink: 0;
+    }
+
+    .brand-logo-img[hidden] {
+      display: none;
+    }
+
     .hero-main {
       padding: 56px 0 42px;
       max-width: 760px;
@@ -1908,7 +1922,8 @@
         </div>
 
         <div class="brand-plate" aria-label="Название компании">
-          <span class="brand-mark" aria-hidden="true"></span>
+          <span class="brand-mark" id="brandMark" aria-hidden="true"></span>
+          <img class="brand-logo-img" id="brandLogoImg" alt="" hidden>
           <span id="brandName">Стройпример</span>
         </div>
       </header>
@@ -2397,7 +2412,11 @@
       const customName = (params.get('name') || '').trim();
       const customCity = (params.get('city') || '').trim();
       const customRating = (params.get('rating') || '').trim();
+      const customLogo = (params.get('logo') || '').trim();
       const brandLabel = customName || 'Стройпример';
+
+      const brandMarkEl = document.getElementById('brandMark');
+      const brandLogoImgEl = document.getElementById('brandLogoImg');
 
       if (customName) {
         const brandEl = document.getElementById('brandName');
@@ -2405,6 +2424,18 @@
         if (brandEl) brandEl.textContent = customName;
         if (footerBrandEl) footerBrandEl.textContent = customName;
         document.title = customName + ' - ремонт квартир под ключ с фиксированной сметой';
+      }
+
+      if (/^https?:\/\//i.test(customLogo) && brandLogoImgEl) {
+        if (brandMarkEl) brandMarkEl.style.display = 'none';
+        brandLogoImgEl.src = customLogo;
+        brandLogoImgEl.alt = brandLabel;
+        brandLogoImgEl.hidden = false;
+        brandLogoImgEl.onerror = function () {
+          brandLogoImgEl.hidden = true;
+        };
+      } else if (customName && brandMarkEl) {
+        brandMarkEl.style.display = 'none';
       }
 
       if (customCity) {

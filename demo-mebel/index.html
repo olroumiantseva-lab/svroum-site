@@ -347,9 +347,23 @@
 
     .brand-lockup {
       display: inline-flex;
-      align-items: baseline;
+      align-items: center;
       gap: 12px;
       min-width: 0;
+    }
+
+    .brand-logo-img {
+      max-height: 36px;
+      max-width: 132px;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      border-radius: 7px;
+      flex-shrink: 0;
+    }
+
+    .brand-logo-img[hidden] {
+      display: none;
     }
 
     .brand-name {
@@ -1762,6 +1776,7 @@
     <div class="wrap">
       <div class="topbar">
         <div class="brand-lockup">
+          <img class="brand-logo-img" id="brand-logo-img" alt="" hidden>
           <span class="brand-name" id="brand-badge-name">Мебельная мастерская</span>
           <span class="brand-sep" aria-hidden="true">/</span>
           <span class="brand-city" id="brand-badge-city">Москва и МО</span>
@@ -2197,11 +2212,12 @@
 
   <script>
     (function () {
-      // Быстрая подстановка под конкретный цех через URL: ?name=Аврора&city=Мытищи&rating=5.0
+      // Быстрая подстановка под конкретный цех через URL: ?name=Аврора&city=Мытищи&rating=5.0&logo=https://...
       const params = new URLSearchParams(window.location.search);
       const pName = (params.get('name') || '').trim();
       const pCity = (params.get('city') || '').trim();
       const pRating = (params.get('rating') || '').trim();
+      const pLogo = (params.get('logo') || '').trim();
 
       const companyName = pName || 'Мебельная мастерская';
       const companyCity = pCity || 'Москва и МО';
@@ -2210,6 +2226,15 @@
 
       if (pName) {
         document.title = companyName + ' - кухни и мебель на заказ (' + companyCityFull + ')';
+      }
+      const logoImgEl = document.getElementById('brand-logo-img');
+      if (logoImgEl && /^https?:\/\//i.test(pLogo)) {
+        logoImgEl.src = pLogo;
+        logoImgEl.alt = companyName;
+        logoImgEl.hidden = false;
+        logoImgEl.onerror = function () {
+          logoImgEl.hidden = true;
+        };
       }
       document.getElementById('brand-badge-name').textContent = companyName;
       document.getElementById('brand-badge-city').textContent = companyCity;
