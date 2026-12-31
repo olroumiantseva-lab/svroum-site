@@ -1,0 +1,10 @@
+User-agent: *
+Allow: /
+Disallow: /demo-autoservice/
+Disallow: /demo-mebel/
+Disallow: /demo-doma/
+Disallow: /demo-remont/
+Disallow: /calc-mebel/
+
+Host: https://svroum.ru
+Sitemap: https://svroum.ru/sitemap.xml
